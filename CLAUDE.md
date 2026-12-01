@@ -6,7 +6,7 @@ Read this first.
 The website for the SHIVAS group, Ghaziabad, India:
 - **SHIVAS Technology Limited** (since 2019): hot-dip galvanizing plants and wire drawing machines.
 - **SHIVAS Reinplast Company of India** (since 1991): PP/FRP tanks, fume scrubbers, pickling, ETP and ZLD.
-- **SHIVAS Products India** (since 2002): FRP pultruded profiles and resins.
+- **SHIVAS Products India** (since 2006): FRP pultruded profiles and resins.
 
 The company name is always written **SHIVAS** in capitals.
 
