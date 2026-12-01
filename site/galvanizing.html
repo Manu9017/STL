@@ -2122,7 +2122,7 @@ html{scroll-padding-top:calc(var(--nav-h,60px) + 12px)} /* V35 scroll-pad */
     <div class="tblock" aria-label="You are here"><span>SHIVAS Reinplast</span><span>Wire lines</span><span>Turnkey</span></div>
     <span class="eyebrow">Interactive · turnkey</span>
     <h2>Wire pretreatment <em>lines</em></h2>
-    <p class="lede">Five wire lines, each built around its pretreatment: continuous hot-dip galvanizing, fumeless pickling before drawing, inline electrolytic phosphating, inline borax coating, and electro-galvanizing. Each drawing is a simplified side view of the whole line, from the coil going in (top left) to the coil coming out (bottom left).</p>
+    <p class="lede">Five wire lines, each built around its pretreatment: continuous hot-dip galvanizing, fumeless pickling before drawing, inline electrolytic phosphating, inline borax coating, and electro-galvanizing, with inline annealing as an option. Each drawing is a simplified side view of the whole line, from the coil going in (top left) to the coil coming out (bottom left).</p>
     <ul class="howto" aria-label="How to use"><li><b>1</b> Pick a line from the tabs</li><li><b>2</b> Set strands, speed, size and options</li><li><b>3</b> Scroll the stage list, or tap a number</li><li><b>→</b> Step through stages with the arrows</li></ul>
     <div id="lnXP"></div>
     <a class="xbanner" href="wire-drawing.html"><span><b>Drawing in line?</b> The drawing machine, pay-offs, coilers and spoolers for these lines are built by SHIVAS Technology.</span><i>See wire drawing machines →</i></a>
@@ -4193,7 +4193,7 @@ const EX_REIN=[
   return [['Gas in','HCl fume, pickling'],['Contact','Counter-current packed bed'],['Liquor','≈ pH 8 · NaOH dosed'],['Exhaust','Clean, via FRP blower']];
  }},
 {id:'tank',code:'SHIVAS Reinplast',name:'PP / FRP tank · suction hood',prod:'PP / PP-H process tanks',
- modes:[{id:'single',label:'Single-side lip'},{id:'double',label:'Double-side lip'},{id:'push',label:'Push-pull'}],
+ modes:[{id:'double',label:'Double-side lip'},{id:'single',label:'Single-side lip'},{id:'push',label:'Push-pull'}],
  lead:'A PP-H tank braced for its full liquid load, with lip extraction along the edge that catches fume right at the surface. Wider tanks take slots on both sides, or a push-pull system where an air curtain sweeps fume across to the exhaust hood.',
  calls:[['PP-H tank wall','Welded PP-H, sized for the liquid head.'],['External bracing','Steel or FRP ribs keep the walls straight when full.'],['Lip slot','Narrow slot along the edge pulls fume at the surface.'],['Suction plenum','Evens suction along the full tank length.'],['Exhaust duct','FRP duct to the scrubber.'],['Push jet','Air curtain across the surface (push-pull only).'],['Capture zone','Fume taken before it rises into the shed.']],
  specs:[['Tank','PP-H / PP / FRP'],['Bracing','Steel or FRP'],['Extraction','Lip, double lip, push-pull'],['Duct','FRP to scrubber']],
@@ -5409,6 +5409,34 @@ const ROD_PAY={ty:'payoff',z:'pay',lab:'PAY-OFF',by:'T',w:1,wc:WC.rod,name:'Rod 
 const ROD_DESC={ty:'descaler',z:'pre',lab:'DESCALER',by:'T',w:1,wc:WC.scaled,name:'Mechanical descaler',what:'Rolls bend the rod back and forth in two planes. The brittle mill scale cracks and drops off dry into the bin below, with no acid.',p:[['Method','Reverse bending, two planes'],['Scale','Drops off dry, collected'],['Built by','SHIVAS Technology']]};
 const ROD_BRUSH={ty:'brush',z:'pre',lab:'BRUSHING',by:'T',w:1,wc:WC.brushed,name:'Brushing machine',what:'Pairs of rotating wire brushes above and below the rod take off the scale the bending loosened. The dust is extracted, not washed into the tanks.',p:[['Brushes','Rotating steel wire, in pairs'],['Dust','Extracted to a collector'],['Built by','SHIVAS Technology']]};
 
+/* V88/V89: the stages, options and readouts the two electro-galvanizing lines share (owner, 1 Dec 2026). The
+   process order follows IS 12753 (heat treatment if required, pickling, rinse, electrolytic cleaning, rinse, plating,
+   rinses, supplementary treatment, drying, take-up); the 40 and 160 g/m² limits are the owner's figures */
+const EGS={
+ pay:{ty:'payoff',z:'pay',lab:'PAY-OFF',by:'T',w:1,wc:WC.drawn,name:'Pay-offs',what:'A pay-off per strand for drawn wire coils, or rod pay-offs when drawing is in line.',p:[['Feed','Wire coils or rod'],['Built by','SHIVAS Technology']]},
+ ann:{ty:'furnace',z:'pre',lab:'ANNEAL',by:'T',w:1.35,L:14,when:o=>o.ann==='soft',wc:'#7a6a5c',name:'Annealing furnace',what:'Lead-free annealing softens hard-drawn wire to the tensile the customer orders, ahead of cleaning. IS 12753 puts heat treatment first, before the pickling.',p:[['Temperature','≈ 700–850 °C'],['Type','Open-fire or induction, lead-free'],['Built by','SHIVAS Technology']]},
+ qu:{ty:'tank',z:'pre',lab:'QUENCH',by:'R',w:.8,L:3,liq:LQ.rinse,when:o=>o.ann==='soft',name:'Water quench',what:'Cools the wire out of the furnace and loosens surface oxide before it reaches the acid.',p:[['Medium','Recirculated water'],['Build','PP-H trough, spray header']]},
+ deg:{ty:'tank',z:'pre',lab:'DEGREASE',by:'R',w:1.05,L:6,liq:LQ.degr,hot:1,cover:1,name:'Hot alkaline degreasing',what:'Hot alkaline cleaner strips the drawing soap and oil, so the acid can reach the steel.',p:[['Chemistry','Caustic-based cleaner'],['Temperature','60–80 °C'],['Build','PP-H tank, PTFE heating, oil skimmer']]},
+ hr:{ty:'tank',z:'pre',lab:'HOT RINSE',by:'R',w:.8,L:2,liq:LQ.rinse,hot:1,name:'Hot rinse',what:'Stops alkaline cleaner from dragging into the acid.',p:[['Temperature','50–60 °C'],['Overflow','To ETP'],['Build','PP-H tank']]},
+ hcl:{ty:'tank',z:'pre',lab:'HCl × 2',by:'R',w:1.7,L:14,liq:LQ.acid,cover:1,wc:WC.bare,name:'Fumeless HCl pickling',what:'Two covered HCl tanks in series take off rust and scale. Close-fitting FRP lids, water seals and slot extraction keep the fume in the tank, and the acid cascades against the wire, so it is used up before it goes to regeneration.',p:[['Chemistry','HCl 12–18 % + inhibitor'],['Temperature','Ambient to 35 °C'],['Fume','Lids and slot extraction, to the scrubber'],['Spent acid','To acid regeneration'],['Build','PP-H tanks, FRP lids, water seals']]},
+ spray:{ty:'spray',z:'pre',lab:'SPRAY',by:'R',w:.75,L:2,when:o=>o.ann==='soft',name:'High-pressure spray rinse',what:'Jets strip loose smut and acid from the wire before the rinse tanks.',p:[['Nozzles','High-pressure, ring headers'],['Water','Recirculated'],['Build','PP-H spray box']]},
+ ecl:{ty:'tank',z:'pre',lab:'E-CLEAN',by:'R',w:1,L:3,liq:LQ.degr,hot:1,elec:1,cover:1,name:'Electrolytic cleaning',what:'Alkaline cleaner with current through the wire lifts the last smut and oil in seconds, so the zinc bonds everywhere.',p:[['Chemistry','Alkaline cleaner'],['Temperature','50–70 °C'],['Current','≈ 5–15 A/dm²'],['Build','PP-H cell, steel electrodes, PTFE heating']]},
+ act:{ty:'tank',z:'pre',lab:'ACTIVATE',by:'R',w:.9,L:2,liq:LQ.acid,cover:1,name:'Acid activation',what:'A short acid dip takes off the film the cleaner leaves, so the steel goes into the zinc active.',p:[['Chemistry','HCl or H₂SO₄'],['Temperature','Ambient to 40 °C'],['Build','PP-H tank, FRP lid']]},
+ cells:{ty:'cells',z:'coat',lab:'ZINC PLATING',by:'R',w:2.6,liq:LQ.plate,wc:WC.eg,
+  name:o=>o.rect==='scr'?'Zinc plating cells, thyristor rectifiers':'Zinc plating cells, IGBT rectifiers',
+  what:o=>o.rect==='scr'?'Wires run between zinc anodes in an acid zinc bath, each made the cathode through copper contact rolls. Thyristor rectifiers drive the current: a proven, lower-cost choice for light coats of about 40 g/m².':'Wires run between zinc anodes in an acid zinc bath, each made the cathode through copper contact rolls. IGBT rectifiers give smooth DC held on target, and with more cells and high-flow electrolyte the line carries the far larger current a heavy coat needs: up to about 160 g/m². The drawing adds a cell for every 40 g/m².',
+  p:o=>[['Electrolyte','Acid zinc sulphate / chloride'],['Temperature','≈ 30–50 °C'],['Current density','≈ 20–60 A/dm²'],['Rectifiers',o.rect==='scr'?'Thyristor, one per cell':'IGBT, one per cell'],['Coat',o.rect==='scr'?'Light, up to ≈ 40 g/m²':'Up to ≈ 160 g/m²'],['Anodes','99.99 % zinc (IS 12753), or insoluble with zinc dissolution']]},
+ drag:{ty:'tank',z:'post',lab:'DRAG-OUT',by:'R',w:.8,L:1.5,liq:LQ.plate,name:'Drag-out recovery',what:'A still rinse catches the electrolyte carried out on the wire and returns it to the cells.',p:[['Return','To the plating cells'],['Build','PP-H tank']]},
+ pass:{ty:'tank',z:'post',lab:'PASSIVATE',by:'R',w:.85,L:2,liq:LQ.pass,name:'Passivation',what:'A trivalent or chrome-free passivate holds off white rust. It takes a little zinc with it, so the cells plate a little extra to allow for it, as IS 12753 advises.',p:[['Chemistry','Trivalent / chrome-free'],['Build','PP-H tank, dosing']]},
+ dry:{ty:'dryer',z:'post',lab:'DRYER',by:'RT',w:.9,L:3,name:'Hot rinse + dryer',what:'A hot water rinse, then hot air, so the wire is dry before it is wound.',p:[['Rinse','≈ 60 °C'],['Air','≈ 100–130 °C']]},
+ rect:{k:'rect',label:'Rectifiers',vals:[['igbt','IGBT · heavy coats'],['scr','Thyristor · light coats']]},
+ ranges:()=>[{id:'n',label:'Strands',min:1,max:40,step:1,val:24},{id:'v',label:'Speed',min:5,max:90,step:1,val:30,unit:'m/min'},{id:'d',label:'Wire Ø',min:1.2,max:5,step:.05,val:2.5,unit:'mm'},{id:'c',label:'Zinc coat',min:10,max:160,step:5,val:100,unit:'g/m²'}],
+ utils:[['Fume scrubber + FRP blower','The covered degreasing, pickling, cleaning and activation tanks extract to a packed-bed scrubber.','R'],['Rectifiers','IGBT for heavy coats or thyristor for light ones, one per plating cell, water-cooled, on copper busbars.','R'],['Electrolyte circulation, filtration + cooling','High-flow pumps, continuous filtration and a heat exchanger keep the bath clean and at temperature.','R'],['Zinc make-up','Baskets of 99.99 % zinc anodes topped up, or insoluble anodes with a zinc dissolution tank.','R'],['ETP + ZLD','Rinse and drag-out bleed treated and reused.','R']],
+ /* Faraday: 1.2195 g of zinc per A·h at 95 % current efficiency; the plating zone at 40 A/dm² */
+ calc(r,st,o){const c=r.c,tph=r.n*r.v*60*kgm(r.d)/1000,area=r.n*Math.PI*r.d/1000*r.v*60,I=area*c/(1.2195*.95),tz=c*3600/(1.2195*.95*4000),Lz=tz*r.v/60,over=!!o&&o.rect==='scr'&&c>40;
+  return [['Coating',over?c+' g/m² · thyristor limit ≈ 40':c+' g/m² · '+(c/7.14).toFixed(1)+' µm',over],['Throughput',tph.toFixed(2)+' t/h'],['Plating current',(I/1000).toFixed(1)+' kA'],['Plating zone','≈ '+Lz.toFixed(0)+' m at 40 A/dm²']]}
+};
+
 const LINES=[
 {id:'cgl',code:'SHIVAS Reinplast',name:'Continuous galvanizing line',prod:'Continuous galvanizing line',
  lead:'Multi-strand hot-dip galvanizing for wire. Clean, pickle and flux in covered tanks, coat in molten zinc, wipe to weight, cool, passivate and coil, all in one pass.',
@@ -5490,33 +5518,14 @@ const LINES=[
  calc(r,st){const tph=r.n*r.v*60*kgm(r.d)/1000,area=r.n*Math.PI*r.d/1000*r.v*60,bx=st.find(L=>L.s.lab==='BORAX'),dr=st.find(L=>L.s.ty==='dryer');
   return [['Throughput',tph.toFixed(2)+' t/h'],['Coated area',Math.round(area).toLocaleString('en-IN')+' m²/h'],['In the borax',(bx?bx.s.L/r.v*60:0).toFixed(1)+' s'],['Borax at 1 g/m²',(area/1000).toFixed(1)+' kg/h']]}},
 
-{id:'egl',code:'SHIVAS Reinplast',name:'Electro-galvanizing line',prod:'Electro-galvanizing line',
- lead:'Wire cleaned the fumeless way, then plated with zinc by current, in the order IS 12753 sets out: pickle, rinse, clean electrolytically, rinse, plate, rinse, passivate, dry. Covered HCl tanks pickle with no fume in the shop, and an acid dip leaves the steel active for the zinc. Thyristor rectifiers suit light coats of about 40 g/m²; IGBT rectifiers, with longer high-flow cells and the zinc make-up to match, plate heavy coats up to about 160 g/m².',
- opts:[{k:'rect',label:'Rectifiers',vals:[['igbt','IGBT · heavy coats'],['scr','Thyristor · light coats']]},{k:'dr',label:'Drawing',vals:[['off','Not in line'],['on','Inline drawing']]},{k:'tu',label:'Take-up',vals:[['coil','Coilers'],['spool','Spoolers']]}],
- ranges:[{id:'n',label:'Strands',min:1,max:40,step:1,val:24},{id:'v',label:'Speed',min:5,max:90,step:1,val:30,unit:'m/min'},{id:'d',label:'Wire Ø',min:1.2,max:5,step:.05,val:2.5,unit:'mm'},{id:'c',label:'Zinc coat',min:10,max:160,step:5,val:100,unit:'g/m²'}],
- stages:[
-  {ty:'payoff',z:'pay',lab:'PAY-OFF',by:'T',w:1,wc:WC.drawn,name:'Pay-offs',what:'A pay-off per strand for drawn wire coils, or rod pay-offs when drawing is in line.',p:[['Feed','Wire coils or rod'],['Built by','SHIVAS Technology']]},
-  DRAW,
-  {ty:'tank',z:'pre',lab:'DEGREASE',by:'R',w:1.05,L:6,liq:LQ.degr,hot:1,cover:1,name:'Hot alkaline degreasing',what:'Hot alkaline cleaner strips the drawing soap and oil, so the acid can reach the steel.',p:[['Chemistry','Caustic-based cleaner'],['Temperature','60–80 °C'],['Build','PP-H tank, PTFE heating, oil skimmer']]},
-  {ty:'tank',z:'pre',lab:'HOT RINSE',by:'R',w:.8,L:2,liq:LQ.rinse,hot:1,name:'Hot rinse',what:'Stops alkaline cleaner from dragging into the acid.',p:[['Temperature','50–60 °C'],['Overflow','To ETP'],['Build','PP-H tank']]},
-  {ty:'tank',z:'pre',lab:'HCl × 2',by:'R',w:1.7,L:14,liq:LQ.acid,cover:1,wc:WC.bare,name:'Fumeless HCl pickling',what:'Two covered HCl tanks in series take off rust and scale. Close-fitting FRP lids, water seals and slot extraction keep the fume in the tank, and the acid cascades against the wire, so it is used up before it goes to regeneration.',p:[['Chemistry','HCl 12–18 % + inhibitor'],['Temperature','Ambient to 35 °C'],['Fume','Lids and slot extraction, to the scrubber'],['Spent acid','To acid regeneration'],['Build','PP-H tanks, FRP lids, water seals']]},
-  RINSE(3),
-  {ty:'tank',z:'pre',lab:'E-CLEAN',by:'R',w:1,L:3,liq:LQ.degr,hot:1,elec:1,cover:1,name:'Electrolytic cleaning',what:'Alkaline cleaner with current through the wire lifts the last smut and oil in seconds, so the zinc bonds everywhere.',p:[['Chemistry','Alkaline cleaner'],['Temperature','50–70 °C'],['Current','≈ 5–15 A/dm²'],['Build','PP-H cell, steel electrodes, PTFE heating']]},
-  RINSE(1.5),
-  {ty:'tank',z:'pre',lab:'ACTIVATE',by:'R',w:.9,L:2,liq:LQ.acid,cover:1,name:'Acid activation',what:'A short acid dip takes off the film the cleaner leaves, so the steel goes into the zinc active.',p:[['Chemistry','HCl or H₂SO₄'],['Temperature','Ambient to 40 °C'],['Build','PP-H tank, FRP lid']]},
-  {ty:'cells',z:'coat',lab:'ZINC PLATING',by:'R',w:2.6,liq:LQ.plate,wc:WC.eg,
-   name:o=>o.rect==='scr'?'Zinc plating cells, thyristor rectifiers':'Zinc plating cells, IGBT rectifiers',
-   what:o=>o.rect==='scr'?'Wires run between zinc anodes in an acid zinc bath, each made the cathode through copper contact rolls. Thyristor rectifiers drive the current: a proven, lower-cost choice for light coats of about 40 g/m².':'Wires run between zinc anodes in an acid zinc bath, each made the cathode through copper contact rolls. IGBT rectifiers give smooth DC held on target, and with more cells and high-flow electrolyte the line carries the far larger current a heavy coat needs: up to about 160 g/m². The drawing adds a cell for every 40 g/m².',
-   p:o=>[['Electrolyte','Acid zinc sulphate / chloride'],['Temperature','≈ 30–50 °C'],['Current density','≈ 20–60 A/dm²'],['Rectifiers',o.rect==='scr'?'Thyristor, one per cell':'IGBT, one per cell'],['Coat',o.rect==='scr'?'Light, up to ≈ 40 g/m²':'Up to ≈ 160 g/m²'],['Anodes','99.99 % zinc (IS 12753), or insoluble with zinc dissolution']]},
-  {ty:'tank',z:'post',lab:'DRAG-OUT',by:'R',w:.8,L:1.5,liq:LQ.plate,name:'Drag-out recovery',what:'A still rinse catches the electrolyte carried out on the wire and returns it to the cells.',p:[['Return','To the plating cells'],['Build','PP-H tank']]},
-  {...RINSE(1.5),z:'post'},
-  {ty:'tank',z:'post',lab:'PASSIVATE',by:'R',w:.85,L:2,liq:LQ.pass,name:'Passivation',what:'A trivalent or chrome-free passivate holds off white rust. It takes a little zinc with it, so the cells plate a little extra to allow for it, as IS 12753 advises.',p:[['Chemistry','Trivalent / chrome-free'],['Build','PP-H tank, dosing']]},
-  {ty:'dryer',z:'post',lab:'DRYER',by:'RT',w:.9,L:3,name:'Hot rinse + dryer',what:'A hot water rinse, then hot air, so the wire is dry before it is wound.',p:[['Rinse','≈ 60 °C'],['Air','≈ 100–130 °C']]},
-  TAKEUP],
- utils:[['Fume scrubber + FRP blower','The covered degreasing, pickling, cleaning and activation tanks extract to a packed-bed scrubber.','R'],['Rectifiers','IGBT for heavy coats or thyristor for light ones, one per plating cell, water-cooled, on copper busbars.','R'],['Electrolyte circulation, filtration + cooling','High-flow pumps, continuous filtration and a heat exchanger keep the bath clean and at temperature.','R'],['Zinc make-up','Baskets of 99.99 % zinc anodes topped up, or insoluble anodes with a zinc dissolution tank.','R'],['ETP + ZLD','Rinse and drag-out bleed treated and reused.','R']],
+{id:'egl',code:'SHIVAS Reinplast',name:'Electro-galvanizing line',prod:'Electro-galvanizing line',anneal:1,
+ lead:'Wire cleaned the fumeless way, then plated with zinc by current, in the order IS 12753 sets out: pickle, rinse, clean electrolytically, rinse, plate, rinse, passivate, dry. Covered HCl tanks pickle with no fume in the shop, and an acid dip leaves the steel active for the zinc. Thyristor rectifiers suit light coats of about 40 g/m²; IGBT rectifiers, with longer high-flow cells and the zinc make-up to match, plate heavy coats up to about 160 g/m². Choose the longer line to anneal hard-drawn wire in line first: a lead-free furnace, a water quench and a high-pressure spray, so soft electro-galvanized wire comes off in one pass.',
+ opts:[{k:'ann',label:'Line',vals:[['hard','Standard'],['soft','Longer · annealing in line']]},EGS.rect,{k:'dr',label:'Drawing',vals:[['off','Not in line'],['on','Inline drawing']]},{k:'tu',label:'Take-up',vals:[['coil','Coilers'],['spool','Spoolers']]}],
+ ranges:EGS.ranges(),
+ stages:[EGS.pay,DRAW,EGS.ann,EGS.qu,EGS.deg,EGS.hr,EGS.hcl,EGS.spray,RINSE(3),EGS.ecl,RINSE(1.5),EGS.act,EGS.cells,EGS.drag,{...RINSE(1.5),z:'post'},EGS.pass,EGS.dry,TAKEUP],
+ utils:EGS.utils,
  coat:['Plating cells, anodes and rectifiers','R'],
- calc(r,st,o){const c=r.c,tph=r.n*r.v*60*kgm(r.d)/1000,area=r.n*Math.PI*r.d/1000*r.v*60,I=area*c/(1.2195*.95),tz=c*3600/(1.2195*.95*4000),Lz=tz*r.v/60,over=!!o&&o.rect==='scr'&&c>40;
-  return [['Coating',over?c+' g/m² · thyristor limit ≈ 40':c+' g/m² · '+(c/7.14).toFixed(1)+' µm',over],['Throughput',tph.toFixed(2)+' t/h'],['Plating current',(I/1000).toFixed(1)+' kA'],['Plating zone','≈ '+Lz.toFixed(0)+' m at 40 A/dm²']]}}
+ calc:EGS.calc}
 ];
 
 function LineXP(root,lines,turnEl){
@@ -5561,7 +5570,7 @@ function LineXP(root,lines,turnEl){
  function renderTurn(){if(!turnEl)return;const l=ln(),o=self.opt,has=k=>self.lay.some(L=>L.s.k===k||L.s.ty===k);
   const rod=l.id==='fpl'||l.rod,rows=[['Pay-off stands',rod?'Rod pay-offs and butt welder':'One per strand','T',1]];
   if(rod)rows.push(['Mechanical descaler',has('brush')?'Reverse bending, then a brushing machine':'Reverse bending and brushing','T',1]);
-  if(l.id==='cgl')rows.push(['Annealing furnace','For soft wire, lead-free','T',o.ann==='soft']);
+  if(l.id==='cgl'||l.anneal)rows.push(['Annealing furnace','For soft wire, lead-free','T',o.ann==='soft']);
   if(l.id!=='cgl')rows.push(['Inline drawing machine','Straight-line, to final size','T',o.dr==='on']);
   rows.push(['Pretreatment tanks','PP-H tanks, FRP lids, water seals, guides','R',1],['Heating, recirculation, filtration','PTFE exchangers, PP pumps, filters','R',1],l.fume===0?['Dust extraction','Descaler and brushes to a dust collector','R',1]:['Fume extraction','Slot ducts, scrubber, FRP blower, chimney','R',1],[l.coat[0],'Coating section',l.coat[1],1],['Dryers',l.id==='bxl'?'Hot air or induction':'Hot air or flue-gas heated','T',1],[has('takeup')&&o.tu==='spool'?'Spoolers':'Coilers','One per strand','T',1],['Electricals, PLC, drives','Synced line speed, one control desk','T',1]);
   if(l.id==='cgl')rows.push(['Flux regeneration','Iron out of the flux','RT',0]);

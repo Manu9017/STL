@@ -1,8 +1,8 @@
 SHIVAS website: notes for the developer (1 Dec 2026)
 
 THE FILE
-SHIVAS-website-final-2026-12-01-v17.zip is the complete new website for www.shivastechnology.com.
-- It replaces every earlier zip (v5 to v16). If one of those is already online, upload this whole zip over it,
+SHIVAS-website-final-2026-12-01-v18.zip is the complete new website for www.shivastechnology.com.
+- It replaces every earlier zip (v5 to v17). If one of those is already online, upload this whole zip over it,
   then delete the file calculators/wire-weight.html from the server: that calculator was removed and its
   page is no longer linked from anywhere.
 - Static files only: HTML, CSS, JavaScript and images. No PHP, no database, no build step.
@@ -69,8 +69,10 @@ CHECKS AFTER UPLOAD
 - On the Reinplast page, the section "Acid regeneration, effluent and ZLD" opens with the acid regeneration
   animation, which has three buttons under it: Whole plant, Inside the roaster, Gas and acid.
 - On the Reinplast page, under "Wire pretreatment lines", the Electro-galvanizing line tab has a Rectifiers
-  choice (IGBT or Thyristor) and a zinc coat slider up to 160 g/m². On the Wire drawing page, "Wire coating
+  choice (IGBT or Thyristor), a Line choice (Standard or Longer, annealing in line) and a zinc coat slider
+  up to 160 g/m². On the Wire drawing page, "Wire coating
   lines" has the tab "Electro-galvanizing cells and rectifiers" with three buttons under it.
+- On the Reinplast page, the "PP / FRP tank · suction hood" animation opens on "Double-side lip".
 - If the browser still shows the old look after the upload, reload the page once (Ctrl+F5); the server
   may keep the previous files for a short while.
 - Pages are compressed:
