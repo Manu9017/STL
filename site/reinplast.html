@@ -1872,7 +1872,7 @@ html{scroll-padding-top:calc(var(--nav-h,60px) + 12px)} /* V35 scroll-pad */
     <div class="tblock" aria-label="You are here"><span>SHIVAS Technology</span><span>Wire drawing</span><span>Coating lines</span></div>
     <span class="eyebrow">Interactive</span>
     <h2>Wire coating <em>lines</em></h2>
-    <p class="lede">Two lines that coat drawn wire: the CO₂ / MIG welding wire plant and the electro-galvanizing line.</p>
+    <p class="lede">Two lines that coat drawn wire: the CO₂ / MIG welding wire plant, and the electro-galvanizing line shown close up: inside its plating cells, thyristor or IGBT rectifiers, and the electrolyte and zinc loop. The whole electro-galvanizing line, with fumeless pickling ahead of it, is on the SHIVAS Reinplast page under wire pretreatment lines.</p>
     <div id="xpWire3" data-div="wire"></div>
   </div>
 </section>
@@ -3364,6 +3364,135 @@ function v40drum(g,x,y,ang,w,h,t,spd,turns,wd){const c=g.ctx,r=w/2;c.save();c.tr
  for(let i=0;i<6;i++){const a=t*spd+i*1.047;if(Math.sin(a)>-.25)g.circ0(Math.cos(a)*(r-7),-h+Math.sin(a)*5,2.2,'#eef3f8')}
  c.restore()}
 function v40pt(x,y,ang,lx,ly){return [x+lx*Math.cos(ang)-ly*Math.sin(ang),y+lx*Math.sin(ang)+ly*Math.cos(ang)]}
+/* V88 (owner, 1 Dec 2026: an electro-galvanizing line with fumeless pickling ahead of it; about 40 g/m² with
+   thyristor rectifiers, up to about 160 g/m² with IGBT rectifiers): the plating section close up, in three views.
+   Zinc per ampere-hour is Faraday's 1.2195 g (as in the rectifier calculator), at 95 % current efficiency;
+   the process facts follow IS 12753 and the site's own plating-cell values. */
+const EGX={
+ ZN:'#dfe8ef',BARE:'#9aa4ad',EL:'#2fa7b0',CU:'#c8743a',NEG:'#4f7fb0',
+ /* the example line the readouts use: 24 strands of 2.5 mm at 30 m/min */
+ ex(c){const area=24*Math.PI*.0025*1800,I=area*c/(1.2195*.95),tz=c*3600/(1.2195*.95*4000);return {area,I,tz,Lz:tz*30/60,zn:area*c/1000}},
+ tag(g,s,x,y,col,al='center'){if(g.small)return;const c=g.ctx;c.font=`600 ${g.px(10)}px "Noto Sans","Segoe UI",Arial,sans-serif`;const tw=c.measureText(s).width,w=tw+g.px(22),h=g.px(16),x0=al==='left'?x:al==='right'?x-w:x-w/2;
+  g.rr(x0,y-h/2,w,h,h/2,'rgba(8,16,26,.9)');g.circ0(x0+g.px(8.5),y,g.px(3),col);g.text(s,x0+g.px(14),y,{size:9,w:600,col:'#dbe6f0',align:'left'})},
+ /* a titanium basket of zinc balls, drawn once and reused */
+ basket(g,x,y,w,h){texture('egbk',g.ctx,x,y,w,h,(c,W,H)=>{c.fillStyle='rgba(40,52,64,.55)';c.fillRect(0,0,W,H);
+  for(let r=0,yy=5;yy<H-2;r++,yy+=8)for(let xx=(r%2?9:5);xx<W-3;xx+=8.5){const gr=c.createRadialGradient(xx-1.4,yy-1.6,.5,xx,yy,4.4);gr.addColorStop(0,'#eef2f5');gr.addColorStop(.55,'#a9b4be');gr.addColorStop(1,'#5f6b76');c.fillStyle=gr;c.beginPath();c.arc(xx,yy,4,0,TAU);c.fill()}
+  c.strokeStyle='rgba(200,212,222,.55)';c.lineWidth=1;for(let xx=0;xx<=W;xx+=7){c.beginPath();c.moveTo(xx,0);c.lineTo(xx,H);c.stroke()}c.strokeStyle='#c4ced8';c.lineWidth=1.6;c.strokeRect(.8,.8,W-1.6,H-1.6)})},
+ /* a copper contact roll (the cathode) with its carbon brush */
+ roll(g,x,y,r,t,neg){const c=g.ctx,gr=c.createRadialGradient(x-r*.35,y-r*.4,1,x,y,r);gr.addColorStop(0,neg?'#f6c79e':'#d9e0e6');gr.addColorStop(.6,neg?'#b8673a':'#7d8b98');gr.addColorStop(1,neg?'#6e3416':'#3d4855');c.fillStyle=gr;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();
+  c.save();c.translate(x,y);c.rotate(t*3);c.strokeStyle='rgba(255,255,255,.4)';c.lineWidth=1.2;for(let k=0;k<3;k++){c.rotate(TAU/3);c.beginPath();c.moveTo(r*.25,0);c.lineTo(r*.8,0);c.stroke()}c.restore();g.circ0(x,y,r*.22,'#1c2c3c');
+  if(neg){g.box(x+r*.9,y-4,7,8,'#2b3036',{d:1,shadow:false})}},
+ /* the wire through the cells: bare steel in, the zinc building cell by cell */
+ wire(g,t,x0,x1,y,ca,cb,c0,c1,w0,w1){const c=g.ctx,n=40;c.lineCap='round';for(let k=0;k<n;k++){const f=k/n,f2=(k+1)/n,xa=lerp(x0,x1,f),xb=lerp(x0,x1,f2),cf=clamp((f-ca)/(cb-ca),0,1);c.strokeStyle=mix(c0,c1,cf);c.lineWidth=lerp(w0,w1,cf);c.beginPath();c.moveTo(xa,y);c.lineTo(xb+.6,y);c.stroke()}
+  g.flow([[x0,y],[x1,y]],t,60,90,'#ffffff',.8)},
+ /* ---------- view 1: inside the plating cells ---------- */
+ cell(g,t,cz){const c=g.ctx,E=EGX,ex=E.ex(cz),CL=[[70,270],[300,500],[530,730]],WY=276;
+  {const gr=c.createLinearGradient(0,470,0,500);gr.addColorStop(0,'#1c2d40');gr.addColorStop(1,'#0e1a28');c.fillStyle=gr;c.fillRect(0,470,800,30);g.line([[0,470],[800,470]],'rgba(255,255,255,.12)',1)}
+  // catch tray under the cells, the return pump and the feed under each cell
+  g.tankPP(56,404,690,44,{col:'#d5cebb',legs:false,shadow:false,floor:448});g.liquor(59,414,684,31,E.EL,t,{a0:.6,a1:.42,glint:false});
+  g.pipe([[746,430],[760,430]],'#2b6a70',5,false);g.pump(770,430,9,t*14,E.EL);g.pipe([[770,420],[770,388],[100,388]],'#2b6a70',6);g.flow([[770,420],[770,388],[100,388]],t,70,22,'#8fe0e6',1.6);
+  CL.forEach(([a,b])=>{const m=(a+b)/2;g.pipe([[m,388],[m,374]],'#2b6a70',6,false)});
+  // IGBT rectifiers, one per cell: + to the baskets, − to the contact roll after the cell
+  CL.forEach(([a,b],i)=>{const m=(a+b)/2,I=ex.I/3;g.box(m-46,26,92,62,'#c9d1d9',{d:5});c.fillStyle='#071320';c.fillRect(m-38,34,76,24);
+   c.strokeStyle='rgba(79,191,140,.18)';c.lineWidth=1;for(let q=1;q<4;q++){c.beginPath();c.moveTo(m-38,34+q*6);c.lineTo(m+38,34+q*6);c.stroke()}
+   c.beginPath();for(let xx=m-36;xx<=m+36;xx+=2){const yy=46-cz/160*8+Math.sin(xx*1.7+t*40)*.25;xx===m-36?c.moveTo(xx,yy):c.lineTo(xx,yy)}c.strokeStyle='#4fbf8c';c.lineWidth=1.4;c.stroke();
+   if(!g.small){g.text('IGBT',m-24,70,{size:8,w:700,col:'#0e5a62'});g.text((I/1000).toFixed(1)+' kA',m+14,70,{size:8,w:700,col:'#1c2c3c'})}
+   [m-30,m-20].forEach((lx,k)=>g.circ0(lx+56,81,2.2,k?'#e8a317':'#4fbf8c'));
+   g.line([[m-20,88],[m-20,206]],E.CU,3);g.line([[m-20,150],[b-10,150],[b-10,330],[b-16,330]],E.CU,3);
+   const rx=[285,515,750][i];g.line([[m+46,62],[rx,62],[rx,WY+12]],E.NEG,3)});
+  // the cells: PP tanks, electrolyte, zinc baskets above and below the wire, slots in the end walls
+  CL.forEach(([a,b],i)=>{g.tankPP(a,176,b-a,196,{col:'#d5cebb',legs:false,shadow:false,floor:372});g.liquor(a+3,188,b-a-6,181,E.EL,t+i,{a0:.6,a1:.4});
+   E.basket(g,a+16,206,b-a-32,36);E.basket(g,a+16,312,b-a-32,36);
+   [a,b].forEach(x=>{c.fillStyle='#0b1622';c.fillRect(x-3,WY-4,6,8)});
+   g.fall(a-6,WY+6,4,404-WY-8,t+i,4,'#8fe0e6',110,7);g.fall(b+2,WY+6,4,404-WY-8,t+i+.5,4,'#8fe0e6',110,7);
+   g.flow([[a+12,WY-12],[b-12,WY-12]],t+i,50,30,'#8fe0e6',1.1);g.flow([[a+12,WY+12],[b-12,WY+12]],t+i+.3,50,30,'#8fe0e6',1.1)});
+  // zinc ions crossing from the anodes to the wire
+  c.beginPath();for(let j=0;j<54;j++){const p=(t*.9+hr(j+11))%1,ci=CL[j%3],x=ci[0]+22+hr(j)*(ci[1]-ci[0]-44),up=j%2,y=up?lerp(244,WY-3,p):lerp(310,WY+3,p);c.moveTo(x+1.6,y);c.arc(x,y,1.6,0,TAU)}c.fillStyle='rgba(223,232,239,.9)';c.fill();
+  // the wire, contact rolls between the cells, a guide roll at the entry
+  E.roll(g,50,WY+12,12,t,false);[285,515,750].forEach(x=>E.roll(g,x,WY+12,12,t,true));
+  E.wire(g,t,0,800,WY,70/800,730/800,E.BARE,E.ZN,3,3+4.5*cz/160);
+  // the coat, not to scale
+  {const R=24,z=3+12*cz/160;g.circ0(58,98,R+z,'#cfd8e0');{const gr=c.createRadialGradient(54,94,2,58,98,R+z);gr.addColorStop(0,'#f4f7fa');gr.addColorStop(1,'#9fb0bf');c.fillStyle=gr;c.beginPath();c.arc(58,98,R+z,0,TAU);c.fill()}
+   {const gr=c.createRadialGradient(54,94,2,58,98,R);gr.addColorStop(0,'#8a949e');gr.addColorStop(1,'#4c555e');c.fillStyle=gr;c.beginPath();c.arc(58,98,R,0,TAU);c.fill()}
+   if(!g.small){g.text(cz+' g/m² ≈ '+(cz/7.14).toFixed(1)+' µm',58,150,{size:9.5,w:700,col:'#e7edf3'});g.text('zinc on steel, not to scale',58,164,{size:8,col:'#a9bacb'})}}
+  if(!g.small){CL.forEach(([a,b])=>{g.text('+',(a+b)/2-30,112,{size:12,w:700,col:'#ff9a6a'})});[285,515,750].forEach(x=>g.text('−',x+10,160,{size:13,w:700,col:'#8fbfff'}))}
+  E.tag(g,'Overflow to the tray',300,458,'#8fe0e6');E.tag(g,'Feed back to the cells',540,458,'#8fe0e6');
+  g.call(1,170,14,170,26);g.call(2,515,318,515,300);g.call(3,400,226);g.call(4,610,258,610,272);g.call(5,330,292,330,288);g.call(6,770,456,770,440);g.call(7,24,62,40,80);
+  return [['Coating',cz+' g/m² · '+(cz/7.14).toFixed(1)+' µm'],['Ampere-hours',(cz/(1.2195*.95)).toFixed(0)+' Ah per m²'],['Current, 24 × 2.5 mm',(ex.I/1000).toFixed(1)+' kA at 30 m/min'],['Plating zone','≈ '+ex.Lz.toFixed(0)+' m at 40 A/dm²']]},
+ /* ---------- view 2: thyristor or IGBT ---------- */
+ rect(g,t,cz){const c=g.ctx,E=EGX,P=[[24,'scr'],[414,'igbt']],W=362;
+  P.forEach(([x0,ty])=>{const ig=ty==='igbt',lim=ig?160:40,over=!ig&&cz>40,x1=x0+W,mid=x0+W/2;
+   g.rr(x0,14,W,470,12,'rgba(12,24,38,.55)');g.rr(x0,14,W,470,12,null,ig?'rgba(37,173,184,.6)':'rgba(232,163,23,.5)',1.2);
+   if(!g.small){g.text(ig?'IGBT rectifier':'Thyristor rectifier',mid,34,{size:12,w:700,col:'#f2f6fa'});g.text(ig?'switches at high frequency':'switches with the mains',mid,50,{size:9,col:'#a9bacb'})}
+   // the cabinet's insides
+   g.box(x0+16,62,W-32,130,'#2a3b4d',{d:5,shadow:false});c.fillStyle='rgba(6,14,22,.55)';c.fillRect(x0+22,68,W-44,118);
+   if(!ig){// big mains transformer, thyristor stack, DC choke
+    g.box(x0+36,84,96,90,'#4b5563',{d:3,shadow:false});[x0+54,x0+92].forEach(cx=>{g.cyl(cx-12,92,24,74,E.CU,true);for(let k=0;k<7;k++)g.line([[cx-12,98+k*10],[cx+12,98+k*10]],'rgba(0,0,0,.28)',1)});g.glow(x0+84,130,40,'#ffb15a',.05+.04*Math.sin(t*20));
+    for(let k=0;k<6;k++){const tx=x0+150+(k%3)*36,ty2=k<3?86:136;g.box(tx,ty2,28,34,'#6b7a88',{d:2,shadow:false});for(let f=0;f<5;f++)g.line([[tx+4+f*5,ty2+4],[tx+4+f*5,ty2+30]],'rgba(255,255,255,.18)',1.4);
+     const on=Math.floor(t*6*3)%6===k;g.circ0(tx+14,ty2+17,3,on?'#ffe08a':'#3a4652');if(on)g.glow(tx+14,ty2+17,12,'#ffd27a',.5)}
+    g.box(x0+268,96,58,66,'#3b4652',{d:3,shadow:false});g.cyl(x0+280,104,34,50,'#9a5a2a',false);for(let k=0;k<6;k++)g.line([[x0+282+k*6,104],[x0+282+k*6,154]],'rgba(0,0,0,.3)',1);
+    if(!g.small){g.text('Transformer',x0+84,182,{size:8.5,col:'#c9d4de'});g.text('Thyristors',x0+204,182,{size:8.5,col:'#c9d4de'});g.text('Choke',x0+297,182,{size:8.5,col:'#c9d4de'})}}
+   else{// IGBT bridge on a heat sink, small high-frequency transformer, output stage, controller and fan
+    g.box(x0+36,92,112,74,'#56636f',{d:3,shadow:false});for(let f=0;f<14;f++)g.line([[x0+40+f*8,92],[x0+40+f*8,166]],'rgba(255,255,255,.16)',2);
+    for(let k=0;k<4;k++){const mx=x0+44+(k%2)*52,my=k<2?100:132;g.box(mx,my,44,24,'#1f2a35',{d:2,shadow:false});c.fillStyle=`rgba(120,220,255,${(.25+.25*Math.sin(t*90+k*1.7)).toFixed(2)})`;c.fillRect(mx+4,my+4,36,3)}
+    g.box(x0+166,104,44,50,'#2b3036',{d:3,shadow:false});g.cyl(x0+174,112,28,34,'#7a5a3a',false);
+    g.box(x0+226,96,56,66,'#3b4652',{d:3,shadow:false});for(let k=0;k<3;k++)g.cyl(x0+232+k*17,104,12,50,'#5d6f80',true);
+    g.box(x0+296,92,34,40,'#123',{d:2,shadow:false});g.circ0(x0+313,106,3,'#4fbf8c');g.glow(x0+313,106,10,'#4fbf8c',.4);g.fan(x0+313,148,12,t*24,'#c9d4de',5);
+    if(!g.small){g.text('IGBT bridge',x0+92,182,{size:8.5,col:'#c9d4de'});g.text('HF transformer',x0+188,182,{size:8.5,col:'#c9d4de'});g.text('Output',x0+254,182,{size:8.5,col:'#c9d4de'});g.text('Control',x0+313,182,{size:8.5,col:'#c9d4de'})}}
+   // its output current on a scope: the level is the current your coat needs
+   const sx0=x0+22,sx1=x1-22,sy0=206,sy1=322,sh=sy1-sy0,base=sy1-6;c.fillStyle='#061019';c.fillRect(sx0,sy0,sx1-sx0,sh);c.strokeStyle='rgba(79,191,140,.14)';c.lineWidth=1;for(let q=1;q<8;q++){c.beginPath();c.moveTo(sx0+q*(sx1-sx0)/8,sy0);c.lineTo(sx0+q*(sx1-sx0)/8,sy1);c.stroke()}for(let q=1;q<4;q++){c.beginPath();c.moveTo(sx0,sy0+q*sh/4);c.lineTo(sx1,sy0+q*sh/4);c.stroke()}
+   const lv=cz/160*(sh-26),ly=sy0+sh-6-lim/160*(sh-26);c.save();c.setLineDash([6,5]);g.line([[sx0+4,ly],[sx1-4,ly]],ig?'#25adb8':'#e8a317',1.4);c.restore();if(!g.small)g.text(ig?'IGBT range, ≈ 160 g/m²':'thyristor range, ≈ 40 g/m²',sx1-8,ly-8,{size:8.5,w:600,col:ig?'#7fdde3':'#f3c56b',align:'right'});
+   c.beginPath();for(let xx=sx0+2;xx<=sx1-2;xx+=1.5){const ph=(xx-sx0)/(sx1-sx0)*18*Math.PI+t*14,rip=ig?Math.sin(ph*7)*.6:(Math.cos((ph%(Math.PI/3))-Math.PI/6)-.933)/.067*(1.5+lv*.07),yy=base-lv-rip;xx===sx0+2?c.moveTo(xx,yy):c.lineTo(xx,yy)}c.strokeStyle=over?'#ff7a5c':ig?'#4fe3b0':'#ffd27a';c.lineWidth=1.8;c.stroke();
+   if(!g.small)g.text(ig?'smooth DC':'DC with mains ripple',sx0+8,sy0+12,{size:8.5,w:600,col:'#a9bacb',align:'left'});
+   // the coat each one can lay
+   const by=350,bx0=x0+30,bx1=x1-30,bw=bx1-bx0;g.rr(bx0,by,bw,12,6,'rgba(200,215,228,.14)');g.rr(bx0,by,bw*lim/160,12,6,ig?'rgba(37,173,184,.85)':'rgba(232,163,23,.85)');
+   [0,40,80,120,160].forEach(v=>{const xx=bx0+bw*v/160;g.line([[xx,by+14],[xx,by+19]],'rgba(200,215,228,.5)',1);if(!g.small)g.text(v===160?'160 g/m²':String(v),v===160?xx+4:xx,by+28,{size:8,col:'#a9bacb',align:v===160?'right':'center'})});
+   const mxk=bx0+bw*cz/160;g.poly([[mxk,by-2],[mxk-6,by-11],[mxk+6,by-11]],over?'#ff7a5c':'#f2f6fa');
+   // a short length of wire with that coat on it
+   const reach=Math.min(cz,lim),wy=430,th=3+14*reach/160;c.fillStyle='#5c666f';c.fillRect(bx0,wy-5,bw,10);{const gr=c.createLinearGradient(0,wy-5-th,0,wy+5+th);gr.addColorStop(0,'#f4f7fa');gr.addColorStop(.5,'#c3ccd5');gr.addColorStop(1,'#8796a5');c.fillStyle=gr;c.fillRect(bx0+bw*.35,wy-5-th,bw*.65,10+2*th)}c.fillStyle='#4c555e';c.fillRect(bx0+bw*.35,wy-5,bw*.65,10);
+   if(over){c.save();c.setLineDash([4,3]);const th2=3+14*cz/160;g.rr(bx0+bw*.35,wy-5-th2,bw*.65,10+2*th2,3,null,'#ff7a5c',1.2);c.restore()}
+   if(!g.small)g.text(over?'≈ 40 g/m² is as far as it goes: '+cz+' needs IGBT':reach+' g/m² ≈ '+(reach/7.14).toFixed(1)+' µm',mid,466,{size:9.5,w:700,col:over?'#ff9a85':'#e7edf3'})});
+  g.call(1,60,128,76,128);g.call(2,180,264);g.call(3,450,128,470,128);g.call(4,570,264);g.call(5,727,82,727,96);g.call(6,595,340,595,350);
+  const k=cz/40;return [['Thyristor line','≈ 40 g/m² at most'],['IGBT line','up to ≈ 160 g/m²'],['Your coat',cz+' g/m²'+(cz>40?' · IGBT':''),cz>40],['Current needed',k.toFixed(1)+' × that of 40 g/m²']]},
+ /* ---------- view 3: the electrolyte loop and the zinc ---------- */
+ loop(g,t,cz){const c=g.ctx,E=EGX,ex=E.ex(cz);g.floor();
+  const P=(p,col,w,fc,sp,gap,r)=>{g.pipe(p,col,w);if(fc)g.flow(p,t,sp||60,gap||18,fc,r||1.8)};
+  P([[686,250],[686,232],[760,232],[760,54],[220,54]],'#2b6a70',6,'#8fe0e6',70,20);[270,410,550].forEach(x=>P([[x,54],[x,72]],'#2b6a70',5,'#8fe0e6',50,14));
+  P([[290,150],[290,262]],'#2b6a70',6,'#8fe0e6',60,16);P([[470,150],[470,262]],'#2b6a70',6,'#8fe0e6',60,16);
+  P([[695,150],[695,214],[506,214],[506,262]],'#2b6a70',4,'#bfeef1',40,14,1.4);
+  P([[520,398],[548,398]],'#2b6a70',6,'#8fe0e6');P([[556,389],[556,380],[580,380],[580,240],[618,240],[618,262]],'#2b6a70',6,'#8fe0e6',70,18);
+  P([[636,300],[666,300]],'#2b6a70',6,'#8fe0e6',60,14);
+  P([[744,282],[706,282]],'#2d5675',4,'#5aa6e6',50,14,1.4);P([[706,372],[744,372]],'#2d5675',4,'#5aa6e6',50,14,1.4);
+  P([[240,384],[176,384]],'#2b6a70',5,'#8fe0e6',40,14,1.5);P([[176,306],[240,306]],'#2b6a70',5,'#c9f3f5',40,14,1.5);
+  // the cells and the drag-out tank on their frames, the wire through them
+  [206,614,656,734].forEach(x=>g.beam(x,150,x,408,5));
+  g.tankPP(200,70,420,80,{col:'#d5cebb',legs:false,shadow:false,floor:150});g.liquor(203,80,414,67,E.EL,t,{a0:.62,a1:.42});[340,480].forEach(x=>g.line([[x,74],[x,148]],'rgba(214,206,187,.9)',2.4));
+  [[206,340],[346,480],[486,614]].forEach(([a,b])=>{E.basket(g,a+10,82,b-a-20,14);E.basket(g,a+10,118,b-a-20,14)});
+  g.tankPP(650,82,90,68,{col:'#d5cebb',legs:false,shadow:false,floor:150});g.liquor(653,92,84,55,'#7fd0d6',t+1,{a0:.5,a1:.35});
+  E.wire(g,t,0,800,104,200/800,620/800,E.BARE,E.ZN,3,3+4*cz/160);
+  // circulation tank, pump, filter, heat exchanger
+  g.tankPP(240,262,280,146,{col:'#d5cebb',legs:false});g.liquor(243,280,274,125,E.EL,t,{a0:.66,a1:.46});
+  g.pump(556,398,9,t*14,E.EL);g.motor(530,370,22,14);
+  g.vessel(600,262,36,138,{col:'#8ea1b3',legs:false,seams:2});c.fillStyle='rgba(6,14,22,.7)';c.fillRect(606,290,24,96);for(let k=0;k<5;k++)g.line([[608+k*5,292],[608+k*5,384]],'rgba(230,224,200,.45)',2);
+  g.box(666,250,40,150,'#5d6f80',{d:4});for(let k=0;k<12;k++)g.line([[670+k*3,258],[670+k*3,392]],k%2?'rgba(255,255,255,.28)':'rgba(0,0,0,.3)',1.2);g.box(662,244,48,8,'#2c4a68',{d:2,shadow:false});g.box(662,398,48,8,'#2c4a68',{d:2,shadow:false});
+  // zinc dissolution tank: zinc in, the bath topped back up
+  g.tankPP(40,262,136,146,{col:'#d5cebb',legs:false});g.liquor(43,280,130,125,'#6fc7cf',t+2,{a0:.66,a1:.46});
+  c.save();c.beginPath();c.rect(43,280,130,125);c.clip();for(let k=0;k<26;k++){const xx=56+(k%9)*13+(k>17?6:0),yy=392-Math.floor(k/9)*10;c.beginPath();c.moveTo(xx-6,yy);c.lineTo(xx-3,yy-7);c.lineTo(xx+5,yy-6);c.lineTo(xx+6,yy);c.closePath();c.fillStyle=k%3?'#b4bec8':'#8c98a4';c.fill()}
+   for(let k=0;k<10;k++){const p=(t*.5+hr(k+30))%1;g.circ0(60+hr(k)*100,392-p*90,1.6,'rgba(223,232,239,.8)')}c.restore();
+  g.motor(88,236,40,22);g.line([[108,258],[108,370]],'#c9d4de',2);{const w=Math.cos(t*4)*16;g.line([[108-w,370],[108+w,370]],'#c9d4de',3)}
+  E.tag(g,'Overflow',300,190,'#8fe0e6','left');E.tag(g,'Filtered, cooled, back to the cells',320,40,'#8fe0e6','left');E.tag(g,'Drag-out back',520,196,'#bfeef1','left');E.tag(g,'Cooling water',740,420,'#5aa6e6');E.tag(g,'Zinc-rich',178,290,'#c9f3f5','left');
+  g.call(1,410,170,410,150);g.call(2,380,340);g.call(3,556,430,556,412);g.call(4,650,236,636,262);g.call(5,686,330);g.call(6,108,330);g.call(7,720,176,712,150);
+  return [['Bath','≈ 30–50 °C'],['Filtration','Continuous'],['Zinc per kAh','≈ 1.16 kg at 95 %'],['Zinc, 24 × 2.5 mm',ex.zn.toFixed(0)+' kg/h at 30 m/min']]}
+};
+const EX_EG={id:'eg',code:'Wire drawing',name:'Electro-galvanizing cells and rectifiers',prod:'Electro-galvanizing line',dur:24,
+ modes:[{id:'cell',label:'Inside the cells'},{id:'rect',label:'Thyristor or IGBT'},{id:'loop',label:'Electrolyte and zinc'}],
+ ranges:[{id:'c',label:'Zinc coat',min:10,max:160,step:5,val:100,unit:'g/m²'}],
+ lead:'The zinc plating section of an electro-galvanizing line, close up: the cells where zinc leaves the anodes and plates onto the wire, the rectifiers that drive it, and the electrolyte loop that keeps it working. The coat follows current and time in the cells, about 1.22 g of zinc for every ampere-hour. Thyristor rectifiers suit light coats of about 40 g/m²; IGBT rectifiers, with longer high-flow cells, take it up to about 160 g/m².',
+ calls:m=>m==='rect'?[['Thyristor rectifier','A mains transformer, a thyristor bridge and a DC choke. Proven and lower in cost, it suits light coats: about 40 g/m² on our lines.'],['DC with mains ripple','The thyristors switch with the mains, so the output current rises and falls with every cycle.'],['IGBT rectifier','IGBTs switch at high frequency through a small transformer. With longer, high-flow cells it carries the far larger current a heavy coat needs: up to about 160 g/m² on our lines.'],['Smooth DC','Very little ripple, and a high power factor on the supply side, which counts at tens of kiloamperes.'],['Closed-loop control','The current is measured and held on target, so the coat stays the same as speed or wire size changes.'],['Coat each one can lay','Move the zinc coat slider: four times the coat needs four times the ampere-hours.']]
+  :m==='loop'?[['Plating cells','Zinc anode baskets above and below the wires, the bath pumped through them.'],['Circulation tank','Takes the overflow from every cell.'],['Circulation pump','Sends the electrolyte through the filter and the cooler, back to the cells.'],['Filter','Continuous filtration keeps the bath clear, as IS 12753 notes for continuous plants.'],['Heat exchanger','The plating current warms the bath; cooling water holds it at about 30 to 50 °C.'],['Zinc dissolution tank','Where insoluble anodes are used, zinc is dissolved here to hold the zinc in the bath steady. With soluble anodes of 99.99 % zinc (IS 12753) the baskets are topped up instead.'],['Drag-out recovery','A still rinse catches the electrolyte carried out on the wire and sends it back.']]
+  :[['IGBT rectifiers','One per cell. The current each one sends sets the coat.'],['Contact rolls','Copper rolls between the cells make every wire the cathode (−).'],['Zinc anode baskets','Titanium baskets of zinc above and below the wires (+). IS 12753 recommends 99.99 % zinc for continuous plants.'],['Zinc onto the wire','Zinc ions cross the bath and plate onto the wire: about 1.22 g for every ampere-hour.'],['High-flow electrolyte','Pumped along the wires so fresh zinc keeps reaching the surface: the flow is what lets the current, and the coat, go up.'],['Return pump','The overflow falls into the tray and is pumped back under every cell.'],['The coat','Builds cell by cell, the wire coming out bright and even.']],
+ specs:[['Rectifiers','IGBT or thyristor'],['Coat','≈ 40 g/m² thyristor, up to ≈ 160 g/m² IGBT'],['Anodes','99.99 % zinc, or insoluble'],['Standard','IS 12753']],
+ draw(g,t,m,o){const cz=(o&&o.rv&&o.rv.c)||100;return m==='rect'?EGX.rect(g,t,cz):m==='loop'?EGX.loop(g,t,cz):EGX.cell(g,t,cz)}};
 const EX_WIRE=[
 {id:'slm',code:'Wire drawing',name:'Straight line wire drawing machine',prod:'Straight line wire drawing machine',dur:20,
  lead:'Wire runs from block to block in a straight line, with no twist. The blocks are inclined: the wire leaves the top of each block over a dancer roller and goes straight down into the die box of the next block. The dancer senses wire tension and the PLC trims each block’s AC drive to hold it steady. At every die the wire gets thinner and faster.',
@@ -3677,37 +3806,7 @@ const EX_WIRE=[
    g.label(n,x,y+70,{size:10,col:on?C.fg:C.muted});g.call(i+1,x-62,y-40)});
   return [['Product','ER70S-6 · AWS A5.18'],['Rod → wire','5.5 → 0.8–1.6 mm'],['Coating','Copper'],['Station',S[cur][0].toLowerCase()]];
  }},
-{id:'eg',code:'Wire drawing',name:'Electro-galvanizing line',prod:'Electro-galvanizing line',
- ranges:[{id:'n',label:'Strands',min:1,max:24,step:1,val:12}],
- lead:'Wire runs through cleaning, pickling and long electrolytic cells where zinc leaves the anodes and plates onto the wire, which is the cathode. Coating weight follows current and time in the cell, so it can be set closely.',
- calls:[['Payoffs','One coil per strand.'],['Electrolytic degreasing','Cleans the surface with current.'],['Pickling','Removes oxide before plating.'],['Zinc anodes','Dissolve into the electrolyte as Zn²⁺.'],['Wire as cathode','Contact rollers make the wire negative; zinc plates onto it.'],['Rectifier','DC current sets the coating weight.'],['Passivation + dryer','Protects the fresh zinc.'],['Take-up','Coilers or spoolers.']],
- specs:[['Strands','Multi-strand'],['Plating','Zinc electrolyte'],['Control','Rectifier current'],['Coating','Light, even, bright']],
- draw(g,t,m,o){const N=(o.rv&&o.rv.n)||12,sp=Math.min(9,90/N),y0=250-(N-1)*sp/2,ys=Array.from({length:N},(_,i)=>y0+i*sp),yl=ys[N-1],lw=Math.max(1,Math.min(3,sp*.35)),c=g.ctx;
-  // tanks in plan: PP rim, liquid surface with ripples
-  const TK=[[100,180,'#1f6f78','DEGREASE'],[190,230,'#2b6aa0','RINSE'],[240,310,'#8a8a3a','PICKLE'],[320,360,'#2b6aa0','RINSE'],[380,640,'#3d6a80','ZINC CELLS'],[650,700,'#25616a','PASSIV.']];
-  TK.forEach(([a,b,col,n],i)=>{c.fillStyle='#cfc8b4';c.fillRect(a-4,176,b-a+8,158);c.strokeStyle='rgba(4,10,18,.5)';c.lineWidth=1;c.strokeRect(a-4,176,b-a+8,158);
-   const lg=c.createLinearGradient(a,0,b,0);lg.addColorStop(0,wA(col,.95));lg.addColorStop(.5,wA(col,.75));lg.addColorStop(1,wA(col,.95));c.fillStyle=lg;c.fillRect(a,180,b-a,150);
-   c.save();c.beginPath();c.rect(a,180,b-a,150);c.clip();c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=1;for(let k=0;k<6;k++){const yy=190+((k*26+t*12+i*9)%150);c.beginPath();for(let x=a;x<=b;x+=6){const y=yy+Math.sin(x*.08+t*2+k)*2;x===a?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}c.restore();
-   g.label(n,(a+b)/2,348,{size:9.5})});
-  // dryer
-  g.box(708,180,42,150,'#3a2e24',{d:0,shadow:false});for(let k=0;k<3;k++){c.fillStyle=mix('#5a3a28','#ff8a3c',.5+.4*Math.sin(t*3+k));c.fillRect(714+k*12,190,5,130)}g.glow(729,255,40,'#ff7a2c',.2);
-  // zinc anodes in mesh baskets either side of the strands
-  [[y0-36,0],[yl+22,1]].forEach(([y])=>{c.fillStyle='#8f9ba6';c.fillRect(390,y,240,14);c.strokeStyle='rgba(40,50,60,.45)';c.lineWidth=1;for(let x=394;x<630;x+=8){c.beginPath();c.moveTo(x,y);c.lineTo(x+6,y+14);c.stroke()}c.strokeStyle='rgba(255,255,255,.35)';c.strokeRect(390,y,240,14)});
-  // Zn2+ travelling from the anodes to the wire
-  for(let k=0;k<34;k++){const p=(t*.8+hr(k+3))%1,x=400+hr(k)*225,upper=k%2===0,wy=ys[k%N],ay=upper?y0-22:yl+22;g.circ0(x,lerp(ay,wy,p),1.8,rgba('#dfe7ee',.9-p*.5))}
-  // rectifier, copper bus bars: + to the anodes, - to the contact roll
-  g.hmi(462,24,136,66,[.7,.72,.69],{txt:'DC',lamps:['#4fbf8c','#e8a317']});
-  g.line([[500,90],[500,y0-36]],'#c8743a',4);g.text('+',512,122,{size:14,w:700,col:C.heat});
-  g.line([[560,90],[560,104],[385,104],[385,y0-14]],'#c8743a',4);g.text('−',575,122,{size:15,w:700,col:C.water});
-  c.beginPath();c.arc(385,y0-8,8,0,TAU);const rg=c.createRadialGradient(382,y0-11,1,385,y0-8,8);rg.addColorStop(0,'#f0b98e');rg.addColorStop(1,'#7a3f1a');c.fillStyle=rg;c.fill();
-  // payoffs (coils from above) and the take-up
-  const npo=Math.min(N,10);for(let i=0;i<npo;i++){const y=y0+(yl-y0)*(npo>1?i/(npo-1):.5),r=Math.min(8,sp*.5+3);c.beginPath();c.arc(45,y,r,0,TAU);c.strokeStyle='#8a6a4a';c.lineWidth=2.4;c.stroke();c.beginPath();c.arc(45,y,r*.45,0,TAU);c.strokeStyle='#5a4636';c.lineWidth=1.2;c.stroke()}
-  ys.forEach((y,i)=>{g.line([[50,y],[380,y]],'#8b97a3',lw);g.line([[380,y],[640,y]],mix('#8b97a3','#e6edf3',.5),lw);g.line([[640,y],[780,y]],'#e6edf3',lw);if(N<=12||i%Math.ceil(N/12)===0)g.flow([[50,y],[780,y]],t+i*.13,90,44,'#ffffff',lw*.6)});
-  g.box(770,y0-12,20,yl-y0+24,'#3b5672',{d:3,shadow:false});
-  const J=30,L=30,v=40,eta=.95,d=2.5,gsm=J*100*(L/v/60)*1.2195*eta,I=J*100*Math.PI*d/1000*L;
-  g.call(1,45,y0-30,45,y0-10);g.call(2,140,164,140,180);g.call(3,275,164,275,180);g.call(4,610,y0-56,610,y0-36);g.call(5,385,yl+56,385,yl+8);g.call(6,610,58);g.call(7,700,164,700,180);g.call(8,780,yl+40,780,yl+12);
-  return [['Strands',String(N)],['Coating',gsm.toFixed(0)+' g/m² · '+(gsm/7.14).toFixed(1)+' µm'],['Per strand',Math.round(I)+' A'],['Rectifier',(I*N/1000).toFixed(1)+' kA']];
- }},
+EX_EG,
 ];
 
 /* ---------- galvanizing exhibits ---------- */
@@ -5392,25 +5491,32 @@ const LINES=[
   return [['Throughput',tph.toFixed(2)+' t/h'],['Coated area',Math.round(area).toLocaleString('en-IN')+' m²/h'],['In the borax',(bx?bx.s.L/r.v*60:0).toFixed(1)+' s'],['Borax at 1 g/m²',(area/1000).toFixed(1)+' kg/h']]}},
 
 {id:'egl',code:'SHIVAS Reinplast',name:'Electro-galvanizing line',prod:'Electro-galvanizing line',
- lead:'Zinc plated from an acid bath at high current density, for a bright, even, thin coat. Electrolytic cleaning and pickling up front, plating cells and rectifiers in the middle, passivation and drying before the take-up. Run it on drawn coils or put a drawing machine in line.',
- opts:[{k:'dr',label:'Drawing',vals:[['off','Not in line'],['on','Inline drawing']]},{k:'tu',label:'Take-up',vals:[['spool','Spoolers'],['coil','Coilers']]}],
- ranges:[{id:'n',label:'Strands',min:1,max:40,step:1,val:24},{id:'v',label:'Speed',min:10,max:120,step:1,val:60,unit:'m/min'},{id:'d',label:'Wire Ø',min:1.2,max:5,step:.05,val:2.5,unit:'mm'},{id:'c',label:'Zinc coat',min:10,max:60,step:1,val:25,unit:'g/m²'}],
+ lead:'Wire cleaned the fumeless way, then plated with zinc by current, in the order IS 12753 sets out: pickle, rinse, clean electrolytically, rinse, plate, rinse, passivate, dry. Covered HCl tanks pickle with no fume in the shop, and an acid dip leaves the steel active for the zinc. Thyristor rectifiers suit light coats of about 40 g/m²; IGBT rectifiers, with longer high-flow cells and the zinc make-up to match, plate heavy coats up to about 160 g/m².',
+ opts:[{k:'rect',label:'Rectifiers',vals:[['igbt','IGBT · heavy coats'],['scr','Thyristor · light coats']]},{k:'dr',label:'Drawing',vals:[['off','Not in line'],['on','Inline drawing']]},{k:'tu',label:'Take-up',vals:[['coil','Coilers'],['spool','Spoolers']]}],
+ ranges:[{id:'n',label:'Strands',min:1,max:40,step:1,val:24},{id:'v',label:'Speed',min:5,max:90,step:1,val:30,unit:'m/min'},{id:'d',label:'Wire Ø',min:1.2,max:5,step:.05,val:2.5,unit:'mm'},{id:'c',label:'Zinc coat',min:10,max:160,step:5,val:100,unit:'g/m²'}],
  stages:[
   {ty:'payoff',z:'pay',lab:'PAY-OFF',by:'T',w:1,wc:WC.drawn,name:'Pay-offs',what:'A pay-off per strand for drawn wire coils, or rod pay-offs when drawing is in line.',p:[['Feed','Wire coils or rod'],['Built by','SHIVAS Technology']]},
   DRAW,
-  {ty:'tank',z:'pre',lab:'E-DEGREASE',by:'R',w:1.05,L:4,liq:LQ.degr,hot:1,elec:1,cover:1,name:'Electrolytic degreasing',what:'Alkaline cleaner with current through the wire. Gas at the surface scrubs off soap and oil in seconds.',p:[['Chemistry','Alkaline cleaner'],['Temperature','50–70 °C'],['Current','≈ 5–15 A/dm²'],['Build','PP-H cell, steel electrodes, PTFE heating']]},
-  {ty:'tank',z:'pre',lab:'RINSE',by:'R',w:.75,L:1.5,liq:LQ.rinse,name:'Rinse',what:'Keeps cleaner out of the pickle.',p:[['Flow','Overflow to ETP'],['Build','PP-H tank']]},
-  {ty:'tank',z:'pre',lab:'E-PICKLE',by:'R',w:1.1,L:6,liq:LQ.acid,elec:1,cover:1,wc:WC.bare,name:'Electrolytic pickling',what:'Acid with current activates the steel just before plating. It’s covered and extracted like any fumeless tank.',p:[['Chemistry','HCl or H₂SO₄'],['Temperature','Ambient to 40 °C'],['Fume','Covered, to scrubber'],['Build','PP-H cell, FRP lid']]},
-  RINSE(2),
-  {ty:'cells',z:'coat',lab:'ZINC PLATING',by:'R',w:2.1,L:30,liq:LQ.plate,wc:WC.eg,name:'Zinc plating cells',what:'Acid zinc electrolyte between zinc anodes, with the wire as cathode fed through contact rolls. Plated length and current set the coating weight.',p:[['Electrolyte','Acid zinc sulphate / chloride'],['Temperature','≈ 30–50 °C'],['Current','≈ 20–60 A/dm²'],['Build','PP-H cells, anodes, contact rolls, rectifiers']]},
-  {ty:'tank',z:'post',lab:'DRAG-OUT',by:'R',w:.8,L:1.5,liq:LQ.plate,name:'Drag-out recovery',what:'A still rinse catches the electrolyte carried out on the wire and returns it to the cells.',p:[['Return','To plating cells'],['Build','PP-H tank']]},
-  {ty:'tank',z:'post',lab:'PASSIVATE',by:'R',w:.85,L:2,liq:LQ.pass,name:'Passivation',what:'A trivalent or chrome-free passivate gives a bright finish and holds off white rust.',p:[['Chemistry','Trivalent / chrome-free'],['Build','PP-H tank, dosing']]},
+  {ty:'tank',z:'pre',lab:'DEGREASE',by:'R',w:1.05,L:6,liq:LQ.degr,hot:1,cover:1,name:'Hot alkaline degreasing',what:'Hot alkaline cleaner strips the drawing soap and oil, so the acid can reach the steel.',p:[['Chemistry','Caustic-based cleaner'],['Temperature','60–80 °C'],['Build','PP-H tank, PTFE heating, oil skimmer']]},
+  {ty:'tank',z:'pre',lab:'HOT RINSE',by:'R',w:.8,L:2,liq:LQ.rinse,hot:1,name:'Hot rinse',what:'Stops alkaline cleaner from dragging into the acid.',p:[['Temperature','50–60 °C'],['Overflow','To ETP'],['Build','PP-H tank']]},
+  {ty:'tank',z:'pre',lab:'HCl × 2',by:'R',w:1.7,L:14,liq:LQ.acid,cover:1,wc:WC.bare,name:'Fumeless HCl pickling',what:'Two covered HCl tanks in series take off rust and scale. Close-fitting FRP lids, water seals and slot extraction keep the fume in the tank, and the acid cascades against the wire, so it is used up before it goes to regeneration.',p:[['Chemistry','HCl 12–18 % + inhibitor'],['Temperature','Ambient to 35 °C'],['Fume','Lids and slot extraction, to the scrubber'],['Spent acid','To acid regeneration'],['Build','PP-H tanks, FRP lids, water seals']]},
+  RINSE(3),
+  {ty:'tank',z:'pre',lab:'E-CLEAN',by:'R',w:1,L:3,liq:LQ.degr,hot:1,elec:1,cover:1,name:'Electrolytic cleaning',what:'Alkaline cleaner with current through the wire lifts the last smut and oil in seconds, so the zinc bonds everywhere.',p:[['Chemistry','Alkaline cleaner'],['Temperature','50–70 °C'],['Current','≈ 5–15 A/dm²'],['Build','PP-H cell, steel electrodes, PTFE heating']]},
+  RINSE(1.5),
+  {ty:'tank',z:'pre',lab:'ACTIVATE',by:'R',w:.9,L:2,liq:LQ.acid,cover:1,name:'Acid activation',what:'A short acid dip takes off the film the cleaner leaves, so the steel goes into the zinc active.',p:[['Chemistry','HCl or H₂SO₄'],['Temperature','Ambient to 40 °C'],['Build','PP-H tank, FRP lid']]},
+  {ty:'cells',z:'coat',lab:'ZINC PLATING',by:'R',w:2.6,liq:LQ.plate,wc:WC.eg,
+   name:o=>o.rect==='scr'?'Zinc plating cells, thyristor rectifiers':'Zinc plating cells, IGBT rectifiers',
+   what:o=>o.rect==='scr'?'Wires run between zinc anodes in an acid zinc bath, each made the cathode through copper contact rolls. Thyristor rectifiers drive the current: a proven, lower-cost choice for light coats of about 40 g/m².':'Wires run between zinc anodes in an acid zinc bath, each made the cathode through copper contact rolls. IGBT rectifiers give smooth DC held on target, and with more cells and high-flow electrolyte the line carries the far larger current a heavy coat needs: up to about 160 g/m². The drawing adds a cell for every 40 g/m².',
+   p:o=>[['Electrolyte','Acid zinc sulphate / chloride'],['Temperature','≈ 30–50 °C'],['Current density','≈ 20–60 A/dm²'],['Rectifiers',o.rect==='scr'?'Thyristor, one per cell':'IGBT, one per cell'],['Coat',o.rect==='scr'?'Light, up to ≈ 40 g/m²':'Up to ≈ 160 g/m²'],['Anodes','99.99 % zinc (IS 12753), or insoluble with zinc dissolution']]},
+  {ty:'tank',z:'post',lab:'DRAG-OUT',by:'R',w:.8,L:1.5,liq:LQ.plate,name:'Drag-out recovery',what:'A still rinse catches the electrolyte carried out on the wire and returns it to the cells.',p:[['Return','To the plating cells'],['Build','PP-H tank']]},
+  {...RINSE(1.5),z:'post'},
+  {ty:'tank',z:'post',lab:'PASSIVATE',by:'R',w:.85,L:2,liq:LQ.pass,name:'Passivation',what:'A trivalent or chrome-free passivate holds off white rust. It takes a little zinc with it, so the cells plate a little extra to allow for it, as IS 12753 advises.',p:[['Chemistry','Trivalent / chrome-free'],['Build','PP-H tank, dosing']]},
   {ty:'dryer',z:'post',lab:'DRYER',by:'RT',w:.9,L:3,name:'Hot rinse + dryer',what:'A hot water rinse, then hot air, so the wire is dry before it is wound.',p:[['Rinse','≈ 60 °C'],['Air','≈ 100–130 °C']]},
   TAKEUP],
- utils:[['Fume scrubber + FRP blower','Covered degreasing and pickling cells extract to the scrubber.','R'],['Electrolyte filtration + cooling','A filter and heat exchanger loop keeps the bath clean and at temperature.','R'],['Zinc make-up','Anode top-up or a zinc dissolution tank holds the metal concentration steady.','R'],['ETP + ZLD','Rinse and drag-out bleed treated and reused.','R']],
+ utils:[['Fume scrubber + FRP blower','The covered degreasing, pickling, cleaning and activation tanks extract to a packed-bed scrubber.','R'],['Rectifiers','IGBT for heavy coats or thyristor for light ones, one per plating cell, water-cooled, on copper busbars.','R'],['Electrolyte circulation, filtration + cooling','High-flow pumps, continuous filtration and a heat exchanger keep the bath clean and at temperature.','R'],['Zinc make-up','Baskets of 99.99 % zinc anodes topped up, or insoluble anodes with a zinc dissolution tank.','R'],['ETP + ZLD','Rinse and drag-out bleed treated and reused.','R']],
  coat:['Plating cells, anodes and rectifiers','R'],
- calc(r,st){const tph=r.n*r.v*60*kgm(r.d)/1000,area=r.n*Math.PI*r.d/1000*r.v*60,I=area*r.c/(1.2195*.95),cell=st.find(L=>L.s.ty==='cells'),Lp=cell?cell.s.L:30,J=I/(r.n*Math.PI*(r.d/100)*Lp*10);
-  return [['Throughput',tph.toFixed(2)+' t/h'],['Plated area',Math.round(area).toLocaleString('en-IN')+' m²/h'],['Plating current',(I/1000).toFixed(1)+' kA'],['Current density',J.toFixed(0)+' A/dm²'+(J>60?' · high':''),J>60]]}}
+ calc(r,st,o){const c=r.c,tph=r.n*r.v*60*kgm(r.d)/1000,area=r.n*Math.PI*r.d/1000*r.v*60,I=area*c/(1.2195*.95),tz=c*3600/(1.2195*.95*4000),Lz=tz*r.v/60,over=!!o&&o.rect==='scr'&&c>40;
+  return [['Coating',over?c+' g/m² · thyristor limit ≈ 40':c+' g/m² · '+(c/7.14).toFixed(1)+' µm',over],['Throughput',tph.toFixed(2)+' t/h'],['Plating current',(I/1000).toFixed(1)+' kA'],['Plating zone','≈ '+Lz.toFixed(0)+' m at 40 A/dm²']]}}
 ];
 
 function LineXP(root,lines,turnEl){
@@ -5431,7 +5537,7 @@ function LineXP(root,lines,turnEl){
   for(let k=1;k<st.length;k++){acc+=wt[k-1];const df=Math.abs(acc-(tot-acc));if(df<bd){bd=df;best=k}}
   const rows=[st.slice(0,best),st.slice(best)],X0=20,X1=752,Y=[128,343],out=[];let n=0;
   rows.forEach((r,ri)=>{const sw=r.reduce((a,s)=>a+(s.w||1),0),u=(X1-X0)/sw;let cx=0;r.forEach(s=>{const w=(s.w||1)*u,x=ri===0?X0+cx:X1-cx-w;cx+=w;out.push({s,n:++n,row:ri,x,w,Y:Y[ri],dir:ri?-1:1})})});
-  let wc=WC.rod;out.forEach(L=>{L.p=spath(L);const pre=wc;if(L.s.wc)wc=L.s.wc;L.wc=L.s.ty==='ephos'?pre:wc});
+  let wc=WC.rod;out.forEach(L=>{L.p=spath(L);const pre=wc;if(L.s.wc)wc=L.s.wc;L.wc=(L.s.ty==='ephos'||L.s.ty==='cells')?pre:wc});
   const r1=out.filter(L=>!L.row),r2=out.filter(L=>L.row);
   self.turn=[[X1,Y[0]],[768,Y[0]],[784,Y[0]+16],[784,Y[1]-16],[768,Y[1]],[X1,Y[1]]];self.turnC=r1.length?r1[r1.length-1].wc:WC.rod;
   self.path=[].concat(...r1.map(L=>L.p),self.turn,...r2.map(L=>L.p));self.lay=out;}
@@ -5450,7 +5556,7 @@ function LineXP(root,lines,turnEl){
   if(io)io.disconnect();io=new IntersectionObserver(es=>{if(performance.now()<self.lock)return;es.forEach(e=>{if(e.isIntersecting)setHL(+e.target.dataset.n,false)})},{rootMargin:'-46% 0px -50% 0px'});
   list.querySelectorAll('.ln-s').forEach(li=>io.observe(li));
   root.querySelector('.ln-utils').innerHTML=`<h4>Around the line</h4><ul>${ln().utils.map(u=>`<li><b>${u[0]} <em style="font:500 9.5px var(--f-mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:${u[2]==='T'?'#e8a317':'#25adb8'}">· ${LBY[u[2]][0]}</em></b><span>${u[1]}</span></li>`).join('')}</ul>`;}
- function renderHud(){const ro=ln().calc(self.rv,self.lay);hud.innerHTML=ro.map(r=>`<div><span>${r[0]}</span><b${r[2]?' class="ln-hud-w"':''}>${r[1]}</b></div>`).join('');list.querySelectorAll('dd[data-dw]').forEach(dd=>dd.textContent=dwell(+dd.dataset.dw))}
+ function renderHud(){const ro=ln().calc(self.rv,self.lay,self.opt);hud.innerHTML=ro.map(r=>`<div><span>${r[0]}</span><b${r[2]?' class="ln-hud-w"':''}>${r[1]}</b></div>`).join('');list.querySelectorAll('dd[data-dw]').forEach(dd=>dd.textContent=dwell(+dd.dataset.dw))}
  function renderNow(){const L=self.lay.find(q=>q.n===self.hl);nowEl.innerHTML=L?`<i>${String(L.n).padStart(2,'0')} / ${self.lay.length}</i>${tx(L.s.name)}`:`<i>${self.lay.length} stages</i>Tap a number or scroll the list`}
  function renderTurn(){if(!turnEl)return;const l=ln(),o=self.opt,has=k=>self.lay.some(L=>L.s.k===k||L.s.ty===k);
   const rod=l.id==='fpl'||l.rod,rows=[['Pay-off stands',rod?'Rod pay-offs and butt welder':'One per strand','T',1]];
@@ -5516,6 +5622,9 @@ function LineXP(root,lines,turnEl){
   lay.forEach(L=>{if(L.s.ty!=='ephos')return;const a=L.p[2],b=L.p[3],gr=c.createLinearGradient(a[0],0,b[0],0);gr.addColorStop(0,L.wc);gr.addColorStop(.85,WC.phos);gr.addColorStop(1,WC.phos);
    offs.forEach(o=>{g.line([[a[0],a[1]+o],[b[0],b[1]+o]],gr,2.3);g.line(L.p.slice(3).map(([px,py])=>[px,py+o]),WC.phos,2.3)});
    for(let k=0;k<12;k++){const f=(k+.5)/12,ph=(t*1.3+k*.61)%1;if(ph>.45)continue;g.circ0(lerp(a[0],b[0],f),a[1]+offs[k%offs.length]+(k%2?-.6:.6),.7+f*.7,`rgba(236,244,240,${(f*(.45-ph)*2).toFixed(2)})`)}});
+  /* V88: in the plating cells the wire turns from bare steel to zinc, thicker the heavier the coat */
+  lay.forEach(L=>{if(L.s.ty!=='cells')return;const a=L.p[2],b=L.p[3],gr=c.createLinearGradient(a[0],0,b[0],0),th=2.3+Math.min(1.8,(rv.c||40)/90);gr.addColorStop(0,L.wc);gr.addColorStop(.92,WC.eg);gr.addColorStop(1,WC.eg);
+   offs.forEach(o=>{g.line([[a[0],a[1]+o],[b[0],b[1]+o]],gr,th);g.line(L.p.slice(3).map(([px,py])=>[px,py+o]),WC.eg,2.3)})});
   // highlight frame + bubbles + labels
   lay.forEach(L=>{const on=L.n===hl;if(on)g.rr(L.x+1,L.Y-60,L.w-2,170,5,null,'#e8a317',1.6,[6,4]);
    fitLabel(g,L.s.lab+(L.s.ty==='payoff'||L.s.ty==='takeup'?' ×'+N:''),L.x+L.w/2,L.Y+104,L.w-6,9.5,on?C.fg:C.muted);
@@ -5582,9 +5691,21 @@ function LineXP(root,lines,turnEl){
   g.tankPP(tx0,top,tw,bot-top,{col:'#d5cebb',legs:false,floor:bot});g.liquor(tx0+3,lq,tw-6,bot-lq-3,s.liq,t+x,{a0:.72,a1:.48});
   g.line([[tx0+5,bot],[tx0+5,bot+6]],'#4d6278',2);g.line([[tx0+tw-5,bot],[tx0+tw-5,bot+6]],'#4d6278',2);
   [x+w*.2,x+w*.8].forEach(px=>{c.beginPath();c.arc(px,Y+51,4.5,0,TAU);c.fillStyle='#4a5d70';c.fill();c.strokeStyle='#c9d4de';c.lineWidth=1;c.stroke()});
-  if(ty==='cells'){const n=Math.max(3,Math.floor(w/34));for(let k=0;k<n;k++){const ax=x+w*.24+k*(w*.52)/n,aw=(w*.52)/n-6;[Y+38,Y+65].forEach(ay=>{c.fillStyle='#9aa6b2';c.fillRect(ax,ay,aw,9);c.strokeStyle='rgba(40,50,60,.45)';c.lineWidth=1;for(let q=ax;q<ax+aw;q+=5){c.beginPath();c.moveTo(q,ay);c.lineTo(q+3,ay+9);c.stroke()}})}
-   g.rise(x+w*.24,lq+4,w*.52,30,t,10,'#e7edf3',26,1.3);
-   g.box(cx-26,Y-46,52,22,'#c9d1d9',{d:3,shadow:false});c.fillStyle='#071320';c.fillRect(cx-20,Y-42,40,10);g.text('DC',cx,Y-37,{size:8.5,w:700,col:'#e8a317'});g.line([[cx-26,Y-35],[x+w*.24,Y-35],[x+w*.24,Y+6]],'#c8743a',2.4);g.line([[cx+26,Y-35],[x+w*.76,Y-35],[x+w*.76,Y+6]],'#c8743a',2.4);
+  /* V88: the plating section. A cell for every 40 g/m² (one with thyristors), anodes above and below the wire,
+     zinc ions crossing to it, a rectifier module per cell with its output on a small screen: flat for IGBT,
+     rippled for thyristors; + to the anodes, − to the contact rolls at the ends */
+  if(ty==='cells'){const cz=self.rv.c||40,ig=self.opt.rect!=='scr',k=ig?Math.max(1,Math.min(4,Math.ceil(cz/40))):1,i0=x+w*.21,i1=x+w*.79,sw=(i1-i0)/k;
+   for(let q=0;q<k;q++){const sx=i0+q*sw,na=Math.max(2,Math.round((sw-6)/15));
+    for(let j=0;j<na;j++){const ax=sx+3+j*(sw-6)/na,aw=(sw-6)/na-3;[Y+38,Y+65].forEach(ay=>{c.fillStyle='#9aa6b2';c.fillRect(ax,ay,aw,9);c.strokeStyle='rgba(40,50,60,.45)';c.lineWidth=1;for(let qq=ax;qq<ax+aw;qq+=5){c.beginPath();c.moveTo(qq,ay);c.lineTo(qq+3,ay+9);c.stroke()}})}
+    if(q)g.line([[sx,Y+28],[sx,bot-4]],'rgba(214,206,187,.9)',2)}
+   c.beginPath();for(let j=0;j<18;j++){const p=(t*1.1+hr(j+7))%1,xx=i0+hr(j)*(i1-i0),yy=j%2?lerp(Y+47,Y+54,p):lerp(Y+65,Y+58,p);c.moveTo(xx+1.3,yy);c.arc(xx,yy,1.3,0,TAU)}c.fillStyle='rgba(223,232,239,.9)';c.fill();
+   const bx0=i0-4,bw=i1-i0+8,warn=!ig&&cz>40;g.box(bx0,Y-54,bw,26,ig?'#c9d1d9':'#bfc5cb',{d:3,shadow:false});
+   for(let q=0;q<k;q++){const mx=i0+q*sw+sw/2,hw=Math.min(18,sw*.38),s0=mx-hw,s1=mx+hw;c.fillStyle='#071320';c.fillRect(s0,Y-50,s1-s0,11);
+    c.beginPath();for(let xx=s0+1;xx<=s1-1;xx+=1){const ph=(xx-s0)*.9+t*30,yy=ig?Y-44.5+Math.sin(ph*2.3)*.3:Y-43+(1-Math.abs(Math.sin(ph*.5)))*-2.6;xx===s0+1?c.moveTo(xx,yy):c.lineTo(xx,yy)}c.strokeStyle=warn?'#ff7a5c':ig?'#4fbf8c':'#e8a317';c.lineWidth=1;c.stroke();
+    g.line([[mx-hw*.5,Y-28],[mx-hw*.5,Y+38]],'#c8743a',1.8)}
+   if(!g.small)g.text(ig?'IGBT':'THYRISTOR',bx0+bw/2,Y-34,{size:7,w:700,col:ig?'#0e5a62':'#7a4a00'});
+   if(warn)g.rr(bx0-3,Y-57,bw+6,32,4,null,'#ff7a5c',1.6,[4,3]);
+   g.line([[bx0,Y-41],[x+w*.07,Y-41],[x+w*.07,Y-14]],'#4f7fb0',2.2);g.line([[bx0+bw,Y-41],[x+w*.93,Y-41],[x+w*.93,Y-14]],'#4f7fb0',2.2);
    [x+w*.07,x+w*.93].forEach(px=>{c.beginPath();c.arc(px,Y-8,6,0,TAU);const rg=c.createRadialGradient(px-2,Y-10,1,px,Y-8,6);rg.addColorStop(0,'#f0b98e');rg.addColorStop(1,'#7a3f1a');c.fillStyle=rg;c.fill()});return}
   if(s.elec){for(let k=0;k<3;k++){const ex=x+w*(.32+.18*k);g.cyl(ex-2,lq+6,4,bot-lq-14,'#7f93a8',true)}g.rise(x+w*.25,lq+4,w*.5,bot-lq-12,t,9,'#e7edf3',24,1.3)}
   if(s.fines){g.fall(x+w*.24,Y+64,w*.52,22,t,7,'#7a6450',9,2);c.fillStyle='rgba(98,78,58,.5)';c.beginPath();c.moveTo(x+w*.28,bot-3);c.quadraticCurveTo(cx,bot-11,x+w*.72,bot-3);c.closePath();c.fill()}
