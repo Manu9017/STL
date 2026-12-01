@@ -1,8 +1,8 @@
 SHIVAS website: notes for the developer (1 Dec 2026)
 
 THE FILE
-SHIVAS-website-final-2026-12-01-v19.zip is the complete new website for www.shivastechnology.com.
-- It replaces every earlier zip (v5 to v18). If one of those is already online, upload this whole zip over it,
+SHIVAS-website-final-2026-12-01-v20.zip is the complete new website for www.shivastechnology.com.
+- It replaces every earlier zip (v5 to v19). If one of those is already online, upload this whole zip over it,
   then delete the file calculators/wire-weight.html from the server: that calculator was removed and its
   page is no longer linked from anywhere.
 - Static files only: HTML, CSS, JavaScript and images. No PHP, no database, no build step.
@@ -53,8 +53,11 @@ CHECKS AFTER UPLOAD
   no colour key.
 - On the Galvanizing page, the line under "How galvanizing works" (degreasing to passivation) moves by
   itself and starts again after passivation. On the pultrusion page the profile changes after each cut.
-- On the Reinplast page, "Wire pretreatment lines" comes first and has five tabs, including the inline
-  electrolytic phosphating line and the inline borax coating line, and https://www.shivastechnology.com/calculators/phosphating-line.html opens.
+- On the Reinplast page, the wire lines come first, in two sections: "Wire galvanizing lines" (two tabs:
+  continuous galvanizing, electro-galvanizing), then "Rod pretreatment before drawing" (three tabs: fumeless
+  pickling, inline electrolytic phosphating, inline borax coating), each with its own turnkey list.
+  https://www.shivastechnology.com/reinplast.html#l-bxl opens the Reinplast page on the borax line, and
+  https://www.shivastechnology.com/calculators/phosphating-line.html opens.
 - The 3D models (for example /v/arp-10.html and /v/dross-grab.html) show the model only: no Drawings,
   Documents or design data tabs.
 - On the pultrusion page, picking "Fan deck plank" changes the profile coming out of the line.
@@ -68,7 +71,7 @@ CHECKS AFTER UPLOAD
   furnaces, acid regeneration and effluent, zinc recovery and dross removal).
 - On the Reinplast page, the section "Acid regeneration, effluent and ZLD" opens with the acid regeneration
   animation, which has three buttons under it: Whole plant, Inside the roaster, Gas and acid.
-- On the Reinplast page, under "Wire pretreatment lines", the Electro-galvanizing line tab has a Rectifiers
+- On the Reinplast page, under "Wire galvanizing lines", the Electro-galvanizing line tab has a Rectifiers
   choice (IGBT or Thyristor), a Line choice (Standard or Longer, annealing in line) and a zinc coat slider
   up to 160 g/m². On the Wire drawing page, "Wire coating
   lines" has the tab "Electro-galvanizing cells and rectifiers" with three buttons under it.
