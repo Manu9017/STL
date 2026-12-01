@@ -124,7 +124,7 @@
 :root:not(#_) body[data-pt="home"] #enquire{--ico:var(--i-chat)}
 :root:not(#_) body[data-pt="app"] :is(#dip,#wire,#hdg-machines,#hdg-fume,#hdg-flux,#wire-machines,#wire-takeup,#wire-coating,#rein-machines,#rein-fume,#rein-water){--ico:var(--i-play)}
 :root:not(#_) body[data-pt="app"] #kettle{--ico:var(--i-flame)}
-:root:not(#_) body[data-pt="app"] :is(#plants,#rein-lines,#rein-plants){--ico:var(--i-factory)}
+:root:not(#_) body[data-pt="app"] :is(#plants,#rein-lines,#rein-rod,#rein-plants){--ico:var(--i-factory)}
 :root:not(#_) body[data-pt="app"] :is(#hall,#rein-3d){--ico:var(--i-cube)}
 :root:not(#_) body[data-pt="app"] :is(#range,#rein-range){--ico:var(--i-grid)}
 :root:not(#_) body[data-pt="app"] :is(#tools,#rein-calc){--ico:var(--i-calc)}
@@ -295,8 +295,8 @@
 :root:not(#_) #app[data-page="hdg"] :is(#kettle,#hdg-fume,#range,#standards){background:var(--s-band)!important}
 :root:not(#_) #app[data-page="wire"] :is(#plants,#wire-takeup,#tools){background:var(--s-band)!important}
 :root:not(#_) #app[data-page="wire"] :is(#wire-machines,#wire-coating){background:#fff!important}
-:root:not(#_) #app[data-brand="rein"] :is(#rein-lines,#rein-plants,#rein-fume,#rein-range){background:#fff!important}
-:root:not(#_) #app[data-brand="rein"] :is(#rein-machines,#rein-loop,#rein-water,#rein-calc){background:var(--s-band)!important}
+:root:not(#_) #app[data-brand="rein"] :is(#rein-lines,#rein-machines,#rein-loop,#rein-water,#rein-range){background:#fff!important}
+:root:not(#_) #app[data-brand="rein"] :is(#rein-rod,#rein-plants,#rein-fume,#rein-calc){background:var(--s-band)!important}
 /* the 3D model list beside the viewer: dark cards on the dark band, the chosen model marked in amber */
 :root:not(#_) body[data-pt="app"] #app section.hall-sec .hall-card{background:var(--s-dark2)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:10px!important;color:var(--s-on-dark)!important}
 :root:not(#_) body[data-pt="app"] #app section.hall-sec .hall-card[aria-pressed="true"]{border-color:#ffc35a!important;box-shadow:inset 4px 0 0 #ffc35a!important}
@@ -326,10 +326,10 @@
 :root:not(#_)[data-theme="dark"] body[data-pt="home"] #models3d .more a{color:#ffc35a!important;border-color:#ffc35a}
 :root:not(#_)[data-theme="dark"] #app[data-page="hdg"] :is(#plants,#hdg-machines,#hdg-flux,#tools),
 :root:not(#_)[data-theme="dark"] #app[data-page="wire"] :is(#wire-machines,#wire-coating),
-:root:not(#_)[data-theme="dark"] #app[data-brand="rein"] :is(#rein-lines,#rein-plants,#rein-fume,#rein-range){background:var(--s-page)!important}
+:root:not(#_)[data-theme="dark"] #app[data-brand="rein"] :is(#rein-lines,#rein-machines,#rein-loop,#rein-water,#rein-range){background:var(--s-page)!important}
 :root:not(#_)[data-theme="dark"] #app[data-page="hdg"] :is(#kettle,#hdg-fume,#range,#standards),
 :root:not(#_)[data-theme="dark"] #app[data-page="wire"] :is(#plants,#wire-takeup,#tools),
-:root:not(#_)[data-theme="dark"] #app[data-brand="rein"] :is(#rein-machines,#rein-loop,#rein-water,#rein-calc){background:var(--s-band)!important}
+:root:not(#_)[data-theme="dark"] #app[data-brand="rein"] :is(#rein-rod,#rein-plants,#rein-fume,#rein-calc){background:var(--s-band)!important}
 
 /* contrast on the new surfaces: the about page's teal labels on the page tone, links in dark Reinplast panels */
 :root:not(#_):not([data-theme="dark"]) body[data-pt="page"] .ab-eye{color:var(--s-rein-x)!important}
@@ -411,3 +411,15 @@
 :root:not(#_) #dip .v55-play:focus-visible{outline:2px solid #ffc35a;outline-offset:2px}
 :root:not(#_) #dip .v55-play span{font-size:12px;font-variant-emoji:text}
 @media (max-width:760px){:root:not(#_) #dip .v55-play{height:44px}}
+
+/* ============================== 15. WIRE LINES IN GROUPS (1 Dec 2026) ==============================
+   Owner: the wire lines split into groups like the explorers (galvanizing lines in #rein-lines, rod pretreatment
+   before drawing in #rein-rod). The second group's turnkey list stands alone, so on wide screens its heading and
+   text sit beside the list instead of leaving half the row empty. */
+:root:not(#_) #app .ln-more.ln-solo{grid-template-columns:minmax(0,1fr)}
+@media (min-width:961px){
+ :root:not(#_) #app .ln-solo .ln-turn{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto auto auto 1fr;column-gap:28px}
+ :root:not(#_) #app .ln-solo .ln-turn>:not(.ln-scope){grid-column:1}
+ :root:not(#_) #app .ln-solo .ln-turn>.ln-scope{grid-column:2;grid-row:1/span 4}
+ :root:not(#_) #app .ln-solo .ln-turn>.card-btn{align-self:start;justify-self:start}
+}

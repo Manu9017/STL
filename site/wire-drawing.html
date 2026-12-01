@@ -2119,13 +2119,12 @@ html{scroll-padding-top:calc(var(--nav-h,60px) + 12px)} /* V35 scroll-pad */
 </section>
 <section class="xp-sec rein-xp rein-lines" id="rein-lines">
   <div class="wrap">
-    <div class="tblock" aria-label="You are here"><span>SHIVAS Reinplast</span><span>Wire lines</span><span>Turnkey</span></div>
+    <div class="tblock" aria-label="You are here"><span>SHIVAS Reinplast</span><span>Wire lines</span><span>Galvanizing</span></div>
     <span class="eyebrow">Interactive · turnkey</span>
-    <h2>Wire pretreatment <em>lines</em></h2>
-    <p class="lede">Five wire lines, each built around its pretreatment: continuous hot-dip galvanizing, fumeless pickling before drawing, inline electrolytic phosphating, inline borax coating, and electro-galvanizing, with inline annealing as an option. Each drawing is a simplified side view of the whole line, from the coil going in (top left) to the coil coming out (bottom left).</p>
+    <h2>Wire galvanizing <em>lines</em></h2>
+    <p class="lede">Zinc on wire, with the pretreatment in the same line: continuous hot-dip galvanizing, and electro-galvanizing after fumeless pickling, with inline annealing as an option. Each drawing is a simplified side view of the whole line, from the coil going in (top left) to the coil coming out (bottom left). The lines that make rod ready for drawing follow below.</p>
     <ul class="howto" aria-label="How to use"><li><b>1</b> Pick a line from the tabs</li><li><b>2</b> Set strands, speed, size and options</li><li><b>3</b> Scroll the stage list, or tap a number</li><li><b>→</b> Step through stages with the arrows</li></ul>
     <div id="lnXP"></div>
-    <a class="xbanner" href="#top"><span><b>Drawing in line?</b> The drawing machine, pay-offs, coilers and spoolers for these lines are built by SHIVAS Technology.</span><i>See wire drawing machines →</i></a>
 
     <div class="ln-more">
       <div class="ln-fume">
@@ -2185,6 +2184,17 @@ html{scroll-padding-top:calc(var(--nav-h,60px) + 12px)} /* V35 scroll-pad */
       </div>
       <div class="ln-turn" id="lnTurn"></div>
     </div>
+  </div>
+</section>
+<section class="xp-sec rein-xp" id="rein-rod">
+  <div class="wrap">
+    <div class="tblock" aria-label="You are here"><span>SHIVAS Reinplast</span><span>Wire lines</span><span>Before drawing</span></div>
+    <span class="eyebrow">Interactive · turnkey</span>
+    <h2>Rod pretreatment <em>before drawing</em></h2>
+    <p class="lede">Three ways to make rod ready for the dies, in line with the drawing machine: fumeless pickling with a carrier coat, inline electrolytic phosphating, and inline borax coating with no acid at all.</p>
+    <div id="lnXP2"></div>
+    <a class="xbanner" href="#top"><span><b>Drawing in line?</b> The drawing machine, pay-offs, coilers and spoolers for these lines are built by SHIVAS Technology.</span><i>See wire drawing machines →</i></a>
+    <div class="ln-more ln-solo"><div class="ln-turn" id="lnTurn2"></div></div>
   </div>
 </section>
 <section class="xp-sec rein-xp" id="rein-machines">
@@ -5729,7 +5739,11 @@ function LineXP(root,lines,turnEl){
    g.circ0(lx+2,Y,2.6,'#e7edf3');g.circ0(lx+lw2-2,Y,2.6,'#e7edf3')}}
  self.select(0);LNS.push(self);return self;
 }
-LineXP(host,LINES,$('#lnTurn'));
+/* V90 (owner, 1 Dec 2026): the wire lines in groups of like lines, like the explorers: the galvanizing lines, then the rod
+   pretreatment lines before drawing, each in its own section with its own turnkey list; a line missing from LGROUPS lands in the last */
+const LGROUPS=[['lnXP','lnTurn','rein-lines',['cgl','egl']],['lnXP2','lnTurn2','rein-rod',['fpl','eph','bxl']]];
+{const left=LINES.filter(l=>!LGROUPS.some(g=>g[3].includes(l.id)));if(left.length)LGROUPS[LGROUPS.length-1][3]=LGROUPS[LGROUPS.length-1][3].concat(left.map(l=>l.id))}
+LGROUPS.forEach(([h,te,sec,ids])=>{const el=$('#'+h),ls=ids.map(i=>LINES.find(l=>l.id===i)).filter(Boolean);if(el&&ls.length){const x=LineXP(el,ls,$('#'+te));x.sec=sec;x.root=el}});
 })();
 
 
@@ -5757,7 +5771,7 @@ LineXP(host,LINES,$('#lnTurn'));
   $$('#app section[id]').forEach(se=>{if(V31_OFF.includes(se.id))return;const h=[...se.querySelectorAll('h2,h1')].find(x=>pageOf(x)===pageOf(se))||se.querySelector('h2,h1');if(!h)return;const b=brandOf(se);IDX.push({t:txt(h),k:'Section'+(pageOf(se)!==PAGE?' · '+PN[pageOf(se)]:''),d:txt(se.querySelector('.lede')),b:pageOf(se)!==PAGE?null:b,a:far(se,se.id)||(()=>go(b,se.id))})});
   EXPS.forEach(x=>{const b=brandOf(x.root),o=pageOf(x.root)!==PAGE;x.list.forEach(e=>IDX.push({t:e.name,k:'Animated'+(e.code!==BN[b]?' · '+e.code:'')+(o?' · '+PN[pageOf(x.root)]:''),d:e.lead||'',b:o?null:b,a:far(x.root,'x-'+e.id)||(()=>openExhibit(e.id))}))});
   $$('article.card[id]').forEach(c=>{const b=brandOf(c),o=pageOf(c)!==PAGE;IDX.push({t:txt(c.querySelector('h3')),k:'Product'+(o?' · '+PN[pageOf(c)]:''),d:txt(c.querySelector('p')),b:o?null:b,a:far(c,c.id)||(()=>go(b,c.id,()=>{c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1600)}))})});
-  LNS.forEach(L=>L.lines.forEach((l,i)=>IDX.push({t:l.name,k:'Reinplast wire line'+(PAGE==='wire'?' · Galvanizing page':''),d:l.lead,b:PAGE==='wire'?null:'rein',a:PAGE==='wire'?(()=>{location.href='galvanizing.html#rein-lines'}):(()=>{go('rein','rein-lines');L.select(i)})})));
+  LNS.forEach(L=>L.lines.forEach((l,i)=>IDX.push({t:l.name,k:'Reinplast wire line'+(PAGE==='wire'?' · Galvanizing page':''),d:l.lead,b:PAGE==='wire'?null:'rein',a:PAGE==='wire'?(()=>{location.href='galvanizing.html#l-'+l.id}):(()=>{go('rein',L.sec||'rein-lines');L.select(i)})})));
   ['tech','rein'].forEach(b=>(HALL[b]||[]).forEach(h=>IDX.push({t:h.title,k:'3D model'+(PAGE==='wire'?' · Galvanizing page':''),d:h.sub,b:PAGE==='wire'?null:b,a:PAGE==='wire'?(()=>{location.href='galvanizing.html#'+(b==='rein'?'rein-3d':'hall')}):(()=>go(b,b==='rein'?'rein-3d':'hall'))})));
   $$('.ttabs button').forEach(t=>{const o=pageOf(t)!==PAGE;IDX.push({t:txt(t).replace(/^(Galvanizing|Wire drawing|Electro-galvanizing)/,'').trim()+' calculator',k:'Calculator'+(o?' · '+PN[pageOf(t)]:''),d:'',b:o?null:'tech',a:o?(()=>{location.href=OTHER+'#tools'}):(()=>{go('tech','tools');t.click()})})});
   IDX.push({t:'Die sequence calculator',k:'Calculator'+(PAGE!=='wire'?' · Wire drawing page':''),d:'pass schedule dies wire drawing',b:null,a:PAGE==='wire'?(()=>go('tech','passes')):(()=>{location.href='wire-drawing.html#passes'})});
@@ -5815,7 +5829,7 @@ else{hcDia.textContent='5.50';hcTemp.textContent='20'}
 requestAnimationFrame(frame);
 
 /* deep links */
-(function(){function deep(){const h=(location.hash||'').slice(1);if(!h)return;if(h.startsWith('q-')){const id=h.slice(2),QN={"burner": "High-velocity burner", "gastrain": "Dual fuel & gas train", "corner": "Kettle corner bending", "wdline": "Complete wire drawing line", "line-cgl": "Continuous galvanizing line", "line-fpl": "Fumeless pickling line", "line-egl": "Electro-galvanizing line"};const f=[...WDM.map(p=>[p,'wire']),...HDG.map(p=>[p,'zinc']),...RC.map(p=>[p,'rein'])].find(x=>x[0].id===id);const dv=f?f[1]:(id.startsWith('line-')||id.startsWith('r-')?'rein':(id==='wdline'?'wire':'zinc'));qDiv.value=dv;fillProducts(dv,f?(f[0].prod||f[0].name):(QN[id]||''));goTo('enquire');setTimeout(()=>{try{$('#qName').focus({preventScroll:true})}catch(_){}} ,400);return}if(h.startsWith('x-')){openExhibit(h.slice(2));return}const el=document.getElementById(h);if(el&&el.closest('.rein-only')){setBrand('rein');goTo(h)}}deep();addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h.startsWith('q-')||h.startsWith('x-'))deep()})})();
+(function(){function deep(){const h=(location.hash||'').slice(1);if(!h)return;if(h.startsWith('q-')){const id=h.slice(2),QN={"burner": "High-velocity burner", "gastrain": "Dual fuel & gas train", "corner": "Kettle corner bending", "wdline": "Complete wire drawing line", "line-cgl": "Continuous galvanizing line", "line-fpl": "Fumeless pickling line", "line-egl": "Electro-galvanizing line"};const f=[...WDM.map(p=>[p,'wire']),...HDG.map(p=>[p,'zinc']),...RC.map(p=>[p,'rein'])].find(x=>x[0].id===id);const dv=f?f[1]:(id.startsWith('line-')||id.startsWith('r-')?'rein':(id==='wdline'?'wire':'zinc'));qDiv.value=dv;fillProducts(dv,f?(f[0].prod||f[0].name):(QN[id]||''));goTo('enquire');setTimeout(()=>{try{$('#qName').focus({preventScroll:true})}catch(_){}} ,400);return}if(h.startsWith('x-')){openExhibit(h.slice(2));return}if(h.startsWith('l-')){const id=h.slice(2),L=LNS.find(x=>x.lines.some(l=>l.id===id));if(L){setBrand('rein');L.select(L.lines.findIndex(l=>l.id===id));requestAnimationFrame(()=>{L.root.scrollIntoView({block:'start'});const tb=L.root.querySelector('.xp-tabs [aria-selected=true]'),ts=tb&&tb.parentElement;if(ts&&ts.scrollWidth>ts.clientWidth)ts.scrollLeft+=tb.getBoundingClientRect().left-ts.getBoundingClientRect().left-(ts.clientWidth-tb.offsetWidth)/2;layoutDip();onScroll()})}return}const el=document.getElementById(h);if(el&&el.closest('.rein-only')){setBrand('rein');goTo(h)}}deep();addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h.startsWith('q-')||h.startsWith('x-')||h.startsWith('l-'))deep()})})();
 })();
 
 
