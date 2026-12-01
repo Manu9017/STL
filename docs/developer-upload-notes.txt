@@ -1,8 +1,8 @@
-SHIVAS website: notes for the developer (27 Nov 2026)
+SHIVAS website: notes for the developer (1 Dec 2026)
 
 THE FILE
-SHIVAS-website-final-2026-11-27-v16.zip is the complete new website for www.shivastechnology.com.
-- It replaces every earlier zip (v5 to v15). If one of those is already online, upload this whole zip over it,
+SHIVAS-website-final-2026-12-01-v17.zip is the complete new website for www.shivastechnology.com.
+- It replaces every earlier zip (v5 to v16). If one of those is already online, upload this whole zip over it,
   then delete the file calculators/wire-weight.html from the server: that calculator was removed and its
   page is no longer linked from anywhere.
 - Static files only: HTML, CSS, JavaScript and images. No PHP, no database, no build step.
@@ -68,11 +68,22 @@ CHECKS AFTER UPLOAD
   furnaces, acid regeneration and effluent, zinc recovery and dross removal).
 - On the Reinplast page, the section "Acid regeneration, effluent and ZLD" opens with the acid regeneration
   animation, which has three buttons under it: Whole plant, Inside the roaster, Gas and acid.
+- On the Reinplast page, under "Wire pretreatment lines", the Electro-galvanizing line tab has a Rectifiers
+  choice (IGBT or Thyristor) and a zinc coat slider up to 160 g/m². On the Wire drawing page, "Wire coating
+  lines" has the tab "Electro-galvanizing cells and rectifiers" with three buttons under it.
 - If the browser still shows the old look after the upload, reload the page once (Ctrl+F5); the server
   may keep the previous files for a short while.
 - Pages are compressed:
     curl -sI -H "Accept-Encoding: gzip" https://www.shivastechnology.com/
   shows "content-encoding: gzip" (or br).
 - Google Search Console: add the property and submit https://www.shivastechnology.com/sitemap.xml
+
+ON THE LIVE SERVER NOW (checked 1 Dec 2026)
+- Old pages from the 2019 site are still on the server: https://www.shivastechnology.com/profile.html still opens
+  the old page, and its enquiry link still sends enquiries to clquery@indianbusinesshub.com, an outside company.
+  Please delete every file of the 2019 site from the server. Enquiries must go to SHIVAS only.
+- The server is Microsoft IIS. IIS does not read _redirects, _headers or .htaccess, so the old addresses are not
+  sent on to the new pages and a wrong address does not show the SHIVAS "page not found" page. IIS needs these
+  rules in a web.config file; ask SHIVAS if you want one prepared.
 
 SHIVAS checks the visitor log itself (one enquiry named TEST, which appears in the Leads tab).
