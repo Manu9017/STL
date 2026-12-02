@@ -176,6 +176,14 @@
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; var gl = ctx.createRadialGradient(491 + i * 34, Y, 2, 491 + i * 34, Y, 46); gl.addColorStop(0, 'rgba(255,120,50,' + (.16 * hb).toFixed(3) + ')'); gl.addColorStop(1, 'rgba(255,120,50,0)'); ctx.fillStyle = gl; ctx.fillRect(445 + i * 34, Y - 60, 92, 120); ctx.restore(); }
     stand(494, Y + 46, 132);
     for (i = 0; i < 5; i++) { ctx.strokeStyle = '#c9d4de'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(491 + i * 34, Y - 52); ctx.quadraticCurveTo(491 + i * 34, Y - 72, 500 + i * 34, Y - 80); ctx.stroke(); ctx.fillStyle = '#e8a317'; ctx.fillRect(498 + i * 34, Y - 84, 6, 6); }
+    /* V91 (owner, 2 Dec 2026: "much more sophisticated and detailed", "be precise"): a cut-away along the die. The wetted fibre goes
+       in with liquid resin, gels as it passes the first heater zones, and leaves cured; the fibres move with the pull */
+    var dz = ctx.createLinearGradient(476, 0, 644, 0); dz.addColorStop(0, '#d7c47a'); dz.addColorStop(.36, '#c2a454'); dz.addColorStop(.6, '#94ad8f'); dz.addColorStop(1, '#7fb3a8');
+    ctx.fillStyle = 'rgba(8,14,22,.78)'; ctx.fillRect(474, Y - 9, 172, 18); ctx.fillStyle = dz; ctx.fillRect(476, Y - 6, 168, 12);
+    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1; for (i = 0; i < 14; i++) { var fxp = 476 + ((i * 12 + t * 26) % 168); ctx.beginPath(); ctx.moveTo(fxp, Y - 4 + (i % 3) * 4); ctx.lineTo(Math.min(644, fxp + 7), Y - 4 + (i % 3) * 4); ctx.stroke(); }
+    ctx.fillStyle = '#e66a2c'; [536, 590].forEach(function (zx) { ctx.fillRect(zx - .5, Y - 9, 1, 18); });
+    ctx.font = '600 ' + (9 * K).toFixed(0) + 'px "Noto Sans", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#e7dcc0';
+    ctx.fillText('LIQUID', 505, Y + 62); ctx.fillText('GEL', 563, Y + 62); ctx.fillText('CURED', 618, Y + 62);
     // the cured profile, moving
     var p0 = 650, p1 = 960, hh2 = hP / 2;
     bar(p0, p1, SH[cur][0], '#7fb3a8', '#5f8f85', flow);
