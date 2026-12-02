@@ -3361,6 +3361,35 @@ const PK={
   for(let i=0;i<=seg;i++){const x=a+(b-a)*i/seg;gr.addColorStop(i/seg,cl(x))}c.strokeStyle=gr;c.lineWidth=4;c.lineCap='butt';c.beginPath();c.moveTo(a,y);c.lineTo(b,y);c.stroke();
   c.strokeStyle='rgba(255,255,255,.22)';c.lineWidth=1;c.beginPath();c.moveTo(a,y-1.5);c.lineTo(b,y-1.5);c.stroke()}
 };
+/* V91 (owner, 2 Dec 2026: "much more sophisticated and detailed", "be precise"): what the pickling sections of the strip lines carry
+   besides the tanks. The acid cascades against the strip: fresh acid into the last tank's circulation tank, overflowing back tank by
+   tank, spent acid out of the first to regeneration, so the iron builds up toward the entry (drawn darker). Under each tank a
+   circulation tank, a pump and a graphite heat exchanger keep the acid moving and hot. Squeeze rolls between tanks hold the drag-out
+   back. The rinse is three counter-flow stages with sprays: fresh water only into the last, the first overflowing to the ETP. */
+Object.assign(PK,{
+ acidCol(i,n){return mix(C.acid,'#5c8a4e',n>1?.45*(n-1-i)/(n-1):0)},
+ circ(g,a,b,bot,t,col){const c=g.ctx,w=b-a,c0=a+w*.19,c1=a+w*.46,cm=(c0+c1)/2,px=a+w*.6,hm=a+w*.755,fl=408,py=fl-11;
+  g.pipe([[cm,bot],[cm,bot+18]],'#5d7590',3,false);g.flow([[cm,bot+1],[cm,bot+18]],t,16,9,wA(col,.95),1);
+  g.rect(c0,bot+16,c1-c0,fl-bot-20,'#cfc8b4','rgba(4,10,18,.5)',1);c.fillStyle=wA(col,.55);c.fillRect(c0+2,bot+24,c1-c0-4,fl-bot-30);
+  const R=[[c1,py],[px,py]],U=[[px+5,py],[hm,py],[hm,bot]];g.pipe(R,'#5d7590',3,false);g.pipe(U,'#5d7590',3,false);g.flow(R,t,22,10,wA(col,.95),1);g.flow(U,t,22,10,wA(col,.95),1);
+  c.beginPath();c.arc(px,py,5,0,TAU);c.fillStyle='#24384c';c.fill();c.strokeStyle='#9fb2c4';c.lineWidth=1;c.stroke();for(let k=0;k<3;k++){const an=t*11+k*TAU/3;g.line([[px,py],[px+Math.cos(an)*3.8,py+Math.sin(an)*3.8]],'#9fb2c4',1)}
+  const hy0=bot+14,hy1=fl-24;c.fillStyle='#2e3236';c.fillRect(hm-4.5,hy0,9,hy1-hy0);c.fillStyle='rgba(255,255,255,.12)';for(let y=hy0+3;y<hy1-2;y+=5)c.fillRect(hm-4.5,y,9,1.2);
+  c.fillStyle='#e8a317';c.fillRect(hm+4.5,hy0+4,4,2.5);c.fillRect(hm+4.5,hy1-7,4,2.5)},
+ cascade(g,T,top,t){for(let i=T.length-2;i>=0;i--){const P=[[T[i+1][0]+8,top+14],[T[i][1]-8,top+18]];g.pipe(P,'#5d7590',2.6,false);g.flow(P,t,14,10,wA(C.acid,.95),1)}},
+ feed(g,T,bot,t){const fl=408,y=fl-4,L=T[T.length-1],F=T[0],lx=L[0]+(L[1]-L[0])*.46,fx=F[0]+(F[1]-F[0])*.19,P=[[L[1]+10,y],[lx,y]],Q=[[fx,y],[fx-26,y]];
+  g.pipe(P,'#5d7590',2.6,false);g.flow(P,t,20,10,wA(C.acid,.95),1);g.pipe(Q,'#5d7590',2.6,false);g.flow(Q,t,20,10,wA(PK.acidCol(0,T.length),.95),1);
+  if(!g.small){g.text('HCl',L[1]+12,y-6,{size:6.5,w:700,col:'#c9b458',align:'left'});g.text('ARP',fx-26,y-6,{size:6.5,w:700,col:'#c9b458',align:'left'})}},
+ squeeze(g,x,y,t){PK.roll(g,x,y-5.6,4.4,-t*6);PK.roll(g,x,y+5.6,4.4,t*6)},
+ rinse3(g,a,b,top,bot,t,lab,sy){const c=g.ctx,w=b-a,n=3,cw=(w-7)/n,lv=k=>top+11+(n-1-k)*2.2,cols=[.35,.15,.04].map(f=>mix(C.water,C.acid,f));
+  for(let k=0;k<n;k++){const x0=a+3.5+cw*k,gr=c.createLinearGradient(0,lv(k),0,bot);gr.addColorStop(0,wA(cols[k],.62));gr.addColorStop(1,wA(cols[k],.3));c.fillStyle=gr;c.fillRect(x0,lv(k),cw,bot-lv(k)-3.5);
+   c.beginPath();for(let x=x0;x<=x0+cw;x+=3){const y=lv(k)+Math.sin(x*.13+t*2.6)*1;x===x0?c.moveTo(x,y):c.lineTo(x,y)}c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=1;c.stroke();
+   g.line([[x0+2,top-8],[x0+cw-2,top-8]],'#a9bccd',1.8);g.fall(x0+2,top-6,cw-4,sy-top+4,t+k,3,wA(C.water,.9),150,6)}
+  for(let k=1;k<n;k++){const wx=a+3.5+cw*k;c.fillStyle='#8f8670';c.fillRect(wx-1.4,lv(k)+1,2.8,sy-3-lv(k)-1);c.fillRect(wx-1.4,sy+3,2.8,bot-sy-6.5);c.fillStyle='rgba(190,228,255,.9)';const ph=(t*1.3+k*.4)%1;c.beginPath();c.arc(wx-2.4,lerp(lv(k)+1,lv(k-1)+3,ph),1,0,TAU);c.fill()}
+  for(let k=0;k<n;k++){const x0=a+3.5+cw*k,p=(t*.6+k*.3)%1;g.arrow(x0+cw*(.8-.6*p),lv(k)+7,Math.PI,wA('#bfe4ff',1-p),3.2)}
+  const ix=a+3.5+cw*2.5;g.pipe([[ix,top-24],[ix,lv(2)+5]],'#5d7590',2.4,false);g.flow([[ix,top-24],[ix,lv(2)+6]],t,24,10,'rgba(170,220,255,.95)',1);
+  const ox=a+6;g.pipe([[ox,lv(0)+1],[ox,408]],'#5d7590',2.4,false);g.flow([[ox,lv(0)+2],[ox,408]],t,22,10,wA(cols[0],.95),1);
+  g.rect(a-3,top-4,w+6,5,'#2b5a72','#7cc0c9',1);if(lab)g.label(lab,(a+b)/2,bot+11,{size:8,col:C.muted})}
+});
 /* ---------- wire exhibits ---------- */
 /* V40: a polished capstan block for the wire drawing machines: flanges, metal shading, wraps of wire, bolt heads turning on the top face.
    x,y = centre of the foot; ang = lean (radians); turns = wraps at the foot (or stored turns); wd = wire thickness */
@@ -4238,8 +4267,8 @@ const EX_REIN=[
  }},
 {id:'ppl',code:'SHIVAS Reinplast',name:'Push-pull pickling line',prod:'Pickling plant',
  lead:'Each coil is threaded on its own: entry pinch rolls push the strip head through the acid tanks until the recoiler grips it and pulls the coil through at speed. No welder and no loopers, so it suits mixed widths and gauges.',
- calls:[['Uncoiler','Holds the hot-rolled coil.'],['Pinch rolls + leveller','Push the strip head and flatten it.'],['Shear','Crops head and tail.'],['Pickling tanks','Shallow, covered HCl tanks.'],['Rinse','Cascade spray rinse.'],['Dryer','Hot air dries the strip.'],['Oiler','Light oil film against rust.'],['Recoiler','Grips the head and pulls the coil through.']],
- specs:[['Threading','Coil by coil'],['Welder','None'],['Loopers','None'],['Suits','Mixed widths, gauges']],
+ calls:[['Uncoiler','Holds the hot-rolled coil.'],['Pinch rolls + leveller','Push the strip head and flatten it.'],['Shear','Crops head and tail.'],['Pickling tanks','Shallow, covered HCl tanks. The acid cascades from the last tank back to the first, against the strip, and each tank is pumped through a graphite heat exchanger.'],['Rinse','Three counter-flow stages with sprays: fresh water only into the last.'],['Dryer','Hot air dries the strip.'],['Oiler','Light oil film against rust.'],['Recoiler','Grips the head and pulls the coil through.']],
+ specs:[['Threading','Coil by coil'],['Welder','None'],['Loopers','None'],['Suits','Mixed widths, gauges'],['Acid','Counter-current cascade']],
  draw(g,t){const tc=t%14,SY=266;let head=176,tail=176,pr=0;
   head=tc<5?lerp(176,716,ease(tc/5)):716;if(tc>=5&&tc<11)pr=ease((tc-5)/6);else if(tc>=11)pr=1;
   if(tc>=11&&tc<13)tail=lerp(176,716,ease((tc-11)/2));else if(tc>=13)tail=716;
@@ -4249,12 +4278,12 @@ const EX_REIN=[
   g.box(26,372,88,36,'#2f5d8a',{d:6});g.box(4,300,20,72,'#3b5672',{d:3,shadow:false});g.motor(0,262,40,26);PK.coil(g,70,316,r1,t*spd,false);
   PK.frame(g,152,236,90,60);const ra=t*spd*5;PK.roll(g,168,SY-10,9,-ra);PK.roll(g,168,SY+10,9,ra);for(let k=0;k<5;k++)PK.roll(g,190+k*10,k%2?SY+8:SY-8,4.6,k%2?ra:-ra);
   const cut=(tc>4.6&&tc<5)||(tc>10.6&&tc<11);g.rect(250,226,4,70,'#1b2d42','#4d6886',1);g.rect(264,226,4,70,'#1b2d42','#4d6886',1);g.rect(253,cut?SY-10:SY-30,12,14,C.amber,'#ffd27a',1);
-  T.forEach(([a,b])=>PK.shell(g,a,b,244,336));PK.shell(g,526,580,244,336);
+  T.forEach(([a,b])=>PK.shell(g,a,b,244,336));PK.shell(g,526,580,244,336);T.forEach(([a,b],i)=>PK.circ(g,a,b,336,t,PK.acidCol(i,3)));PK.feed(g,T,336,t);
   g.rect(588,222,56,114,'#2a1f16','#8a5a32',1.2);g.rect(596,336,6,72,'#1b2d42','#4d6886',1);g.rect(630,336,6,72,'#1b2d42','#4d6886',1);
   if(tc<13&&head>tail+1){const a=Math.max(tail,176),b=Math.min(head,716);PK.strip(g,a,b,SY,278,520);g.flow([[a,SY],[b,SY]],t,tc<5?50:220,30,'#ffffff',1.5);
    if(tail<=176)g.line([[70,316-r1],[168,SY-1]],'#3d4045',3.6);if(head>=716&&tail<716)g.line([[716,SY],[746,316-r2]],'#c5cfd8',3.6)}
-  T.forEach(([a,b],i)=>{PK.liquor(g,a,b,244,336,t+i,C.acid,'HCl '+(i+1));PK.hood(g,a,b,240,32);g.line([[(a+b)/2-10,206],[(a+b)/2+10,206]],'#c9d4de',2);g.puffs((a+b)/2,236,t+a,'#d4d45a',.16,16,4,22,.45)});
-  PK.liquor(g,526,580,244,336,t,C.water,'RINSE');g.line([[530,236],[576,236]],'#a9bccd',2);for(let k=0;k<5;k++)g.circ0(534+k*10,238,1.6,'#a9bccd');g.fall(532,240,44,26,t,12,rgba(C.water,.9),150,7);
+  T.forEach(([a,b],i)=>{PK.liquor(g,a,b,244,336,t+i,PK.acidCol(i,3),'HCl '+(i+1));PK.hood(g,a,b,240,32);g.line([[(a+b)/2-10,206],[(a+b)/2+10,206]],'#c9d4de',2);g.puffs((a+b)/2,236,t+a,'#d4d45a',.16,16,4,22,.45)});
+  PK.cascade(g,T,244,t);[356,438,521].forEach(x=>PK.squeeze(g,x,SY,t*spd));PK.rinse3(g,526,580,244,336,t,'RINSE',SY);
   for(let k=0;k<3;k++){const y=236+k*34;g.line([[596,y],[636,y]],mix('#8a5a32','#ff8a4c',.5+.5*Math.sin(t*3+k)),2.2)}g.puffs(616,232,t,'#ff8a4c',.16,24,4,12,.45);g.label('DRYER',616,347,{size:8,col:C.muted});
   g.rect(654,240,28,52,'rgba(22,42,62,.75)','#4d6886',1);PK.roll(g,668,SY-9,7,-ra);PK.roll(g,668,SY+9,7,ra);g.label('OILER',668,304,{size:8,col:C.muted});
   g.box(704,372,88,36,'#2f5d8a',{d:6});g.box(776,300,20,72,'#3b5672',{d:3,shadow:false});g.motor(758,262,40,26);PK.coil(g,746,316,r2,t*spd,true);
@@ -4263,8 +4292,8 @@ const EX_REIN=[
  }},
 {id:'cpl',code:'SHIVAS Reinplast',name:'Continuous pickling line',prod:'Pickling plant',
  lead:'Coil ends are welded together so strip never stops in the acid. An entry looper stores strip while the entry section halts for each weld, and an exit looper does the same at the coiler, so the process section runs at constant speed.',
- calls:[['Uncoilers','One runs while the next coil is prepared.'],['Shear + welder','Crops and welds the new coil to the old tail.'],['Entry looper','Stores strip so the process never stops for a weld.'],['Scale breaker','Tension leveller cracks scale before the acid.'],['Pickling tanks','Long turbulent HCl tanks.'],['Rinse + dryer','Cascade rinse and hot-air drying.'],['Exit looper','Buffers strip during coil change at the exit.'],['Recoiler','Coils the finished strip.']],
- specs:[['Strip','Welded, endless'],['Loopers','Entry + exit'],['Process speed','Constant'],['Suits','High tonnage']],
+ calls:[['Uncoilers','One runs while the next coil is prepared.'],['Shear + welder','Crops and welds the new coil to the old tail.'],['Entry looper','Stores strip so the process never stops for a weld.'],['Scale breaker','Tension leveller cracks scale before the acid.'],['Pickling tanks','Long turbulent HCl tanks. The acid cascades against the strip, from the last tank back to the first, through circulation tanks, pumps and graphite heat exchangers.'],['Rinse + dryer','Three counter-flow rinse stages with sprays, then hot-air drying.'],['Exit looper','Buffers strip during coil change at the exit.'],['Recoiler','Coils the finished strip.']],
+ specs:[['Strip','Welded, endless'],['Loopers','Entry + exit'],['Process speed','Constant'],['Suits','High tonnage'],['Acid','Counter-current cascade']],
  draw(g,t){const tc=t%12,SY=262,weld=tc<3,fill=weld?lerp(1,.15,tc/3):lerp(.15,1,ease((tc-3)/9)),xs=tc>=7&&tc<9,xf=xs?lerp(.2,1,(tc-7)/2):tc<7?lerp(.6,.2,tc/7):lerp(1,.6,(tc-9)/3);
   const rA=lerp(50,24,(t%24)/24),rB=20+((t%12)/12)*24,ra=t*3;
   const T=[[372,446],[452,526],[532,606]];g.floor();
@@ -4278,10 +4307,10 @@ const EX_REIN=[
   for(let x=190;x<=270;x+=40)PK.roll(g,x,108,8,weld?0:ra);g.rr(168,cy,124,10,2,'#2c4560','#a9bccd',1.2);for(let x=170;x<=290;x+=40)PK.roll(g,x,cy+2,6,weld?0:-ra);
   g.line(lp,'#3d4045',3.2);if(!weld)g.flow(lp,t,160,28,'#ffffff',1.3);g.label('ENTRY LOOPER '+Math.round(fill*100)+' %',230,84,{size:8,col:C.muted});
   PK.frame(g,318,236,46,56);for(let k=0;k<3;k++)PK.roll(g,330+k*11,k%2?SY+7:SY-7,5,k%2?ra:-ra);
-  T.forEach(([a,b])=>PK.shell(g,a,b,244,336));PK.shell(g,614,648,244,336);g.rect(654,222,40,114,'#2a1f16','#8a5a32',1.2);g.rect(662,336,6,72,'#1b2d42','#4d6886',1);g.rect(680,336,6,72,'#1b2d42','#4d6886',1);
+  T.forEach(([a,b])=>PK.shell(g,a,b,244,336));PK.shell(g,614,648,244,336);T.forEach(([a,b],i)=>PK.circ(g,a,b,336,t,PK.acidCol(i,3)));PK.feed(g,T,336,t);g.rect(654,222,40,114,'#2a1f16','#8a5a32',1.2);g.rect(662,336,6,72,'#1b2d42','#4d6886',1);g.rect(680,336,6,72,'#1b2d42','#4d6886',1);
   PK.strip(g,310,700,SY,372,606);g.flow([[310,SY],[700,SY]],t,140,30,'#ffffff',1.5);
-  T.forEach(([a,b],i)=>{PK.liquor(g,a,b,244,336,t+i,C.acid,'HCl '+(i+1));PK.hood(g,a,b,240,32);g.line([[(a+b)/2-10,206],[(a+b)/2+10,206]],'#c9d4de',2);g.puffs((a+b)/2,236,t+a,'#d4d45a',.16,16,4,22,.45)});
-  PK.liquor(g,614,648,244,336,t,C.water,'RINSE');g.fall(617,240,28,26,t,9,rgba(C.water,.9),150,7);
+  T.forEach(([a,b],i)=>{PK.liquor(g,a,b,244,336,t+i,PK.acidCol(i,3),'HCl '+(i+1));PK.hood(g,a,b,240,32);g.line([[(a+b)/2-10,206],[(a+b)/2+10,206]],'#c9d4de',2);g.puffs((a+b)/2,236,t+a,'#d4d45a',.16,16,4,22,.45)});
+  PK.cascade(g,T,244,t);[449,529,610].forEach(x=>PK.squeeze(g,x,SY,t*3));PK.rinse3(g,614,648,244,336,t,'RINSE',SY);
   for(let k=0;k<3;k++){const y=236+k*34;g.line([[660,y],[688,y]],mix('#8a5a32','#ff8a4c',.5+.5*Math.sin(t*3+k)),2.2)}g.label('DRYER',674,347,{size:8,col:C.muted});
   const ey=lerp(150,220,xf),ep=[[700,SY],[710,ey],[722,124],[734,ey],[746,SY]];g.rect(702,112,4,296,'#1b2d42','#4d6886',1);g.rect(740,112,4,296,'#1b2d42','#4d6886',1);
   PK.roll(g,722,124,7,xs?0:ra);g.rr(704,ey,38,8,2,'#2c4560','#a9bccd',1.2);g.line(ep,'#c5cfd8',3);if(!xs)g.flow(ep,t,140,24,'#ffffff',1.3);
@@ -4292,11 +4321,11 @@ const EX_REIN=[
 {id:'fumeless',code:'SHIVAS Reinplast',name:'Fumeless wire pickling',prod:'Pickling plant',
  ranges:[{id:'n',label:'Strands',min:1,max:50,step:1,val:24},{id:'v',label:'Speed',min:5,max:60,step:1,val:30,unit:'m/min'},{id:'d',label:'Wire Ø',min:1.6,max:6.5,step:.1,val:4,unit:'mm'}],
  lead:'Wire runs as up to 50 parallel strands through fully covered acid, rinse and coating tanks. Covers and extraction keep the fume inside the line, so the shop stays clear. Set strands, speed and size to see the throughput.',
- calls:[['Payoff stand','One coil per strand, up to 50.'],['Covered acid tanks','Closed hoods with extraction; fume never reaches the shop.'],['Cascade rinse','Counter-flow rinse saves water.'],['Coating tank','Borax or phosphate carrier for drawing.'],['Dryer','Sets the coating.'],['Take-up','A coiler for each strand.'],['Extraction','To the scrubber.']],
+ calls:[['Payoff stand','One coil per strand, up to 50.'],['Covered acid tanks','Closed hoods with extraction; fume never reaches the shop. The acid flows from the second tank back to the first, against the wire, and leaves the first for regeneration.'],['Cascade rinse','Three counter-flow stages over weirs: fresh water only into the last.'],['Coating tank','Borax or phosphate carrier for drawing.'],['Dryer','Sets the coating.'],['Take-up','A coiler for each strand.'],['Extraction','To the scrubber.']],
  specs:[['Strands','1 to 50'],['Fume','Contained'],['Rinse','Cascade'],['Coating','Borax / phosphate']],
  draw(g,t,m,o){const rv=o.rv||{},N=rv.n||24,v=rv.v||30,d=rv.d||4,top=110,H=290,sp=H/N,lw=clamp(sp*.32,.8,3.2),ys=Array.from({length:N},(_,i)=>top+(i+.5)*sp),c=g.ctx;
   // tanks in plan: PP rim, liquid surface with ripples
-  const TK=[[110,250,'ACID 1','#b8b85a'],[260,400,'ACID 2','#b8b85a'],[410,480,'RINSE','#3b8fd6'],[490,570,'COATING','#e8e4d8'],[580,660,'DRYER',null]];
+  const TK=[[110,250,'ACID 1','#8fa355'],[260,400,'ACID 2','#b8b85a'],[410,480,'RINSE','#3b8fd6'],[490,570,'COATING','#e8e4d8'],[580,660,'DRYER',null]];
   TK.forEach(([a,b,l,col],i)=>{c.fillStyle='#cfc8b4';c.fillRect(a-4,top-12,b-a+8,H+24);c.strokeStyle='rgba(4,10,18,.5)';c.lineWidth=1;c.strokeRect(a-4,top-12,b-a+8,H+24);
    if(col){const lg=c.createLinearGradient(a,0,b,0);lg.addColorStop(0,wA(col,.92));lg.addColorStop(.5,wA(col,.7));lg.addColorStop(1,wA(col,.92));c.fillStyle=lg;c.fillRect(a,top-8,b-a,H+16);
     c.save();c.beginPath();c.rect(a,top-8,b-a,H+16);c.clip();c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=1;for(let k=0;k<8;k++){const yy=top+((k*40+t*14+i*13)%H);c.beginPath();for(let x=a;x<=b;x+=6){const y=yy+Math.sin(x*.08+t*2+k)*2;x===a?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}c.restore()}
@@ -4309,6 +4338,13 @@ const EX_REIN=[
   g.label('TO SCRUBBER →',790,44,{size:10,col:C.teal,align:'right'});
   // cascade rinse: water in at the last stage, overflowing back
   for(let k=0;k<4;k++){const p=(t*.6+k/4)%1;g.arrow(470-p*50,top+H+8,Math.PI,rgba(C.water,1-p),5)}
+  /* V91: sink rollers across every strand at both ends of each liquid tank, weirs splitting the rinse into three counter-flow stages,
+     the acid flowing back from ACID 2 to ACID 1 against the wire (fresh in the second, spent out of the first), and wire guide combs */
+  TK.forEach(([a,b,l,col])=>{if(!col)return;[a+9,b-9].forEach(rx=>{c.fillStyle='#4a5d70';c.fillRect(rx-2.5,top-6,5,H+12);c.fillStyle='rgba(220,230,240,.45)';for(let yy=top-6+((t*v*.8)%14);yy<top+H+4;yy+=14)c.fillRect(rx-2.5,yy,5,2)})});
+  [433.3,456.7].forEach(wx=>{c.fillStyle='#8f8670';c.fillRect(wx-1.5,top-8,3,H+16);c.fillStyle='#e9e3d2';c.fillRect(wx-1.5,top-8,1,H+16)});
+  for(let k=0;k<3;k++){const yy=top+H*(.2+.3*k),p=(t*.5+k*.33)%1;g.arrow(lerp(285,225,p),yy,Math.PI,`rgba(220,220,120,${(1-p).toFixed(2)})`,5)}
+  if(!g.small){g.label('FRESH HCl IN',330,top+H+40,{size:8,col:'#c9b458'});g.label('SPENT → ARP',180,top+H+40,{size:8,col:'#c9b458'})}
+  if(N<=30){c.fillStyle='#e7edf3';TK.forEach(([a,b,l,col])=>{if(col)ys.forEach(y=>{c.fillRect(a-6,y-1.1,3,2.2);c.fillRect(b+3,y-1.1,3,2.2)})})}
   // payoff coils (seen from above), strands, coilers turning
   ys.forEach((y,i)=>{const r=Math.min(sp*.42,9);c.beginPath();c.arc(40,y,r,0,TAU);c.strokeStyle='#8a6a4a';c.lineWidth=Math.max(1,r*.4);c.stroke();
    g.line([[40,y],[110,y]],'#6b5544',lw);g.line([[110,y],[490,y]],'#b8c2cc',lw);g.line([[490,y],[730,y]],'#efe9da',lw);
@@ -4722,7 +4758,7 @@ const EX_EF={id:'efurnace',code:'Galvanizing',name:'Electric kettle furnace',pro
 const EX_TUNNEL={id:'tunnel',code:'SHIVAS Reinplast',name:'Tunnel pickling',prod:'Pickling plant',
  modes:[{id:'run',label:'Running'},{id:'see',label:'Fume view'}],
  lead:'The whole pretreatment line sits inside a closed tunnel. An internal hoist carries each jig from tank to tank; roller doors open only to let a jig in or out. Roof hoods pull the fume to a scrubber, fresh air enters low through louvres, and the shop floor stays clear of acid mist.',
- calls:[['Tunnel enclosure','PP / FRP-clad tunnel over the tank row. Fume stays inside.'],['Entry door','Fast roller door, opens only for the incoming jig.'],['Exit door','Opens to hand the jig to the dryer.'],['Internal hoist','Travels on its own runway inside the tunnel and dips each jig.'],['Process tanks','Degrease, pickle, rinse and flux in PP-H.'],['Roof extraction','Hoods along the roof keep the tunnel under slight negative pressure.'],['Fume scrubber','Packed-bed scrubber neutralises the acid fume.'],['FRP blower + stack','Pulls the air through the scrubber and out of the stack.'],['Fresh-air louvres','Make-up air enters low and sweeps fume upward.']],
+ calls:[['Tunnel enclosure','PP / FRP-clad tunnel over the tank row. Fume stays inside.'],['Entry door','Fast roller door, opens only for the incoming jig.'],['Exit door','Opens to hand the jig to the dryer.'],['Internal hoist','Travels on its own runway inside the tunnel and dips each jig.'],['Process tanks','Degrease, pickle, rinse and flux in PP-H. The degreasing and flux tanks are heated, the flux runs through a filter loop, and the two rinses run counter-flow: fresh water into the second, overflowing back to the first.'],['Roof extraction','Hoods along the roof keep the tunnel under slight negative pressure.'],['Fume scrubber','Packed-bed scrubber neutralises the acid fume.'],['FRP blower + stack','Pulls the air through the scrubber and out of the stack.'],['Fresh-air louvres','Make-up air enters low and sweeps fume upward.']],
  specs:[['Enclosure','PP / FRP'],['Handling','Internal hoist'],['Doors','Fast roller'],['Air','Negative pressure → scrubber']],
  draw(g,t,m){const see=m==='see',c=g.ctx;
   const TK=[['DEG','#c9a26b'],['PK1','#c4c46a'],['PK2','#c4c46a'],['PK3','#c4c46a'],['RN1','#3b8fd6'],['RN2','#3b8fd6'],['FLX','#6fc2ad']];
@@ -4733,6 +4769,12 @@ const EX_TUNNEL={id:'tunnel',code:'SHIVAS Reinplast',name:'Tunnel pickling',prod
   g.floor();
   // tanks: PP-H with their liquors
   TK.forEach(([n,col],i)=>{g.tankPP(tx(i),302,62,106,{col:'#d5cebb',legs:false});g.liquor(tx(i)+3,312,56,92,col,t+i,{a0:.72,a1:.48});g.label(n,tx(i)+31,422,{size:9.5,col:C.muted})});
+  /* V91: heater coils in the degreasing and flux tanks, a filter loop on the flux, and the rinses counter-flow (fresh into RN2,
+     overflowing back to RN1, which drains) */
+  [0,6].forEach(i=>{const on=Math.sin(t*.55+i)>-.25,P=[[tx(i)+55,304],[tx(i)+55,392]];for(let k=0;k<=8;k++)P.push([tx(i)+55-k*6,392+(k%2?3:-1)]);if(on)g.line(P,'rgba(255,128,60,.32)',4);g.line(P,on?'#e8a072':'#c3ccd4',1.8)});
+  {const P=[[tx(5)+8,318],[tx(4)+54,322]],F=[[tx(5)+57,290],[tx(5)+57,318]],D=[[tx(4)+5,316],[tx(4)+5,408]];g.pipe(P,'#5d7590',2.6,false);g.flow(P,t,14,10,rgba(C.water,.95),1);
+   g.pipe(F,'#5d7590',2.4,false);g.flow(F,t,20,9,'rgba(170,220,255,.95)',1);g.pipe(D,'#5d7590',2.4,false);g.flow(D,t,20,9,rgba(C.water,.9),1);
+   const fx=tx(6)+57;g.cyl(fx-4,270,8,18,'#9fb2c4',true);g.pipe([[fx,288],[fx,320]],'#5d7590',2.4,false);g.flow([[fx,320],[fx,288]],t,14,9,rgba('#6fc2ad',.95),1)}
   // fume rising off the acid tanks towards the roof hoods
   for(let i=1;i<4;i++){g.puffs(tx(i)+31,310,t+i*.7,'#d4d45a',see?.3:.16,150,see?8:5,26,.8);g.rise(tx(i)+6,190,50,118,t,see?14:6,'#d4d45a',see?34:26,2)}
   // tunnel: portal frames and translucent FRP cladding
