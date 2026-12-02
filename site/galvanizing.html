@@ -2813,13 +2813,13 @@ let passVis=false;new IntersectionObserver(es=>{passVis=es[0].isIntersecting},{t
 /* ================= DIP LINE ================= */
 const ST=[
  {n:'Degreasing',p:'Alkaline degreaser · 40–60 °C',t:50,liq:'#1f6f78',txt:'Oil, grease and drawing soap come off first. Zinc only bonds to clean steel, so this bath sets the result for everything after it.'},
- {n:'Rinse',p:'Water · ambient',t:30,liq:'#1d4a70',txt:'Stops degreaser being carried into the acid, where it would weaken the bath and shorten its life.'},
+ {n:'Rinse',p:'Water · ambient',t:30,liq:'#1d4a70',txt:'Stops degreaser being carried into the acid, where it would weaken the bath and shorten its life. Fresh water flows in and the overflow goes to the ETP.'},
  {n:'Pickling',p:'Hydrochloric acid 10–16 % · ambient',t:30,liq:'#6f7234',txt:'Acid dissolves rust and mill scale down to bright steel. The tank sits inside the acid enclosed room, and the acid fume extraction system (hoods, ducting, scrubber, blower and chimney) takes the fume out of the shed.'},
  {n:'Rinse',p:'Water · ambient',t:30,liq:'#1d4a70',txt:'Washes off acid and iron salts. Iron carried forward into the flux ends up as dross on the kettle floor.'},
- {n:'Fluxing',p:'Zinc ammonium chloride · 50–60 °C',t:55,liq:'#5c6f69',txt:'A thin salt film protects the clean surface until it meets the zinc. Flux regeneration keeps iron in this bath low, which keeps dross and ash down.'},
+ {n:'Fluxing',p:'Zinc ammonium chloride · 50–60 °C',t:55,liq:'#5c6f69',txt:'A thin salt film protects the clean surface until it meets the zinc. Flux regeneration keeps iron in this bath low, which keeps dross and ash down. A coil keeps it warm with water from the quench tank, which the hot work heats, so no fuel is burnt for it.'},
  {n:'Drying',p:'Hot air · 100–120 °C',t:110,liq:null,txt:'Recovered furnace flue gas dries the work, so it enters the zinc without splatter and draws less heat from the bath.'},
  {n:'Galvanizing',p:'Molten zinc · 445–455 °C',t:450,liq:'zinc',txt:'Iron and zinc react and grow alloy layers bonded to the steel, capped with pure zinc. The zinc enclosure catches the fume for the ZFE bag filter.'},
- {n:'Quench',p:'Water · ambient',t:35,liq:'#1d4a70',txt:'Cools the work for handling and stops the alloy reaction at the right thickness.'},
+ {n:'Quench',p:'Water · ambient',t:35,liq:'#1d4a70',txt:'Cools the work for handling and stops the alloy reaction at the right thickness. The water it warms is pumped through the flux tank coil.'},
  {n:'Passivation',p:'Passivating solution · ambient',t:30,liq:'#25616a',txt:'A thin conversion film limits white rust while the work waits in the yard or travels to site.'}
 ];
 const NST=ST.length, SX=i=>200+i*260, TOTAL=SX(NST-1)+260, VH=400, KI=6;
@@ -2930,6 +2930,23 @@ const tCol=t=>t>=300?'#b8461a':t>=90?'#a85f00':t>=45?'#8a6a12':'#2f6fae';
       [YT+44,YT+88].forEach(yy=>{el('rect',{x:x1,y:yy,width:w,height:5,fill:'rgba(255,255,255,.08)'},fg);el('polygon',{points:P([[x1+w,yy],[x1+w+OX,yy+OY],[x1+w+OX,yy+OY+5],[x1+w,yy+5]]),fill:'rgba(255,255,255,.05)'},fg)});
       el('rect',{x:x1-3,y:YT-4,width:w+6,height:7,fill:'url(#tkR)'},fg);
       el('polygon',{points:P([[x1+w+3,YT-4],[x1+w+3+OX,YT-4+OY],[x1+w+3+OX,YT+3+OY],[x1+w+3,YT+3]]),fill:'#5d7690'},fg);
+      /* V91 (owner, 2 Dec 2026: "much more sophisticated and detailed", "be precise"): what each tank carries. A heater coil and a
+         temperature probe in the hot tanks (degreasing, flux); fresh water in through a valve and an overflow to the ETP on the rinses
+         and the quench; a slotted lip hood along the back of the pickling tank drawing the fume into the AFE duct; a dosing drum on
+         the passivation tank */
+      const W0=x1+14,W1=x1+w-14,WB=YB-44;
+      if(st.t>=45){const hy=WB-10;let d=`M${W1-12} ${YT-2} V${hy}`;for(let q=0;q<10;q++)d+=` L${(W1-12-(q+1)*(W1-W0-24)/10).toFixed(1)} ${hy+(q%2?4:-2)}`;
+        el('path',{d,fill:'none',stroke:'rgba(255,128,60,.4)','stroke-width':5,class:'heat'},fg);el('path',{d,fill:'none',stroke:'#e8a072','stroke-width':2},fg);
+        el('line',{x1:W0+22,y1:YT-10,x2:W0+22,y2:YT+46,stroke:'#c9d4de','stroke-width':2},fg);el('rect',{x:W0+16,y:YT-18,width:12,height:9,rx:1,fill:'#24384c',stroke:'#9fb2c4'},fg)}
+      if(/Rinse|Quench/.test(st.n)){const vx=W1-8;el('path',{d:`M${vx+16} ${YT-44} H${vx} V${YT+34}`,fill:'none',stroke:'#5d7590','stroke-width':4},fg);el('path',{d:`M${vx+16} ${YT-44} H${vx} V${YT+34}`,fill:'none',stroke:'#bfe4ff','stroke-width':1.6,class:'fm-f'},fg);
+        el('polygon',{points:P([[vx-5,YT-32],[vx+5,YT-32],[vx-5,YT-22],[vx+5,YT-22]]),fill:'#4fbf8c'},fg);
+        el('path',{d:`M${x1} ${YT+14} H${x1-9} V${YB+10}`,fill:'none',stroke:'#5d7590','stroke-width':4},fg);el('path',{d:`M${x1} ${YT+14} H${x1-9} V${YB+10}`,fill:'none',stroke:'#9fd0f0','stroke-width':1.6,class:'fm-f'},fg)}
+      if(st.n==='Pickling'){const lp=el('g',{},back);el('polygon',{points:P([[x1+OX,YT+OY],[x1+w+OX,YT+OY],[x1+w+OX,YT+OY-15],[x1+OX,YT+OY-15]]),fill:'#2a5d5f',stroke:'#7fc4c9','stroke-width':1.2},lp);
+        el('line',{x1:x1+OX+6,y1:YT+OY-3,x2:x1+w+OX-6,y2:YT+OY-3,stroke:'#0b1622','stroke-width':2.4},lp);
+        el('rect',{x:x+OX-7,y:46,width:14,height:YT+OY-15-46,fill:'url(#duct)',opacity:.75},lp);
+        const fu=el('g',{class:'fm-u'},lp);for(let j=0;j<4;j++){const sx=x1+36+j*38;el('path',{d:`M${sx+MX} ${YT+MY+10} Q${sx+MX+6} ${YT+MY} ${sx+OX} ${YT+OY-3}`,fill:'none',stroke:'#d4d45a','stroke-width':1.6},fu)}}
+      if(st.n==='Passivation'){const dx=x1+w-30;el('rect',{x:dx-8,y:YT-40,width:16,height:26,rx:3,fill:'#4f7fb0',stroke:'#9cc3ea'},fg);el('rect',{x:dx-6,y:YT-46,width:12,height:6,fill:'#22313f'},fg);
+        el('path',{d:`M${dx} ${YT-14} V${YT+30}`,fill:'none',stroke:'#9fb2c4','stroke-width':1.4},fg);el('path',{d:`M${dx} ${YT-14} V${YT+30}`,fill:'none',stroke:'#b7c48a','stroke-width':1.4,class:'fm-f'},fg)}
     }
     // temperature tag on the tank
     const cx=x,cy=(k?YB-28:YB-26),cg=el('g',{class:'tchip',id:'tc'+i},fg);
@@ -2939,6 +2956,8 @@ const tCol=t=>t>=300?'#b8461a':t>=90?'#a85f00':t>=45?'#8a6a12':'#2f6fae';
     T(x,YB+40,String(i+1).padStart(2,'0'),{size:12,fill:'#e8a317',parent:fg});
     T(x,YB+58,st.n.toUpperCase(),{size:13,fill:'#c6d4e1',parent:fg,ls:'1.2'});
   });
+  // V91: the quench water the hot work warms runs back to the flux tank's coil (see the flux heating animation)
+  {const d=`M${SX(7)+MX} ${YB+OY+6} H${SX(4)+MX}`;el('path',{d,fill:'none',stroke:'#8a4a2a','stroke-width':5},back);el('path',{d:`M${SX(7)+MX} ${YB+OY+6} H${SX(4)+MX}`,fill:'none',stroke:'#ffb36b','stroke-width':2,class:'fm-f'},back)}
   // the beam on its crane (mid-depth plane), then the fronts so tanks hide what is under the surface
   const g=el('g',{},s);
   art.trolley=el('rect',{x:-26,y:14,width:52,height:16,rx:3,fill:'#1b3653',stroke:'#e8a317','stroke-width':1.5},g);
