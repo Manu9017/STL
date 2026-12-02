@@ -4239,6 +4239,14 @@ const EX_REIN=[
   g.pump(470,392,13,t*7);g.pipe([[440,392],[457,392]],'#2d5675',5,false);g.pipe([[470,379],[470,175],[428,175]],'#2d5675',5);g.flow([[470,379],[470,175],[430,175]],t,90,18,C.water,2);
   g.vessel(488,300,36,70,{col:'#d5cebb',legs:false,seams:1,glass:true,level:.6,liq:'#9fb9d4'});g.label('NaOH',506,290,{size:10});g.box(492,374,28,14,'#3b5b7b',{d:2});g.line([[506,379],[440,388]],'#cfd8e0',1.2,[3,3]);
   g.box(482,118,46,26,'#c9d1d9',{d:3,shadow:false});c.fillStyle='#071320';c.fillRect(486,122,38,12);c.fillStyle='#4fbf8c';c.font=`700 ${g.px(8)}px "Noto Sans",Arial,sans-serif`;c.textAlign='center';c.textBaseline='middle';if(!g.small)c.fillText('pH 8.0',505,128);g.line([[482,131],[428,360]],rgba(C.teal,.4),1,[3,3]);
+  /* V91: what a packed tower carries besides the packing: a support grid under the bed and a hold-down plate on it, a differential
+     pressure gauge across the bed (it rises as the packing fouls), an inlet damper, make-up water, and a bleed of spent liquor to the
+     ETP that keeps the dissolved salts from the neutralised acid down */
+  c.fillStyle='#9fb2c4';c.fillRect(344,334,82,3);for(let x=348;x<426;x+=8)c.fillRect(x,337,2,5);c.fillRect(344,206,82,2.5);
+  g.line([[440,212],[455,212],[455,262]],'#9fb2c4',1.2);g.line([[440,336],[455,336],[455,280]],'#9fb2c4',1.2);g.gauge(455,271,8,.45+.05*Math.sin(t*.7));if(!g.small)g.text('ΔP',455,256,{size:6.5,w:700,col:'#9fb2c4'});
+  c.save();c.translate(316,392);c.beginPath();c.arc(0,0,6.5,0,TAU);c.fillStyle='#24384c';c.fill();c.strokeStyle='#9fb2c4';c.lineWidth=1.2;c.stroke();c.rotate(-.6);c.fillStyle='#c9d4de';c.fillRect(-6,-1,12,2);c.restore();
+  g.pipe([[458,358],[440,358]],'#5d7590',3,false);g.flow([[458,358],[441,358]],t,20,9,'rgba(170,220,255,.95)',1);g.valve(452,358,'#9fb2c4',3.5);
+  const bl=[[372,396],[372,404],[350,404]];g.pipe(bl,'#5d7590',3,false);g.flow(bl,t,18,9,rgba(C.water,.9),1);if(!g.small)g.text('BLEED → ETP',332,420,{size:7.5,w:600,col:'#9fb2c4'});
   // clean gas to the FRP blower and up the chimney
   const o=[[385,58],[385,36],[560,36],[560,186]];g.pipe(o,'#2a5d5f',14);g.flow(o,t,140,24,'rgba(231,237,243,.55)',2);
   g.pump(560,230,44,t*14,C.teal);g.motor(600,262,64,40);g.box(540,282,120,10,'#1b2b3d',{d:3});
@@ -4436,6 +4444,12 @@ const EX_REIN=[
   const sl=[[685,316],[720,316],[720,470],[150,470],[150,452]];g.pipe(sl,'#5a3d22',6);g.flow(sl,t,50,18,'#b08a5a',2.2);
   g.box(24,346,22,62,'#2f5d8a',{d:4});g.box(212,346,24,62,'#2f5d8a',{d:4});g.cyl(46,352,166,5,'#9fb2c4',false);
   for(let i=0;i<9;i++){const x=52+i*17;g.box(x,358,13,46,'#c9cdd0',{d:1,shadow:false});c.fillStyle='#7a4a24';c.fillRect(x+3,362,7,38)}
+  /* V91: the chemicals where they go: lime through a valve the pH controller sets, coagulant (PAC) into the flash mixer, polyelectrolyte
+     into the flocculator; and the filter-press filtrate back to equalisation */
+  g.line([[262,99],[220,99]],rgba(C.teal,.6),1,[3,3]);g.valve(214,100,'#9fb2c4',4);
+  [[404,'PAC'],[538,'POLY']].forEach(([dx,lab],i)=>{g.cyl(dx-6,70,12,22,i?'#8a7fb0':'#b0a07f',true);c.fillStyle='#22313f';c.fillRect(dx-5,64,10,6);if(!g.small)g.text(lab,dx,57,{size:6.5,w:700,col:'#c9d4de'});
+   g.line([[dx,92],[dx,132]],'#9fb2c4',1);const p=(t*1.2+i*.5)%1;g.circ0(dx,lerp(94,130,p),1.4,i?'#c9c0f0':'#f0e0b0')});
+  const fr=[[24,404],[12,404],[12,222],[22,222]];g.pipe(fr,'#5d7590',2.6,false);g.flow(fr,t,20,10,rgba('#9fb9d4',.9),1);
   g.label('EQ',75,248,{size:10});g.label('NEUT',235,248,{size:10});g.label('FLASH',365,248,{size:10});g.label('FLOC',490,248,{size:10});
   g.call(1,80,104,80,130);g.call(2,160,214,176,200);g.call(3,365,72,365,92);g.call(4,520,104,520,130);g.call(5,685,62,685,80);g.call(6,580,440,600,410);g.call(7,400,440,400,408);g.call(8,130,330,130,352);
   return [['pH','≈ 7 after dosing'],['Solids','Tube settler'],['Sludge','Filter-press cake'],['Treated water','To ZLD or reuse']];
