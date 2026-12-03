@@ -723,9 +723,9 @@ html.v3d-on,html.v3d-on body{overflow:hidden}
  .hall-note::before{content:"Swipe for more models · ";color:var(--pink)}
 }
 @media (max-width:760px){
- /* explorers: drawing stays on screen while you read the parts list */
+ /* explorers and wire lines: nothing is pinned on phones (owner, 3 Dec 2026: the pinned drawing, controls and readouts hid the
+    numbered list under them); tapping a number brings the drawing back into view (showDrawing) */
  .xp{overflow:clip}
- .xp-stage{position:sticky;top:var(--stick);z-index:4;background:var(--deep);transition:top .28s ease;box-shadow:0 10px 18px -14px rgba(0,0,0,.6)}
  .xp-ctl{padding:8px 10px;gap:6px}
  .xp-ctl .ib{width:44px;height:44px}
  .xp-ctl .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
@@ -4545,8 +4545,8 @@ function Explorer(root,list,acc){
   root.querySelector('.xp-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;self.select(+b.dataset.i);try{history.replaceState(null,'','#x-'+ex().id)}catch(_){}});
   seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)self.setMode(b.dataset.m)});
   root.querySelector('.xp-rngs').addEventListener('input',e=>{const r=e.target.closest('input[data-r]');if(!r)return;self.rv[r.dataset.r]=+r.value;const q=(ex().ranges||[]).find(z=>z.id===r.dataset.r);r.previousElementSibling.querySelector('output').textContent=r.value+(q&&q.unit?' '+q.unit:'');setFill(r);self.dirty=true});
-  callsEl.addEventListener('click',e=>{const li=e.target.closest('li');if(li)setHL(+li.dataset.n)});
-  callsEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const li=e.target.closest('li');if(li){e.preventDefault();setHL(+li.dataset.n)}}});
+  callsEl.addEventListener('click',e=>{const li=e.target.closest('li');if(li){setHL(+li.dataset.n);showDrawing(cv)}});
+  callsEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const li=e.target.closest('li');if(li){e.preventDefault();setHL(+li.dataset.n);showDrawing(cv)}}});
   callsEl.addEventListener('pointerover',e=>{const li=e.target.closest('li');if(li&&e.pointerType==='mouse')setHL(+li.dataset.n)});
   cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),rot=root.classList.contains('rot'),x=(rot?e.clientY-r.top:e.clientX-r.left)/scale,y=(rot?r.right-e.clientX:e.clientY-r.top)/scale;let best=0,bd=28/scale;self.bub.forEach(([n,bx,by])=>{const dd=Math.hypot(bx-x,by-y);if(dd<bd){bd=dd;best=n}});if(best)setHL(best)});
   if(window.SHIVAS_PREVIEW){const PV=window.SHIVAS_PREVIEW;let hovN=0,tdx=0,tdy=0;
@@ -5429,6 +5429,8 @@ new IntersectionObserver(es=>{reinVis=es[0].isIntersecting},{threshold:0}).obser
 
 const app=$('#app'),LOGO_TECH=$('#brandLogo').src;
 function setBrand(b){if(app.dataset.brand===b)return false;app.dataset.brand=b;$$('.bswitch button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.brand===b)));const bl=$('#brandLogo');bl.src=b==='rein'?$('.rlogo').src:LOGO_TECH;bl.alt=b==='rein'?'SHIVAS Reinplast':'SHIVAS Technology Ltd.';qDiv.value=b==='rein'?'rein':'wire';fillProducts(qDiv.value);return true}
+/* V92 (owner, 3 Dec 2026): on phones the drawings are not pinned, so a number tapped in the list scrolls its drawing back into view */
+function showDrawing(cv){if(innerWidth>760||!cv)return;const r=cv.getBoundingClientRect(),pad=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;if(r.top>=pad-2&&r.bottom<=innerHeight)return;(cv.closest('.xp-stage')||cv).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
 function goTo(id){requestAnimationFrame(()=>{const el=id&&document.getElementById(id);if(el)el.scrollIntoView();else scrollTo(0,0);layoutDip();onScroll()})}
 function openExhibit(id,mode){for(const x of EXPS){const i=x.list.findIndex(e=>e.id===id);if(i>=0){setBrand(x.root.closest('.rein-only')?'rein':'tech');x.select(i,mode);x.user=true;x.root.classList.add('xp-user');requestAnimationFrame(()=>{x.root.scrollIntoView({block:'start'});layoutDip();onScroll()});return true}}return false}
 $$('.bswitch button').forEach(x=>x.addEventListener('click',()=>{if(setBrand(x.dataset.brand))goTo(null)}));
@@ -5678,8 +5680,8 @@ function LineXP(root,lines,turnEl){
  root.querySelector('.xp-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)self.select(+b.dataset.i)});
  root.querySelector('.ln-opts').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;self.opt[b.dataset.k]=b.dataset.v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));rebuild()});
  root.querySelector('.xp-rngs').addEventListener('input',e=>{const r=e.target.closest('input[data-r]');if(!r)return;self.rv[r.dataset.r]=+r.value;const q=ln().ranges.find(z=>z.id===r.dataset.r);r.previousElementSibling.querySelector('output').textContent=r.value+(q&&q.unit?' '+q.unit:'');setFill(r);renderHud();self.dirty=true});
- list.addEventListener('click',e=>{const li=e.target.closest('.ln-s');if(li)setHL(+li.dataset.n,false)});
- list.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const li=e.target.closest('.ln-s');if(li){e.preventDefault();setHL(+li.dataset.n,false)}}});
+ list.addEventListener('click',e=>{const li=e.target.closest('.ln-s');if(li){setHL(+li.dataset.n,false);if(innerWidth<=760)self.lock=performance.now()+1500;showDrawing(cv)}});
+ list.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const li=e.target.closest('.ln-s');if(li){e.preventDefault();setHL(+li.dataset.n,false);if(innerWidth<=760)self.lock=performance.now()+1500;showDrawing(cv)}}});
  cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/scale,y=(e.clientY-r.top)/scale;let best=0,bd=1e9;
   self.lay.forEach(L=>{const inside=x>=L.x&&x<=L.x+L.w&&y>=L.Y-60&&y<=L.Y+110;const dd=inside?0:Math.hypot(L.x+L.w/2-x,L.Y-44-y);if(dd<bd){bd=dd;best=L.n}});if(best&&bd<40/scale)setHL(best,true)});
  if(window.SHIVAS_PREVIEW){const PV=window.SHIVAS_PREVIEW;let hovN=0,tdx=0,tdy=0;
