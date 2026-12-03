@@ -1,8 +1,8 @@
 SHIVAS website: notes for the developer (3 Dec 2026)
 
 THE FILE
-SHIVAS-website-final-2026-12-03-v22.zip is the complete new website for www.shivastechnology.com.
-- It replaces every earlier zip (v5 to v21). If one of those is already online, upload this whole zip over it,
+SHIVAS-website-final-2026-12-03-v23.zip is the complete new website for www.shivastechnology.com.
+- It replaces every earlier zip (v5 to v22). If one of those is already online, upload this whole zip over it,
   then delete the file calculators/wire-weight.html from the server: that calculator was removed and its
   page is no longer linked from anywhere.
 - Static files only: HTML, CSS, JavaScript and images. No PHP, no database, no build step.
@@ -81,6 +81,8 @@ CHECKS AFTER UPLOAD
   or Hot alkaline only), and its HCl pickling is drawn as two tanks.
 - On a phone, the animations on the Galvanizing, Wire drawing and Reinplast pages scroll with the page (nothing stays
   pinned), so the numbered list under each one can be read in full; tapping a number scrolls back to the drawing.
+- https://www.shivastechnology.com/calculators/eg-rectifier.html has a Rectifiers choice (IGBT or Thyristor); with
+  Thyristor and a zinc coating above 40 g/m² it shows a warning to choose IGBT.
 - SHIVAS Products India shows "since 2006" in the page headers and footers and on the About page (it said 2002).
 - If the browser still shows the old look after the upload, reload the page once (Ctrl+F5); the server
   may keep the previous files for a short while.
