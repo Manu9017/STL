@@ -68,7 +68,7 @@ PAGES = {
             ["r-blower", "r-duct"],
             ["acid-fume-scrubbers", "zinc-fume-extraction"]),
     "rectifier": ("Electro-galvanizing rectifier calculator", "Electro-galvanizing rectifier calculator | SHIVAS",
-                  "Electro-galvanizing rectifier calculator: plating current, current density on the wire, rectifier rating and zinc used, from wire size, strands and line speed.",
+                  "Electro-galvanizing rectifier calculator: plating current, current density, IGBT or thyristor rating, plating length and zinc, from wire size, strands and speed.",
                   ["egline", "line-egl"],
                   ["electro-galvanizing-wire", "testing-zinc-coating-on-wire"]),
     "frp": ("FRP profile weight and deflection calculator", "FRP profile weight and deflection calculator | SHIVAS",

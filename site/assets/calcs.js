@@ -72,13 +72,16 @@
 
   /* ---------------- 2. Electro-galvanizing: rectifier selection ---------------- */
   CALCS.push({
-    id: 'rectifier', mg: 1, div: 'wire', t: 'Electro-galvanizing rectifier', s: 'Current, current density and rectifier size',
-    lead: 'From wire size, strands, line speed and zinc coating: the plating current, the current density on the wire, the rectifier rating and the zinc used.',
+    id: 'rectifier', mg: 1, div: 'wire', t: 'Electro-galvanizing rectifier', s: 'Current, current density, IGBT or thyristor rectifiers',
+    lead: 'From wire size, strands, line speed, zinc coating and the rectifier type: the plating current, the current density on the wire, the rectifier rating, the plating length and the zinc used. IGBT rectifiers plate heavy coats up to about 160 g/m²; thyristor rectifiers suit light coats of about 40 g/m².',
     inputs: [
       { k: 'd', l: 'Wire Ø', u: 'mm', v: 2.5, step: 0.05, min: 0.2 },
       { k: 'n', l: 'Strands', u: 'no.', v: 24, step: 1, min: 1 },
       { k: 'vl', l: 'Line speed', u: 'm/min', v: 40, step: 1, min: 1 },
       { k: 'g', l: 'Zinc coating', u: 'g/m²', v: 30, step: 1, min: 5, hint: '1 µm of zinc ≈ 7.14 g/m²' },
+      /* V93 (owner, 3 Dec 2026: "update the rectifier calculator with the IGBT as well"): the owner's figures, as on the
+         electro-galvanizing line: thyristor rectifiers for light coats of about 40 g/m², IGBT rectifiers up to about 160 g/m² */
+      { k: 'rt', l: 'Rectifiers', type: 'sel', opts: [['igbt', 'IGBT · heavy coats, up to ≈ 160 g/m²'], ['scr', 'Thyristor · light coats, up to ≈ 40 g/m²']], v: 'igbt' },
       { k: 'eff', adv: 1, l: 'Current efficiency', u: '%', v: 95, step: 1, min: 50, max: 100 },
       { k: 'L', adv: 1, l: 'Plating length (wire in the solution)', u: 'm', v: 30, step: 1, min: 1 },
       { k: 'cells', adv: 1, l: 'Plating cells', u: 'no.', v: 4, step: 1, min: 1 },
@@ -92,13 +95,16 @@
       var perCell = I / v.cells, rated = up(perCell * MF(), [250, 500, 750, 1000, 1500, 2000, 2500, 3000, 4000, 5000, 6000, 8000, 10000, 12000, 15000]);
       var Vr = v.V <= 10 ? 12 : v.V <= 13 ? 15 : v.V <= 16 ? 18 : 24, kwdc = I * v.V / 1000, kva = rated * Vr * v.cells / 1000 / 0.85 / 0.9;
       var wireKgH = 7850 * Math.PI / 4 * dm * dm * v.vl * 60 * v.n, warn = [];
+      var ig = v.rt !== 'scr', L40 = I / (4000 * Math.PI * dm * v.n);      // m of wire in the bath for 40 A/dm²
+      if (!ig && v.g > 40) warn.push('A thyristor line suits light coats of about 40 g/m². For ' + fx(v.g, 0) + ' g/m² choose IGBT rectifiers, which plate up to about 160 g/m².');
+      if (ig && v.g > 160) warn.push(fx(v.g, 0) + ' g/m² is above the about 160 g/m² that IGBT lines plate: talk to SHIVAS about the line.');
       if (J > 80) warn.push('Current density ' + fx(J, 0) + ' A/dm² is high for an acid zinc bath: lengthen the plating zone or slow the line.');
       if (J < 10) warn.push('Current density ' + fx(J, 0) + ' A/dm² is low: the line could run faster or the plating zone could be shorter.');
       return {
-        key: [['Plating current', fx(I) + ' A', fx(I / 1000, 1) + ' kA in total'], ['Current density', fx(J, 0) + ' A/dm²', 'on the wire in the bath'], ['Rectifiers', v.cells + ' × ' + fx(rated) + ' A / ' + Vr + ' V', 'one per cell' + mgT()], ['Zinc', fx(zn * v.hrs / 1000, 0) + ' kg/day', fx(zn / 1000, 1) + ' kg/h']],
-        rows: [['Coating thickness', fx(v.g / 7.14, 1) + ' µm'], ['Wire plated', fx(wireKgH * v.hrs / 1000, 1) + ' t/day (' + fx(wireKgH) + ' kg/h)'], ['Zinc per tonne of wire', fx(zn / wireKgH, 1) + ' kg/t'], ['Current per cell', fx(perCell) + ' A'], ['DC power', fx(kwdc, 0) + ' kW at ' + v.V + ' V'], ['Supply needed (all rectifiers)', '≈ ' + fx(kva, 0) + ' kVA'], ['Wire area in the bath', fx(wet, 2) + ' m²']],
+        key: [['Plating current', fx(I) + ' A', fx(I / 1000, 1) + ' kA in total'], ['Current density', fx(J, 0) + ' A/dm²', 'on the wire in the bath'], ['Rectifiers', v.cells + ' × ' + fx(rated) + ' A / ' + Vr + ' V', (ig ? 'IGBT' : 'thyristor') + ', one per cell' + mgT()], ['Zinc', fx(zn * v.hrs / 1000, 0) + ' kg/day', fx(zn / 1000, 1) + ' kg/h']],
+        rows: [['Coating thickness', fx(v.g / 7.14, 1) + ' µm'], ['Wire plated', fx(wireKgH * v.hrs / 1000, 1) + ' t/day (' + fx(wireKgH) + ' kg/h)'], ['Zinc per tonne of wire', fx(zn / wireKgH, 1) + ' kg/t'], ['Current per cell', fx(perCell) + ' A'], ['DC power', fx(kwdc, 0) + ' kW at ' + v.V + ' V'], ['Supply needed (all rectifiers)', '≈ ' + fx(kva, 0) + ' kVA'], ['Wire area in the bath', fx(wet, 2) + ' m²'], ['Plating length for 40 A/dm²', fx(L40, 0) + ' m of wire in the bath'], ['Suits this coat', v.g <= 40 ? 'Thyristor (lower cost) or IGBT' : v.g <= 160 ? 'IGBT (above ≈ 40 g/m² for thyristors)' : 'Beyond ≈ 160 g/m²: ask SHIVAS'], ['DC output', ig ? 'Smooth DC, held on target' : 'Phase-controlled DC, with ripple']],
         warn: warn,
-        note: 'Faraday’s law with 1.2195 g of zinc per ampere-hour. Rectifier voltage must cover the bath, contacts and busbars; choose the anode-to-wire gap and contact rolls with SHIVAS. Water-cooled thyristor or switch-mode rectifiers in standard ratings.'
+        note: 'Faraday’s law with 1.2195 g of zinc per ampere-hour. Thyristor rectifiers are a proven, lower-cost choice for light coats of about 40 g/m²; IGBT rectifiers give smooth DC held on target and, with longer high-flow cells, plate heavy coats up to about 160 g/m². The supply is worked out at a power factor of 0.85 and 90 % efficiency for both types; a thyristor rectifier’s power factor falls as it is turned down, while an IGBT unit’s usually holds. Rectifier voltage must cover the bath, contacts and busbars; choose the anode-to-wire gap and contact rolls with SHIVAS. Water-cooled units in standard ratings.'
       };
     }
   });
