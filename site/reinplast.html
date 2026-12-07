@@ -4639,7 +4639,7 @@ const stTotal=(st,mv)=>st.reduce((a,s)=>a+s[2]+mv,0);
 const EX_FURN={id:'furnace',code:'Galvanizing',name:'Furnace · 2 HV burners',prod:'Galvanizing furnace',
  modes:[{id:'pulse',label:'Pulse firing'},{id:'high',label:'Steady high fire'}],
  lead:'Two high-velocity burners fire from the two end faces of the furnace, diagonally opposite, each one along a long wall. Pulse firing switches each burner between high and low fire on a timed cycle, so the jets keep the hot gas circling the kettle and the wall heats evenly at any load.',
- calls:[['Burner 1','End face, firing along the near long wall.'],['Burner 2','Opposite end face, diagonally across, firing back along the far wall.'],['Combustion space','Gap between kettle and lining where hot gas circulates.'],['Zinc kettle','Heated through its walls; bath at about 450 °C.'],['Flue outlet','Flue gas goes on to the dryer.'],['Wall thermocouples','Watch the kettle wall so no zone runs hot.'],['BCU + UV per burner','Each burner has its own burner control unit and UV scanner. Direct spark ignition, no pilot.']],
+ calls:[['Burner 1','End face, firing along the near long wall.'],['Burner 2','Opposite end face, diagonally across, firing back along the far wall.'],['Combustion space','Gap between kettle and lining where hot gas circulates.'],['Zinc kettle','Heated through its walls; bath at about 450 °C.'],['Flue outlet','Flue gas goes on to the dryer.'],['Wall thermocouples','Watch the kettle wall so no zone runs hot.'],['Burner control + UV per burner','Each burner has its own burner control unit and UV scanner. Direct spark ignition, no pilot.']],
  specs:[['Burners','2 × high velocity'],['Position','End faces, diagonal'],['Firing','Pulse · high / low'],['Ignition','Direct spark, UV proved']],
  draw(g,t,m){const pulse=m!=='high',c=g.ctx;
   const ph1=pulse?((t%4)<2.2):true,ph2=pulse?(((t+2)%4)<2.2):true,f1=ph1?195:80,f2=ph2?195:80;
@@ -4680,7 +4680,7 @@ const EX_FURN={id:'furnace',code:'Galvanizing',name:'Furnace · 2 HV burners',pr
     g.flame(dir>0?x+22:x-22,y,fl,dir>0?0:Math.PI,tt,on?22:14)};
   burner(78,150,1,ph1,f1,t);burner(722,350,-1,ph2,f2,t+.3);
   // a burner control unit for each burner, wired to its scanner
-  [[130,40,ph1,[8,150]],[640,456,ph2,[792,350]]].forEach(([x,y,on,to])=>{g.line([[x,y],[to[0],y],[to[0],to[1]]],rgba(C.teal,.35),1,[3,3]);g.box(x-22,y-11,44,22,'#c9d1d9',{d:3,shadow:false});if(!g.small)g.text('BCU',x-5,y,{size:8,w:700,col:'#1f3346'});g.circ0(x+14,y,3.2,on?C.ok:C.amber);g.glow(x+14,y,10,on?C.ok:C.amber,.55)});
+  [[130,40,ph1,[8,150]],[640,456,ph2,[792,350]]].forEach(([x,y,on,to])=>{g.line([[x,y],[to[0],y],[to[0],to[1]]],rgba(C.teal,.35),1,[3,3]);g.box(x-22,y-11,44,22,'#c9d1d9',{d:3,shadow:false});if(!g.small)g.text('BMS',x-5,y,{size:8,w:700,col:'#1f3346'});g.circ0(x+14,y,3.2,on?C.ok:C.amber);g.glow(x+14,y,10,on?C.ok:C.amber,.55)});
   // wall thermocouples: sheath through the lining, head on the casing, reading on a tag
   const tcs=[[260,180],[400,180],[540,180],[260,320],[400,320],[540,320]];let mx=0;
   tcs.forEach(([x,y],i)=>{const v=(pulse?458:463)+Math.round(2.5*Math.sin(t*.7+i*1.3)+(!pulse&&(i===0||i===5)?4:0));mx=Math.max(mx,v);const top=y<250,h0=top?76:424,tip=top?170:330;
@@ -5200,7 +5200,7 @@ const EX_ARP={id:'arpplant',code:'SHIVAS Reinplast · Complete plant',name:'Acid
 /* splice corrected / new exhibits into the existing lists */
 (function(){const fi=EX_HDG.findIndex(e=>e.id==='furnace');if(fi>=0)EX_HDG[fi]=EX_FURN;const bi=EX_HDG.findIndex(e=>e.id==='burner');if(bi>=0)EX_HDG[bi]=EX_BURN;EX_HDG.splice((bi>=0?bi:1)+1,0,EX_EF);
  const ci=EX_REIN.findIndex(e=>e.id==='cpl');EX_REIN.splice(ci>=0?ci+1:3,0,EX_TUNNEL);EX_REIN.push(EX_ARP);
- const g=EX_HDG.find(e=>e.id==='gastrain');if(g)g.lead='One burner fires gas or oil. Each fuel has its own train of isolation, filtration, pressure control and safety shut-off valves, and every changeover starts with an air purge. On our two-furnace plants one common gas train feeds all four burners, each with its own solenoids, ratio controller and BCU.';
+ const g=EX_HDG.find(e=>e.id==='gastrain');if(g)g.lead='One burner fires gas or oil. Each fuel has its own train of isolation, filtration, pressure control and safety shut-off valves, and every changeover starts with an air purge. On our two-furnace plants one common gas train feeds all four burners, each with its own solenoids, ratio controller and burner controller.';
 })();
 
 /* Tabs by importance, most important first (owner's request, 22 Nov 2026); visitors swipe on to the rest */

@@ -434,7 +434,7 @@ function renderPane() {
     return;
   }
   if (tab === 'pid') {
-    const G = {A: 'Gas train A (common, Eclipse skid)', 'Burner 1': 'Burner 1 (north): B main leg, C ignition leg, BMS', 'Burner 2': 'Burner 2 (south): B main leg, C ignition leg, BMS',
+    const G = {A: 'Gas train A (common skid)', 'Burner 1': 'Burner 1 (north): B main leg, C ignition leg, BMS', 'Burner 2': 'Burner 2 (south): B main leg, C ignition leg, BMS',
       D: 'Combustion air D', Lines: 'Line numbers'};
     const keys = Object.keys(META).filter(k => META[k].pidgroup && META[k].pid);
     const ord = t => { const m = /^([A-Z]+)-?(\d+)?/.exec(t) || []; return [m[1] || t, +(m[2] || 0)]; };
@@ -525,7 +525,7 @@ function setStream(s, t, tmp) {
 const LBL = [['KET-01 Kettle', 'Kettle 64 t zinc'], ['BUR-01 Burner 1', 'Burner 1'], ['BUR-02 Burner 2', 'Burner 2'], ['FLU-01 Lined flue duct', 'Flue duct'],
   ['HRL-05 Mixing box S2', 'Mixing box S2'], ['HRL-07 Recirculation blower', 'Recirc. blower'], ['DRY-11a Raised centre fixed cover', '4-position dryer'],
   ['ZEN-07a West door / kettle cover', 'Kettle-cover door'], ['DRY-17 P4 cat-whisker switch', 'P4 whisker'],
-  ['STK-01 Stack Ø400 × 12 m', 'Stack Ø400'], ['GAS-01 Gas train A skid frame', 'Gas train A1–A11'], ['BLW Combustion air blower AEP-VB-2.5', 'Comb. air blower'],
+  ['STK-01 Stack Ø400 × 12 m', 'Stack Ø400'], ['GAS-01 Gas train A skid frame', 'Gas train A1–A11'], ['BLW Combustion air blower', 'Comb. air blower'],
   ['HRL-12 Suction duct Ø1100', 'Suction duct Ø1100'], ['ZEN-09b Roof cover east', 'Zinc enclosure'], ['ZEN-13 Outlet duct Ø700', 'To bag filter'],
   ['VEN-PF-N Pit fan', 'Pit fan N'], ['VEN-PF-S Pit fan', 'Pit fan S'], ['CIV-02 Zinc leak pits', 'Leak pits'], ['TOP-07 Corner shield NW', 'SS shield'],
   ['CA-150-103 Closed air ring 150 × 150', 'Air ring'], ['HRL-06 Fresh-air make-up damper', 'Fresh air']];

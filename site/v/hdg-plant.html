@@ -1630,7 +1630,7 @@ function buildDryer() {
   /* ---- doors with rack & pinion ---- */
   const doorSpec = (pos) => [['Panel', '1,400 × 7,600 × 250 mm insulated, aluminium skinned'], ['Travel', '1,450 mm on rails over the fixed cover'],
     ['Drive', 'Rack m6 1,500 × 60 × 60 (EN8, teeth 45–50 HRC) · pinion m6 16T PCD 96 (EN19)'], ['Gearbox', 'BK50 bevel, 1.1 kW 4-pole, 75.4:1, 19 rpm, 550 N·m'],
-    ['Backing', '2 eccentric backing rollers under the rack (Ø40 bearings kept)'], ['Switches', 'Open + closed: Omron D4A-4516N-F whisker type'], ['Position', pos]];
+    ['Backing', '2 eccentric backing rollers under the rack (Ø40 bearings kept)'], ['Switches', 'Open + closed: whisker type'], ['Position', pos]];
   const mkDoor = (id, name, x0, dir, pos) => {
     // the pinion sits where the 1.5 m rack covers it at both ends of the 1.42 m stroke
     const px = x0 + (dir > 0 ? 1.42 : 0.0), zr = D.z0 - .47, yp = .30, rp = .048;
@@ -1664,7 +1664,7 @@ function buildDryer() {
         b.nut('nut', [px + dx + .006, .216, zr - .07], new THREE.Vector3(0, 0, -1), .011);
       });
       [[-.17, .15], [.17, .15], [-.17, .24], [.17, .24]].forEach(([dx, y]) => b.nut('nut', [px + dx, y, zr - .07], new THREE.Vector3(0, 0, -1), .009));
-      // Omron whisker limit switches: closed and open
+      // whisker limit switches: closed and open
       [x0 + (dir > 0 ? -.12 : 1.52), x0 + (dir > 0 ? 2.98 : -1.58)].forEach(x => {
         b.box('dark', x - .02, 0, zr - .3, x + .02, .32, zr - .26);
         b.box('red', x - .025, .3, zr - .32, x + .025, .38, zr - .24);
@@ -1770,18 +1770,18 @@ function buildDryer() {
     nameplate(g, 'MIXING BOX S2', 'flue + return → blower', 42.85, 1.25, 16.77, 1.4, .34, 0);
   });
   make('HRL-06', {
-    tag: 'HRL-06', name: 'Fresh-air make-up damper', area: 'DRY', sub: '350 × 350 opposed blade · Belimo LM230A-S',
+    tag: 'HRL-06', name: 'Fresh-air make-up damper', area: 'DRY', sub: '350 × 350 opposed blade · on/off actuator',
     specs: [['Damper', '350 × 350 opposed blade, GI, SS304 spindles'], ['Blades', '1.6 mm with 10 mm hemmed edge'], ['Flow', '3,935 m³/h at 40 °C, 8.9 m/s face'], ['Sleeve', '500 mm at 30° below horizontal, damper at the outer end, cowl + bird mesh'],
-      ['Actuator', 'Belimo LM230A-S 5 N·m on/off, PLC DO → relay'], ['Minimum stop', '≈15 % open, mandatory (blower inlet ≤ 120 °C)'], ['Face', 'Far face, not opposite the blower eye']],
+      ['Actuator', '5 N·m on/off, PLC DO → relay'], ['Minimum stop', '≈15 % open, mandatory (blower inlet ≤ 120 °C)'], ['Face', 'Far face, not opposite the blower eye']],
     note: 'A cold jet aimed at the fan eye would put a cold core into the impeller, so the damper sits on the far face and fires downward.',
     flags: [], src: '', anchor: [42.85, .6, 17.3], lbl: 3
   }, (b) => {
     b.beam('galv', [42.85, .2, 16.75], [42.85, -.05, 17.2], .35, .35);
     b.box('galv', 42.6, -.2, 17.18, 43.1, .25, 17.32); b.box('dark', 43.1, -.05, 17.2, 43.3, .12, 17.3);
   });
-  /* recirculation blower AEP-ZA-9.0 */
+  /* recirculation blower */
   const blw = make('HRL-07', {
-    tag: 'HRL-07', name: 'Recirculation blower AEP-ZA-9.0', area: 'DRY', sub: '48,000 m³/h · 72 mmWC · 30 HP',
+    tag: 'HRL-07', name: 'Recirculation blower', area: 'DRY', sub: '48,000 m³/h · 72 mmWC · 30 HP',
     specs: [['Flow', '48,000 m³/h at 120 °C'], ['Static', '72 mmWC'], ['Motor', '30 HP (22 kW)'], ['Air power', '13.33 m³/s × 706 Pa = 9.42 kW'], ['Casing / bearings', '120 °C limit caps the loop'], ['Air split', '86 % recirc · 10 % fresh (3,433 Nm³/h) · 4 % flue']],
     note: 'Drives the whole loop: suction from the mixing box, discharge down into the 1,100 × 1,000 trench to the supply box.',
     flags: [],
@@ -1858,9 +1858,9 @@ function buildFurnace() {
   const KX = LAY.KX, LZ = LAY.LZ, F = LAY.FUR, K = LAY.KET;
   const bAxis = -.39, bOff = .9465;
   const furnace = make('FUR-01', {
-    tag: 'FUR-01', name: 'High-velocity pulse-fired furnace', area: 'FUR', sub: 'Casing 8,200 × 2,750 · 2 × Bloom HV-400 · 1,172 kW fired',
+    tag: 'FUR-01', name: 'High-velocity pulse-fired furnace', area: 'FUR', sub: 'Casing 8,200 × 2,750 · 2 high-velocity burners · 1,172 kW fired',
     specs: [['Casing', '8,200 × 2,750 mm, sunk; top +0.15, base −1.575'], ['Firing alleys', '700 mm all round the kettle (23 + 150 + 197 + 130 + 200)'], ['Insulation', '230–250 mm firing zone, 128 kg/m³ at the hot face; skin 53–55 °C'],
-      ['Burners', '2 × Bloom HV-400, end faces, diagonally opposite, ±946.5 mm off centre'], ['Burner axis', '−0.39 m (271.5 mm off the kettle plate)'], ['Fired / net', '1,172 kW / 626 kW → 53.4 %'],
+      ['Burners', '2 high-velocity burners, end faces, diagonally opposite, ±946.5 mm off centre'], ['Burner axis', '−0.39 m (271.5 mm off the kettle plate)'], ['Fired / net', '1,172 kW / 626 kW → 53.4 %'],
       ['Flue', 'Cut-out 1,000 × 600, passage 700 × 300 = 0.21 m², 6.7 m/s'], ['Thermocouples', '2 × Type N in the alleyway, Inconel 600 MI Ø8, U = 450'], ['Foundation', 'RCC M30 pad 3,000 × 8,500 × 600, T16 @ 150 both ways'],
       ['Production', '6.0–6.7 t/h sustainable (10.8 t/h is the heat-input ceiling)']],
     note: 'Two high-velocity burners fire along opposite long walls, so the gas circulates round the kettle and the wall heat stays even. Pulse firing switches each burner between high and low instead of throttling, which keeps the jet velocity up at every load.',
@@ -1936,12 +1936,12 @@ function buildFurnace() {
   TICK.push((t) => { zm.map.offset.set(Math.sin(t * .13) * .05, t * .012); });
 
   /* ---- burners ---- */
-  const burnerSpec = (pos) => [['Burner', 'Bloom HV-400, cold air, gas only'], ['Ignition', 'Direct spark 3500-148, no pilot burner; DN15 is the ignition gas line'], ['Flame', 'Ø197 mm, high-velocity jet along the long wall'], ['Position', pos],
-    ['Control', 'BCU 370 per burner: air proof → purge → spark → UV proof → main'], ['Flame detector', 'UV scanner UVS10D0G1'], ['Ignition transformer', 'TZI8-12/100WE'],
-    ['Gas train on the face', 'B4 ball valve 1½" → B2 double solenoid VAS240R/NW DN40 → B1 ratio controller GIK40R02-5B → B3 flow-adjust cock GEH40R50'], ['Air', '4" branch from the air ring, butterfly D2 for balancing']];
+  const burnerSpec = (pos) => [['Burner', 'High-velocity burner, cold air, gas only'], ['Ignition', 'Direct spark, no pilot burner; DN15 is the ignition gas line'], ['Flame', 'Ø197 mm, high-velocity jet along the long wall'], ['Position', pos],
+    ['Control', 'Burner controller per burner: air proof → purge → spark → UV proof → main'], ['Flame detector', 'UV scanner'], ['Ignition transformer', 'On the pit end wall'],
+    ['Gas train on the face', 'B4 ball valve 1½" → B2 double solenoid DN40 → B1 ratio controller → B3 flow-adjust cock'], ['Air', '4" branch from the air ring, butterfly D2 for balancing']];
   const mkBurner = (id, x, zFace, dir, name, pos) => {
     make(id, {
-      tag: id, name, area: 'FUR', sub: 'Bloom HV-400 · ' + pos, specs: burnerSpec(pos),
+      tag: id, name, area: 'FUR', sub: 'High-velocity burner · ' + pos, specs: burnerSpec(pos),
       note: 'The burner control unit proves combustion air, purges, sparks the main gas directly at low fire and proves the flame on UV inside the safety time. Any fault locks it out until a manual reset.',
       flags: [],
       src: '', anchor: [x, .8, zFace - dir * .9], lbl: 2
@@ -1964,7 +1964,7 @@ function buildFurnace() {
         else if (k === 3) b.cyl('gas', .09, [px, yg - .05, zg], [px, yg + .14, zg], 14);
         else b.cyl('red', .05, [px - .06, yg, zg], [px + .06, yg, zg], 10);
       });
-      // BCU + ignition transformer on the pit end wall
+      // burner controller + ignition transformer on the pit end wall
       const zw = dir > 0 ? 2.62 : 14.38, bx = x + sx * .75;
       b.box('panel', bx - .2, -.95, dir > 0 ? zw : zw - .14, bx + .2, -.4, dir > 0 ? zw + .14 : zw);
       b.box('grey', bx + sx * .35 - .15, -1.15, dir > 0 ? zw : zw - .12, bx + sx * .35 + .15, -.95, dir > 0 ? zw + .12 : zw);
@@ -1977,10 +1977,10 @@ function buildFurnace() {
   const ringY = .5, rx0 = F.L, rc = .75;
   const ax0 = KX - F.W / 2 - rc, ax1 = KX + F.W / 2 + rc, az0 = LZ - F.L / 2 - rc, az1 = LZ + F.L / 2 + rc;
   make('FUR-04', {
-    tag: 'FUR-04', name: 'Combustion air blower and air ring', area: 'FUR', sub: 'Mittal MBI-4040 · 1,400 m³/h at 725 mmWC · VFD',
-    specs: [['Blower', 'Mittal Blowers MBI-4040 (supersedes AEP-VB-2.5 in older documents)'], ['Duty', '1,400 m³/h at 725 mmWC; spare air +24 % at the stated demand'], ['Drive', 'VFD, modulating combustion-air damper'],
+    tag: 'FUR-04', name: 'Combustion air blower and air ring', area: 'FUR', sub: '1,400 m³/h at 725 mmWC · VFD',
+    specs: [['Blower', 'Centrifugal combustion air blower'], ['Duty', '1,400 m³/h at 725 mmWC; spare air +24 % at the stated demand'], ['Drive', 'VFD, modulating combustion-air damper'],
       ['Discharge', '8" round, flexible connector at the blower'], ['Header / ring', '300 × 150 header → 150 × 150 closed ring, 0.75 m clear of the casing at +0.50'], ['Branches', '4" to each burner with manual butterfly D2'],
-      ['Proving', 'D4 cock DH15R50 → D3 gauge KFM160RB100 + D1 air switch DG 10U-3 to BCU terminal DL/7']],
+      ['Proving', 'D4 cock → D3 gauge + D1 air switch to the burner controller']],
     note: 'One blower per furnace. The air-proving switch must make before any gas valve is allowed to open.',
     flags: [],
     src: '', anchor: [47.9, 1.9, 13.4], lbl: 2
@@ -2002,12 +2002,12 @@ function buildFurnace() {
 
   /* ---- common gas train skid ---- */
   const gz = 15.0, gy = 1.1, gx0 = 48.6, gstep = .62;
-  const GT = [['A1', 'ball', 'Ball valve 2" NPT', '9415NF205026'], ['A2', 'filter', 'Gas filter DN50', 'GFK 50R40-6'], ['A3', 'gauge', 'Inlet pressure gauge', 'RFM 4RB100'], ['A4', 'cock', 'Manual cock 1½"', 'DH15R50'],
-    ['A5', 'reg', 'Governor + SSOV + relief', 'J125-S4'], ['A6', 'sw', 'Low gas pressure switch', 'DG150U-3'], ['A7', 'sw', 'High gas pressure switch', 'DG500U-3'], ['A8', 'gauge', 'Outlet pressure gauge', 'KFM250RB100'],
-    ['A9', 'cock', 'Manual cock 1½"', 'DH15R50'], ['A10a', 'sol', 'Double solenoid DN65 · valve 1', 'VAS665F05NW3E'], ['A10b', 'sol', 'Double solenoid DN65 · valve 2', 'VAS665F05NW3E'], ['A11', 'ball', 'Ball valve 2½"', '9411RF106526']];
+  const GT = [['A1', 'ball', 'Ball valve 2" NPT', ''], ['A2', 'filter', 'Gas filter DN50', ''], ['A3', 'gauge', 'Inlet pressure gauge', ''], ['A4', 'cock', 'Manual cock 1½"', ''],
+    ['A5', 'reg', 'Governor + SSOV + relief', ''], ['A6', 'sw', 'Low gas pressure switch', ''], ['A7', 'sw', 'High gas pressure switch', ''], ['A8', 'gauge', 'Outlet pressure gauge', ''],
+    ['A9', 'cock', 'Manual cock 1½"', ''], ['A10a', 'sol', 'Double solenoid DN65 · valve 1', ''], ['A10b', 'sol', 'Double solenoid DN65 · valve 2', ''], ['A11', 'ball', 'Ball valve 2½"', '']];
   make('FUR-05', {
-    tag: 'FUR-05', name: 'Common gas train skid', area: 'FUR', sub: 'A1 → A11 · PNG/LPG · trips all BCUs',
-    specs: GT.map(r => [r[0], r[2] + ' · ' + r[3]]).concat([['Header', 'NG-65-001 DN65 on sleepers at ground level'], ['Furnace main', 'NG-50 DN50 (50.8 per the valve GA) to both burner risers'], ['Vent', 'A5 relief vent rises continuously to a safe place, no valve, no low pocket']]),
+    tag: 'FUR-05', name: 'Common gas train skid', area: 'FUR', sub: 'A1 → A11 · PNG/LPG · trips all burner controllers',
+    specs: GT.map(r => [r[0], r[2]]).concat([['Header', 'NG-65-001 DN65 on sleepers at ground level'], ['Furnace main', 'NG-50 DN50 (50.8 per the valve GA) to both burner risers'], ['Vent', 'A5 relief vent rises continuously to a safe place, no valve, no low pocket']]),
     note: 'One train feeds the furnace. A6 and A7 are common trips; the double solenoid A10 is leak-proved by the burner control before each start.',
     src: '', anchor: [52.0, 2.4, gz], lbl: 2
   }, (b) => {
@@ -3282,10 +3282,10 @@ function buildExtras() {
   /* ---- control room ---- */
   make('UTL-01', {
     tag: 'UTL-01', name: 'Control room', area: 'UTL', sub: 'PLC, burner management, MCC and SCADA',
-    specs: [['PLC / HMI', 'Siemens S7-1200 with KTP700'], ['Burner management', 'Honeywell Kromschröder BCU 370, one per burner'], ['Gas train', 'Honeywell Kromschröder components (Eclipse scope)'],
+    specs: [['PLC / HMI', 'PLC with touch-panel HMI'], ['Burner management', 'Burner controller, one per burner'], ['Gas train', 'Factory-built common gas train'],
       ['Modes', 'Six operating modes incl. drossing: bath set point lowered, flames stay proven, no re-purge'], ['Temperature', 'Controlled: bath TC, dryer · monitored: casing, chamber/flue · independent trip: bath safety limiter wired to terminal 24, dryer return-gas TC'],
       ['Drives', 'Combustion fan on VFD; recirculation, AFE and ZFE fans on VFD'], ['Logging', 'Bath and dryer temperatures, burner events, jig times per tank']],
-    note: 'The firing sequence is fixed in the BCU: fan run-up → air proven → pre-purge → spark with gas shut → main valve → UV flame proof → controller enabled.',
+    note: 'The firing sequence is fixed in the burner controller: fan run-up → air proven → pre-purge → spark with gas shut → main valve → UV flame proof → controller enabled.',
     src: '', anchor: [61, 4.2, 18.5], lbl: 2,
     view: { p: [56.2, 4.2, 11.2], t: [61, 1.4, 18.5] }
   }, (b, g) => {
@@ -4043,7 +4043,7 @@ function inspect(id) {
   if (r.area === 'DRY' && id.startsWith('HRL')) acts += `<button class="sbtn" data-act="under" type="button">${LAY_STATE.underfloor ? 'Hide under-floor' : 'Show under-floor'}</button>`;
   const pi = LAST_PART && LAST_PART.id === id && PARTINFO[LAST_PART.part];
   $('#insp').innerHTML = `
-    ${pi ? `<div class="partcard"><span class="pill info">Part</span><b>${pi[0]}</b><span>${pi[1]}</span><em>${pi[2]}</em></div>` : ''}
+    ${pi ? `<div class="partcard"><span class="pill info">Part</span><b>${pi[0]}</b><span>${pi[1]}</span>${pi[2] ? `<em>${pi[2]}</em>` : ''}</div>` : ''}
     <div class="card-h"><span class="tag">${r.tag}</span><span class="pill info">${AREA_NAME[r.area] || ''}</span><h2>${r.name}</h2></div>
     ${r.sub ? `<div class="card-sub">${r.sub}</div>` : ''}
     ${r.specs && r.specs.length ? `<dl class="kv">${r.specs.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : ''}
@@ -4307,10 +4307,10 @@ function buildBasis() {
   <h3>Key figures</h3>
   <dl class="kv">
     <dt>Kettle</dt><dd>6,700 × 1,250 × 1,310 mm · 64.3 t zinc</dd><dt>Production</dt><dd>6.0–6.7 t/h sustainable (10.8 t/h heat-input ceiling)</dd>
-    <dt>Firing</dt><dd>2 × Bloom HV-400 · 1,172 kW fired · 626 kW net</dd><dt>Tanks</dt><dd>9 × 7,500 × 1,450 × 1,500 (flux 1,700 wide)</dd>
+    <dt>Firing</dt><dd>2 high-velocity burners · 1,172 kW fired · 626 kW net</dd><dt>Tanks</dt><dd>9 × 7,500 × 1,450 × 1,500 (flux 1,700 wide)</dd>
     <dt>Acid room</dt><dd>35.0 × 11.0 × 4.10 m · 35,000 m³/h · 22.2 /h</dd><dt>Dryer</dt><dd>4 positions · 6.0 × 7.0 × 1.4 m · 100–120 °C</dd>
     <dt>ZFE</dt><dd>20,000 m³/h · 196 bags · 30 HP · Ø700 × 18 m</dd><dt>AFE</dt><dd>35,000 m³/h · Ø2,200 scrubber · 50 HP · Ø900 × 18 m</dd>
-    <dt>Recirculation</dt><dd>AEP-ZA-9.0 · 48,000 m³/h · 72 mmWC · 30 HP</dd><dt>Building</dt><dd>66 × 38 m, two spans (22 + 16 m)</dd>
+    <dt>Recirculation</dt><dd>48,000 m³/h · 72 mmWC · 30 HP</dd><dt>Building</dt><dd>66 × 38 m, two spans (22 + 16 m)</dd>
   </dl>
   <h3>How the numbers are built</h3>
   <div class="calc">Zinc      6.7 × 1.25 × 1.16 = 9.72 m³ × 6.62 t/m³ = 64.3 t
@@ -4761,11 +4761,11 @@ const TOURS = [
     co: [[[35.75, .7, 8.5], 'P1 entry door'], [[40.25, .7, 8.5], 'P4 exit door'], [[35.22, -.3, 4.95], 'Head sprocket'], [[38, -.2, 4.95], 'Chain + saddles'], [[35.2, -.8, 8.5], 'Supply box'], [[40.8, -.8, 8.5], 'Extraction box']],
     play: u => { const a = pulse(u); setDoorsDry(a, a); setSaddles((u * 2) % 1); } },
   { s: 'Dryer doors', t: 'Rack and pinion on every door', w: 'Each insulated door slides 1.42 m on rails. A BK50 bevel gearbox drives a 16-tooth pinion on a 1.5 m rack; the pinion sits at the end of the stroke so the rack stays in mesh, and eccentric backing rollers hold the mesh.',
-    how: ['1.1 kW motor → BK50 bevel gearbox', 'Pinion m6 16T, PCD 96', 'Rack m6 1,500 mm, bolted to the door', 'Eccentric backing rollers (Ø40 bearings)', 'Omron whisker switches: open and closed'], watch: 'The pinion turns as the door travels.',
+    how: ['1.1 kW motor → BK50 bevel gearbox', 'Pinion m6 16T, PCD 96', 'Rack m6 1,500 mm, bolted to the door', 'Eccentric backing rollers (Ø40 bearings)', 'Whisker switches: open and closed'], watch: 'The pinion turns as the door travels.',
     keep: ['DRY-02', 'DRY-03', 'DRY-01'], view: [[38.4, 1.15, 2.4], [39.55, .32, 4.2]],
     co: [[[39.55, .36, 4.28], 'Pinion'], [[39.0, .3, 4.28], 'Rack'], [[39.55, .55, 3.92], 'BK50 gearbox'], [[39.25, .45, 3.92], 'Motor'], [[39.45, .21, 4.25], 'Backing roller']],
     play: u => { setDoorsDry(pulse(u), pulse(u)); } },
-  { s: 'Furnace & kettle', t: 'High-velocity pulse firing', w: 'Two Bloom HV-400 burners, on opposite end faces, fire along the firing alleys. Pulse firing alternates high and low fire so the heat spreads evenly along the 6.7 m kettle wall.',
+  { s: 'Furnace & kettle', t: 'High-velocity pulse firing', w: 'Two high-velocity burners, on opposite end faces, fire along the firing alleys. Pulse firing alternates high and low fire so the heat spreads evenly along the 6.7 m kettle wall.',
     how: ['Kettle 6.7 × 1.25 × 1.31 m, 50 mm plate', 'Burners diagonally opposite, ±946 mm off centre', 'Common gas train A1–A11, combustion blower, air ring', 'Thermocouples in the bath; safety limiter'], watch: 'Section B–B shows the bath, the alleys and the flames.',
     keep: ['FUR-01', 'FUR-02', 'FUR-03', 'FUR-04', 'FUR-05', 'FUR-06', 'KET-01', 'ZEN-01'], view: SECTIONS.kettle.view, sect: 'kettle',
     co: [[[LAY.KX, .1, LAY.LZ - 2], 'Molten zinc'], [[LAY.KX - .9, -.5, LAY.LZ - 1], 'Firing alley'], [[LAY.KX - 1.2, -.4, 3.3], 'Burner 1'], [[LAY.KX - 1.2, .8, LAY.LZ], 'Casing + insulation']] },
@@ -4859,31 +4859,31 @@ function setSpeed(s) { RUN.speed = s; $$('[data-spd]').forEach(b => b.setAttribu
 
 /* ---------------- part-level inspection for the ported units ---------------- */
 const PARTINFO = {
-  fru_reactor: ['Oxidation reactor', 'H₂O₂ dosed on ORP; agitated.', 'PP / FRP'], agitator: ['Agitator', 'Keeps the reactor mixed while H₂O₂ oxidises the iron.', 'Purchased'],
-  fru_settler: ['Neutralisation / settler', 'NH₃ dosed to pH ≈ 4.5–5; the hydroxide settles in the cone.', 'PP / FRP'], filterpress: ['Filter press', 'Presses the iron hydroxide into cake.', 'Purchased'],
+  fru_reactor: ['Oxidation reactor', 'H₂O₂ dosed on ORP; agitated.', 'PP / FRP'], agitator: ['Agitator', 'Keeps the reactor mixed while H₂O₂ oxidises the iron.', ''],
+  fru_settler: ['Neutralisation / settler', 'NH₃ dosed to pH ≈ 4.5–5; the hydroxide settles in the cone.', 'PP / FRP'], filterpress: ['Filter press', 'Presses the iron hydroxide into cake.', ''],
   fp_plate: ['Filter plate', 'Recessed PP plate.', 'PP'], cakebin: ['Cake bin', 'Collects the Fe(OH)₃ cake.', 'Steel'], fru_clear: ['Clear flux tank', 'Returns to the flux tank over the rim, so it never fouls the jig.', 'PP'],
-  h2o2tank: ['H₂O₂ tank', '50 % hydrogen peroxide for oxidation.', 'HDPE'], nh3tank: ['NH₃ (aq) tank', 'Ammonia solution for neutralisation.', 'HDPE'], frupump: ['FRU pump', 'Transfer pump.', 'Purchased'], frupanel: ['FRU panel', 'ORP, pH and density control.', 'Purchased'],
-  ffu_bag: ['Bag filter (duplex A / B)', 'One on line while the other is changed.', 'PP housing'], ffu_cart: ['Cartridge filter', 'Polishes the side stream after the bags.', 'PP housing'], ffu_heater: ['Inline heater', 'Trim heat on the filtered return.', 'Purchased'],
-  ffu_pump: ['Filtration pump', 'PP magnetic-drive, 1.5 kW.', 'Purchased'], ffu_panel: ['FFU panel', 'Pump, heater and differential-pressure alarms.', 'Purchased'], ffu_fe: ['Fe analyser', 'Watches iron on the return.', 'Purchased'],
+  h2o2tank: ['H₂O₂ tank', '50 % hydrogen peroxide for oxidation.', 'HDPE'], nh3tank: ['NH₃ (aq) tank', 'Ammonia solution for neutralisation.', 'HDPE'], frupump: ['FRU pump', 'Transfer pump.', ''], frupanel: ['FRU panel', 'ORP, pH and density control.', ''],
+  ffu_bag: ['Bag filter (duplex A / B)', 'One on line while the other is changed.', 'PP housing'], ffu_cart: ['Cartridge filter', 'Polishes the side stream after the bags.', 'PP housing'], ffu_heater: ['Inline heater', 'Trim heat on the filtered return.', ''],
+  ffu_pump: ['Filtration pump', 'PP magnetic-drive, 1.5 kW.', ''], ffu_panel: ['FFU panel', 'Pump, heater and differential-pressure alarms.', ''], ffu_fe: ['Fe analyser', 'Watches iron on the return.', ''],
   zar_shell: ['Drum shell', 'Ø915 × 8 mm, castable + ceramic fibre lined.', 'IS 2062 + refractory'], zar_cone: ['Drum cone', 'Leads to the mouth.', 'IS 2062'], zar_tyre: ['Riding tyre (2 no.)', 'Runs on the trunnion rollers.', 'EN8, machined'],
-  zar_roller: ['Trunnion roller (4 no.)', 'Carries the drum on the tilt frame.', 'EN8 + bearings'], zar_sprocket: ['Ring sprocket Z120', 'Driven by chain 16B-1.', 'Steel'], zar_drive: ['Drum drive', '1.1 kW geared motor on VFD, 1–12 rpm.', 'Purchased'],
-  zar_cyl: ['Hydraulic tilt cylinder (2 no.)', `Ø${SPIN.ZC.bore}/${SPIN.ZC.rod}, full stroke = ${SPIN.ZC.dumpA}° dump. Counterbalance valve holds any angle on power loss or a burst hose.`, 'Purchased'],
+  zar_roller: ['Trunnion roller (4 no.)', 'Carries the drum on the tilt frame.', 'EN8 + bearings'], zar_sprocket: ['Ring sprocket Z120', 'Driven by chain 16B-1.', 'Steel'], zar_drive: ['Drum drive', '1.1 kW geared motor on VFD, 1–12 rpm.', ''],
+  zar_cyl: ['Hydraulic tilt cylinder (2 no.)', `Ø${SPIN.ZC.bore}/${SPIN.ZC.rod}, full stroke = ${SPIN.ZC.dumpA}° dump. Counterbalance valve holds any angle on power loss or a burst hose.`, ''],
   zar_link: ['Tap-stop link (2 no.)', `Pin holes: yellow ${SPIN.ZC.tapA}° TAP, red ${SPIN.ZC.dumpA}° DUMP. The angle is set by the pinned hole, not by the operator.`, 'Steel 20 mm'],
-  zar_prox: ['Pin-position switch', 'Confirms which hole is pinned; blocks the wrong command.', 'Purchased'], zar_stop45: ['Mechanical stop 45°', 'Backstop beyond the dump angle.', 'Steel'],
-  zar_restpad: ['Rest pad (2 no.)', 'Home 0°: the frame sits on them to charge and heat.', 'Rubber-faced steel'], zar_powerpack: ['Hydraulic power pack', '1.5 kW, 20 L, HFDU fire-resistant fluid.', 'Purchased'],
-  zar_hose: ['Hydraulic hose', 'Fire-sleeved.', 'Purchased'], zar_panel: ['ZV-150 panel', 'Smart relay + TIC + VFD; TAP / DUMP / HOME push-buttons.', 'Purchased'], zar_hood: ['Mouth hood', 'Ducted into the zinc fume extraction.', 'Stainless'],
-  zar_burner: ['Burner', '40 kW, fires into the mouth.', 'Purchased'], zar_funnel: ['Swing charging funnel', 'Swings in front of the mouth only to charge.', 'Heat-resistant steel'], zar_hoist: ['0.5 t chain hoist', 'Lifts the lidded ash bin on the monorail.', 'Purchased'],
+  zar_prox: ['Pin-position switch', 'Confirms which hole is pinned; blocks the wrong command.', ''], zar_stop45: ['Mechanical stop 45°', 'Backstop beyond the dump angle.', 'Steel'],
+  zar_restpad: ['Rest pad (2 no.)', 'Home 0°: the frame sits on them to charge and heat.', 'Rubber-faced steel'], zar_powerpack: ['Hydraulic power pack', '1.5 kW, 20 L, HFDU fire-resistant fluid.', ''],
+  zar_hose: ['Hydraulic hose', 'Fire-sleeved.', ''], zar_panel: ['ZV-150 panel', 'Smart relay + TIC + VFD; TAP / DUMP / HOME push-buttons.', ''], zar_hood: ['Mouth hood', 'Ducted into the zinc fume extraction.', 'Stainless'],
+  zar_burner: ['Burner', '40 kW, fires into the mouth.', ''], zar_funnel: ['Swing charging funnel', 'Swings in front of the mouth only to charge.', 'Heat-resistant steel'], zar_hoist: ['0.5 t chain hoist', 'Lifts the lidded ash bin on the monorail.', ''],
   zar_launder: ['Swing launder', 'Refractory trough from the mouth to the moulds.', 'Refractory + steel'], mould: ['Ingot mould', '25 kg zinc ingots back to the kettle.', 'Cast iron'], zar_tray: ['Residue tray', 'Takes the dumped oxide.', 'Steel'],
   fluxskid: ['Flux treatment skid', 'One structural skid (navy SHS frame), grating deck +2.4 m, handrails 1.1 m, inclined stair. Lower level: bag filters, cartridge, pumps, heater, settler and reactor; deck: filter press.', 'IS 2062 SHS, galvanised grating'],
   fluxdeck: ['Skid platform', 'Galvanised grating, toe plates, handrails 1.1 m.', 'Steel'], ffu: ['Flux filtration unit (FFU)', 'Continuous side stream: duplex bags → heater → 5 µm cartridge → back to the tank.', 'PP / SS 316'],
-  ffu_gauge: ['ΔP gauge', 'Across each bag housing.', 'Purchased'], ffu_manifold: ['Change-over manifold', 'Switches bag A / B without stopping flow.', 'PP'], ffu_pipe: ['FFU piping', 'PP-H DN32 with flanged joints.', 'PP'], fru_pipe: ['FRU piping', 'PP-H DN32 with flanged joints.', 'PP'],
+  ffu_gauge: ['ΔP gauge', 'Across each bag housing.', ''], ffu_manifold: ['Change-over manifold', 'Switches bag A / B without stopping flow.', 'PP'], ffu_pipe: ['FFU piping', 'PP-H DN32 with flanged joints.', 'PP'], fru_pipe: ['FRU piping', 'PP-H DN32 with flanged joints.', 'PP'],
   zar_traytipper: ['Tray tipper TT-01', 'Tips the 100 kg residue tray into the mill feed hopper, 110°.', 'Steel'], mill_hopper: ['Mill feed hopper', 'Lid + vibratory feeder.', 'Steel'],
   ballmill: ['Ball mill BM-01', 'Shell Ø1.0 × 1.2 m (Ø0.9 m inside liners), 32 rpm = 72 % of critical (44.6 rpm), 30 % ball charge ≈ 1.06 t of Ø40–60 mm balls. Breaks the oxide skin so free zinc prills (> 1 mm) separate from ZnO fines.', 'Steel shell, Mn-steel liners'],
   mill_shell: ['Mill shell', 'Ø1.0 × 1.2 m with bolted liners and a manhole.', 'Steel'], mill_trunnion: ['Trunnion', 'Feed and discharge ends.', 'Steel'], mill_girthgear: ['Girth gear 96T', 'Driven by an 18T pinion.', 'Steel'], mill_manhole: ['Manhole', 'Ball charging and liner access.', 'Steel'],
-  mill_bearing: ['Trunnion bearing', 'Plummer blocks on the plinth.', 'Purchased'], mill_drive: ['Mill drive', '11 kW motor → helical gearbox → pinion → girth gear (guarded).', 'Purchased + fabricated'], mill_guard: ['Gear guard', 'Covers the girth gear mesh.', 'Steel'],
+  mill_bearing: ['Trunnion bearing', 'Plummer blocks on the plinth.', ''], mill_drive: ['Mill drive', '11 kW motor → helical gearbox → pinion → girth gear (guarded).', ''], mill_guard: ['Gear guard', 'Covers the girth gear mesh.', 'Steel'],
   mill_trommel: ['Discharge trommel', 'Retains the balls; passes product to the screen.', 'Steel'], vibscreen: ['Vibrating screen VS-01', '1 mm deck: oversize = zinc prills to the prill bin, undersize = ZnO fines to the FIBC.', 'Steel, SS mesh'],
-  prillbin: ['Prill bin', 'Metallic zinc prills > 1 mm, back to the kettle.', 'Steel'], fibc: ['FIBC bagging station', 'ZnO fines in 1 t jumbo bags on a load-cell frame; saleable zinc oxide.', 'Steel frame'], fibc_bag: ['Jumbo bag', '1 t ZnO fines.', 'Woven PP'], loadcell: ['Load cell', 'Weighs the bag as it fills.', 'Purchased'],
-  zar_dustcollector: ['Mill dust collector DC-02', 'Cartridge filter on the mill, screen and bagging points, ≈ 1,500 m³/h; dust back into the FIBC.', 'Purchased'], zar_dcfan: ['Dust collector fan', '2.2 kW.', 'Purchased'], ingotpallet: ['Ingot pallet', 'Recovered zinc ingots back to the kettle.', 'Steel'], ingot_stack: ['Recovered ingots', '25 kg each.', 'Zinc'], plinth: ['Plinth', 'Mill bearing plinth.', 'Concrete'],
+  prillbin: ['Prill bin', 'Metallic zinc prills > 1 mm, back to the kettle.', 'Steel'], fibc: ['FIBC bagging station', 'ZnO fines in 1 t jumbo bags on a load-cell frame; saleable zinc oxide.', 'Steel frame'], fibc_bag: ['Jumbo bag', '1 t ZnO fines.', 'Woven PP'], loadcell: ['Load cell', 'Weighs the bag as it fills.', ''],
+  zar_dustcollector: ['Mill dust collector DC-02', 'Cartridge filter on the mill, screen and bagging points, ≈ 1,500 m³/h; dust back into the FIBC.', ''], zar_dcfan: ['Dust collector fan', '2.2 kW.', ''], ingotpallet: ['Ingot pallet', 'Recovered zinc ingots back to the kettle.', 'Steel'], ingot_stack: ['Recovered ingots', '25 kg each.', 'Zinc'], plinth: ['Plinth', 'Mill bearing plinth.', 'Concrete'],
 };
 let LAST_PART = null;
 

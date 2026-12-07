@@ -1,8 +1,8 @@
-SHIVAS website: notes for the developer (3 Dec 2026)
+SHIVAS website: notes for the developer (7 Dec 2026)
 
 THE FILE
-SHIVAS-website-final-2026-12-03-v23.zip is the complete new website for www.shivastechnology.com.
-- It replaces every earlier zip (v5 to v22). If one of those is already online, upload this whole zip over it,
+SHIVAS-website-final-2026-12-07-v24.zip is the complete new website for www.shivastechnology.com.
+- It replaces every earlier zip (v5 to v23). If one of those is already online, upload this whole zip over it,
   then delete the file calculators/wire-weight.html from the server: that calculator was removed and its
   page is no longer linked from anywhere.
 - Static files only: HTML, CSS, JavaScript and images. No PHP, no database, no build step.
@@ -59,7 +59,8 @@ CHECKS AFTER UPLOAD
   https://www.shivastechnology.com/reinplast.html#l-bxl opens the Reinplast page on the borax line, and
   https://www.shivastechnology.com/calculators/phosphating-line.html opens.
 - The 3D models (for example /v/arp-10.html and /v/dross-grab.html) show the model only: no Drawings,
-  Documents or design data tabs.
+  Documents or design data tabs, no parts lists, datasheets or plant figures, and no supplier or make names.
+  For example, on /v/hv-furnace.html click a gas valve: its card names the valve but no make or part number.
 - On the pultrusion page, picking "Fan deck plank" changes the profile coming out of the line.
 - The galvanizing plant calculator (/calculator.html) asks for the zinc kettle size and shows the largest
   article it takes.

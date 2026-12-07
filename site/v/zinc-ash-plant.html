@@ -273,181 +273,85 @@ const GROUPS={hot:"Hot ash separation",cold:"Cold residue circuit",melt:"Inducti
 /* Layout: x along bay (m), z across bay (m), w along x, d along z, h height. Origin at grid B/4. */
 const EQ=[
  {tag:"KTL",name:"Existing galvanizing kettle (reference)",g:"ctx",qty:"1",L:{x:-10.5,z:-3.8,w:8,d:3,h:1.6},
-  specs:[["Role","Source of zinc ash (skimmings)"],["Skimming side","Towards ash bay"],["Interface","Hot ash skip ZA-101 parked on ZA-192 scale"]],note:"Shown for context only. Not in SHIVAS ash recovery scope."},
+  specs:[]},
  {tag:"ZA-101",name:"Hot ash transfer skips",g:"hot",qty:"2 nos",L:{x:-5.2,z:0.6,w:2.4,d:1,h:0.9},
-  specs:[["Capacity","0.25 m³ / 450 kg hot ash each"],["Construction","IS 2062 E250, 8 mm, ribbed"],["Lid","Hinged insulated lid, 50 mm ceramic fibre"],["Handling","Forklift pockets + tipper trunnions"],["Design temperature","550 °C"]],note:"Skims go straight into the skip at the kettle. Lid stays closed to limit further oxidation of free zinc."},
+  specs:[]},
  {tag:"ZA-102",name:"Hydraulic skip tipper with charging chute",g:"hot",qty:"1 set",L:{x:1.3,z:-1.9,w:1.6,d:1.6,h:2.6},
-  specs:[["Lift / tip","2.4 m lift, 135° tip"],["Rated load","600 kg"],["Drive","Hydraulic, 3.7 kW power pack, 120 bar"],["Chute","Lined, 45°, retractable into drum mouth"],["Guarding","Light curtain + interlocked gate"]],note:"Charges hot ash into the drum mouth. Tip inhibited unless drum is at home position and door is fully open."},
+  specs:[]},
  {tag:"ZA-110",name:"Hot ash separator, tilting rotary drum",g:"hot",qty:"1 no",L:{x:-2.2,z:-3.8,w:4.4,d:2.6,h:2.7},
-  specs:[["Batch charge","400 kg hot ash (max 500 kg)"],["Drum internal","Ø 1,200 × 3,000 mm working length"],["Shell","IS 2062 E250, 12 mm, Ø 1,650 OD"],["Lining","150 mm low-cement castable (60% Al₂O₃) + 75 mm microporous backup"],["Working temperature","500–540 °C gas, 600 °C max"],["Rotation","0.5–12 rpm, 5.5 kW geared motor on VFD, girth ring + pinion"],["Support","2 tyres on 4 trunnion rollers, thrust roller"],["Tilt","−5° to +45°, 2 × hydraulic cylinders Ø100 × 1,000"],["Cycle","25–35 min per batch"],["Design capacity","2.0 t/day (5 batches, 2 shifts)"],["Expected metal yield","60–80% of metallic zinc in the ash"]],note:"Core unit. Tumbling at temperature breaks the oxide skins so free zinc coalesces, pools and is tapped from the mouth."},
+  specs:[]},
  {tag:"ZA-111",name:"High-velocity gas burner with direct spark ignition",g:"hot",qty:"1 no",L:{x:-4.3,z:-3.8,w:0.9,d:0.6,h:0.6},
-  specs:[["Type","Bloom HV-series high-velocity, cold air, gas only"],["Rating","150 kW class (to be confirmed with Bloom)"],["Turndown","High/low with ratio regulator"],["Ignition","Direct spark, DN15 ignition gas line"],["Flame supervision","UV scanner to burner control unit (BCU)"],["Fuel","Natural gas or LPG"]],note:"Uses the standard SHIVAS SH-PID-02 component philosophy: common gas train, ratio control, BCU, air proving."},
+  specs:[]},
  {tag:"ZA-112",name:"Combustion air blower",g:"hot",qty:"1 no",L:{x:-4.8,z:-1.8,w:1,d:0.8,h:1},
-  specs:[["Flow","220 Nm³/h"],["Pressure","60 mbar"],["Motor","2.2 kW, 2,880 rpm"],["Inlet","Filter + silencer"],["Air proving","PDS-112"]]},
+  specs:[]},
  {tag:"ZA-113",name:"Gas train skid",g:"hot",qty:"1 set",L:{x:-4.2,z:-6.4,w:2.8,d:0.7,h:1.4},
-  specs:[["Size","DN40 main, DN15 ignition"],["Components","Ball valve, filter, gauge, regulator, PSL, double SSOV with POC, PSH, ratio regulator"],["Inlet pressure","300 mbar (NG) / 1.0 bar (LPG vaporiser)"],["Standard","EN 746-2 / NFPA 86 practice"]],note:"Same component set as SHIVAS furnace gas trains, so spares are common."},
+  specs:[]},
  {tag:"ZA-114",name:"Hydraulic power pack, drum tilt",g:"hot",qty:"1 set",L:{x:-1.6,z:-6.4,w:1.4,d:0.8,h:1.2},
-  specs:[["Pump","Gear pump 18 lpm, 140 bar"],["Motor","5.5 kW"],["Tank","150 L with cooler, level and temperature switches"],["Valves","Proportional DCV, counterbalance valves on both cylinders"],["Safety","Pilot-operated check valves hold load on power loss"]]},
+  specs:[]},
  {tag:"ZA-115",name:"Drum mouth fume hood with door",g:"hot",qty:"1 no",L:{x:-0.3,z:-3.8,w:1.8,d:2.6,h:3.5},
-  specs:[["Hood","Canopy + side skirts, 3 mm SS 304 inner skin"],["Capture velocity","≥1.0 m/s at tap face"],["Extraction","5,000 m³/h, branch Ø 350"],["Door","Swing door, refractory faced, pneumatic, ZSC-115"]]},
+  specs:[]},
  {tag:"ZA-120",name:"Ingot mould carousel with tapping launder",g:"hot",qty:"1 set",L:{x:1,z:-5.6,w:1.8,d:1.8,h:0.9},
-  specs:[["Moulds","12 × 25 kg cast iron ingot moulds"],["Drive","0.75 kW indexing geared motor, ZS-120"],["Launder","Swing launder, refractory lined, electrically preheated 2 kW"],["Preheat","Moulds kept above 150 °C, fully dry"]],note:"Dry, preheated moulds and launder are mandatory. Moisture under molten zinc causes steam explosions."},
+  specs:[]},
  {tag:"ZA-130",name:"Residue cooling pans on rail traverser",g:"hot",qty:"2 pans",L:{x:3.4,z:-3.3,w:6.4,d:1.6,h:0.8},
-  specs:[["Pan size","1.4 × 1.1 × 0.35 m, 12 mm plate"],["Traverser","Motorised trolley, 1.5 kW, 6.4 m rail"],["Cooling","Natural convection under hood ZA-131, 45–60 min"],["Tip","Forklift tipping into ZA-140"]]},
+  specs:[]},
  {tag:"ZA-131",name:"Cooling pan hood",g:"hot",qty:"1 no",L:{x:3.6,z:-3.3,w:3.2,d:2,h:3.3},
-  specs:[["Extraction","2,500 m³/h"],["Material","IS 2062, 3 mm, painted"],["Branch","Ø 250 with manual balancing damper HD-2"]]},
+  specs:[]},
  {tag:"ZA-140",name:"Ground feed hopper with grizzly",g:"cold",qty:"1 no",L:{x:7.3,z:-3.3,w:1.4,d:1.4,h:1},
-  specs:[["Capacity","1.0 m³"],["Grizzly","100 mm bar screen"],["Discharge","Rack-and-pinion gate to elevator boot"]]},
+  specs:[]},
  {tag:"ZA-141",name:"Bucket elevator",g:"cold",qty:"1 no",L:{x:8.3,z:-3.3,w:0.8,d:0.6,h:7.4},
-  specs:[["Capacity","2 t/h"],["Height","7.2 m centres"],["Buckets","Centrifugal discharge, belt type"],["Motor","3.7 kW with backstop"],["Monitoring","Zero-speed switch SSL-141"]]},
+  specs:[]},
  {tag:"ZA-142",name:"Mill feed bin with vibratory feeder",g:"cold",qty:"1 no",L:{x:8.5,z:0.3,w:1.1,d:1.1,h:3.7},
-  specs:[["Bin","1.5 m³, 60° cone"],["Feeder","Electromagnetic vibro feeder, 0.5 kW, 0.3–1.5 t/h"],["Level","LSH-142 / LSL-142"]]},
+  specs:[]},
  {tag:"ZA-150",name:"Dry ball mill",g:"cold",qty:"1 no",L:{x:10.6,z:0.4,w:3.6,d:3.2,h:2.4},
-  specs:[["Shell","Ø 1,200 × 2,400 mm, 16 mm, Mn-steel liners"],["Grinding media","3.0 t forged steel balls, 40–80 mm"],["Capacity","0.5–0.8 t/h cooled residue"],["Speed","≈ 30 rpm (75% of critical)"],["Drive","22 kW motor, gearbox, girth gear + pinion"],["Discharge","Peripheral grate, 5 mm slots"]],note:"Oxide breaks to powder. Metallic zinc is malleable, so it flattens into flakes and granules that the screen can separate."},
+  specs:[]},
  {tag:"ZA-151",name:"Inclined screw conveyor",g:"cold",qty:"1 no",L:{x:13.85,z:0.4,w:2.9,d:0.4,h:3.4},
-  specs:[["Size","Ø 250 × 4.2 m, 45° incline, U-trough with cover"],["Motor","3.0 kW"],["Casing","Tubular, dust-tight"]]},
+  specs:[]},
  {tag:"ZA-160",name:"Two-deck vibrating screen",g:"cold",qty:"1 no",L:{x:16.4,z:0.4,w:2.6,d:1.4,h:3.8},
-  specs:[["Deck size","1.2 × 2.4 m"],["Top deck","0.85 mm (20 mesh), oversize = metallic concentrate"],["Bottom deck","0.25 mm (60 mesh), middlings back to mill"],["Drive","2 × 1.1 kW vibromotors"],["Enclosure","Dust-tight cover, extraction Ø 200"]]},
+  specs:[]},
  {tag:"ZA-161",name:"Oversize bin, metallic concentrate",g:"cold",qty:"1 no",L:{x:18.4,z:-0.3,w:1,d:1,h:1.1},
-  specs:[["Capacity","0.6 m³"],["Typical grade","80–90% Zn metallic"],["Destination","Induction remelt ZA-170"]]},
+  specs:[]},
  {tag:"ZA-162",name:"Middlings bin",g:"cold",qty:"1 no",L:{x:18.4,z:1.1,w:1,d:1,h:1.1},
-  specs:[["Capacity","0.6 m³"],["Destination","Recycled to ZA-140 or remelt, as per assay"]]},
+  specs:[]},
  {tag:"ZA-163",name:"Fines FIBC bagging station",g:"cold",qty:"1 no",L:{x:16.4,z:2.3,w:1.4,d:1.4,h:2.8},
-  specs:[["Bag","1 t FIBC, dust-tight inflatable spout seal"],["Weighing","Load cells, WT-163"],["Extraction","Ø 150 spout vent"],["Product","Fines < 0.25 mm, ZnO / ZnCl₂ rich"]],note:"Fines are sold only to authorised recyclers under HOWM Rules 2016. Keep bags dry: metallic zinc fines react with water to release hydrogen."},
+  specs:[]},
  {tag:"ZA-170",name:"Medium-frequency induction remelt furnace",g:"melt",qty:"1 no",L:{x:4.2,z:3.6,w:1.8,d:1.8,h:1.3},
-  specs:[["Capacity","350 kg zinc per melt"],["Crucible","SiC / clay-graphite, coreless"],["Power","160 kW, 1 kHz MF, IGBT"],["Melt rate","≈ 1.2 t/h"],["Tilt","Geared manual or hydraulic"],["Energy","≈ 110–130 kWh/t"]]},
+  specs:[]},
  {tag:"ZA-171",name:"Closed-circuit cooling tower",g:"melt",qty:"1 no",L:{x:1.2,z:5.8,w:1.8,d:1.8,h:2.6},
-  specs:[["Duty","60 kW heat rejection"],["Circuit","DM water, closed loop"],["Pump","3.7 kW, 1W"],["Fan","2.2 kW"],["Protection","FSL-171, TSH-171 trip MF power"]]},
+  specs:[]},
  {tag:"ZA-172",name:"Ingot mould line",g:"melt",qty:"1 set",L:{x:6.4,z:3.6,w:2.4,d:0.9,h:0.6},
-  specs:[["Moulds","16 × 25 kg"],["Layout","Roller table, manual push"],["Preheat","Gas torch / hot plate, moulds dry"]]},
+  specs:[]},
  {tag:"ZA-173",name:"MF power panel",g:"melt",qty:"1 no",L:{x:4.2,z:6,w:2.2,d:0.9,h:2.1},
-  specs:[["Rating","160 kW, 415 V input"],["Converter","12-pulse rectifier to limit harmonics"],["Cooling","From ZA-171"]]},
+  specs:[]},
  {tag:"ZA-174",name:"Induction furnace fume hood",g:"melt",qty:"1 no",L:{x:4.2,z:3.6,w:2.2,d:2.2,h:3.4},
-  specs:[["Extraction","2,000 m³/h"],["Type","Side-draft swing hood"]]},
+  specs:[]},
  {tag:"ZA-180",name:"Fume extraction ductwork and hoods",g:"fume",qty:"1 lot",L:{x:8.6,z:-3.8,w:18.6,d:0.6,h:6.9},
-  specs:[["Main header","Ø 600, 5 mm MS, +6.6 m"],["Branches","Ø 350 / 250 / 200 / 150"],["Design flow","12,000 m³/h total"],["Velocity","18–20 m/s to prevent settling"],["Balancing","Manual dampers HD-1 to HD-5"],["Clean-out","Access doors every 6 m"]]},
+  specs:[]},
  {tag:"ZA-181",name:"Spark arrestor with dilution air damper",g:"fume",qty:"1 no",L:{x:16.6,z:-3.8,w:1.2,d:1.2,h:6.6},
-  specs:[["Type","Labyrinth spark trap"],["Dilution","Motorised damper TV-181 on TIC-181"],["Set point","Bag filter inlet ≤ 130 °C"]]},
+  specs:[]},
  {tag:"ZA-182",name:"Pulse-jet bag filter",g:"fume",qty:"1 no",L:{x:19.5,z:-3.6,w:3,d:3,h:8.6},
-  specs:[["Flow","12,000 m³/h at 130 °C"],["Cloth area","≈ 200 m², air-to-cloth ≤ 1.0 m/min"],["Bags","112 nos, Ø 160 × 3,600, PPS felt + PTFE membrane"],["Cleaning","On-line pulse, ΔP controlled, PDIT-182"],["Discharge","Rotary airlock ZA-189 to sealed drum"],["Outlet dust","Design < 30 mg/Nm³"]]},
+  specs:[]},
  {tag:"ZA-183",name:"Wet scrubber, PP/FRP packed tower",g:"fume",qty:"1 no",L:{x:20,z:3,w:1.6,d:1.6,h:7.4},
-  specs:[["Shell","PP + FRP reinforced, Ø 1,400 × 6,500 H"],["Packing","1.5 m PP pall rings, 50 mm"],["Liquor","Dilute NaOH, pH 7.5–8.5"],["L/G","≈ 2.5 L/m³"],["Demister","PP chevron, PDI-183"],["Removes","HCl, NH₃ / NH₄Cl, residual fume"]],note:"SHIVAS Reinplast scope."},
+  specs:[]},
  {tag:"ZA-184",name:"ID fan",g:"fume",qty:"1 no",L:{x:22.6,z:3,w:2.2,d:1.8,h:2.2},
-  specs:[["Duty","12,000 m³/h at 400 mmWC"],["Motor","30 kW, 1,480 rpm, VFD"],["Wheel","Backward curved, FRP-lined casing"],["Monitoring","VT-184 vibration, TE-184 bearing"]]},
+  specs:[]},
  {tag:"ZA-185",name:"Stack",g:"fume",qty:"1 no",L:{x:25.6,z:3,w:0.8,d:0.8,h:16},
-  specs:[["Size","Ø 600, FRP"],["Height","Per SPCB consent (shown 16 m)"],["Ports","Sampling ports, platform and ladder"]]},
+  specs:[]},
  {tag:"ZA-186",name:"Scrubber recirculation tank",g:"fume",qty:"1 no",L:{x:20,z:5.6,w:2,d:1.4,h:1.5},
-  specs:[["Volume","3 m³, PP"],["Instruments","LIT-186, AIT-186 pH, CIT-186 conductivity"],["Bleed","To existing ETP"]]},
+  specs:[]},
  {tag:"ZA-187",name:"Recirculation pumps",g:"fume",qty:"2 nos (1W+1S)",L:{x:18.2,z:5.6,w:1.2,d:1,h:0.8},
-  specs:[["Flow","30 m³/h at 22 m"],["Type","PP centrifugal, mechanical seal"],["Motor","3.7 kW each"]]},
+  specs:[]},
  {tag:"ZA-188",name:"NaOH dosing system",g:"fume",qty:"1 set",L:{x:22,z:5.8,w:1,d:1,h:1.6},
-  specs:[["Tank","500 L HDPE"],["Pump","Dosing pump 0–20 L/h, 0.37 kW, AIC-186"]]},
+  specs:[]},
  {tag:"ZA-189",name:"Rotary airlock and dust drum",g:"fume",qty:"1 set",L:{x:19.5,z:-3.6,w:0.8,d:0.8,h:1.2},
-  specs:[["Airlock","250 × 250, 0.75 kW"],["Collection","Sealed 200 L drum, merged with fines"]]},
+  specs:[]},
  {tag:"ZA-190",name:"Control room, PLC and MCC",g:"util",qty:"1 lot",L:{x:10.8,z:5.4,w:5,d:2.8,h:3.2},
-  specs:[["PLC","Redundant power, ≈ 170 I/O, Ethernet"],["HMI","15\" panel HMI + SCADA PC with batch log"],["MCC","415 V, 800 A, IP54, Form 3b"],["BMS","Separate burner control unit, hard-wired safety chain"]]},
+  specs:[]},
  {tag:"ZA-191",name:"Compressed air receiver and dryer",g:"util",qty:"1 set",L:{x:22.8,z:-5.6,w:1,d:1,h:2.4},
-  specs:[["Receiver","1.0 m³, 10 bar design, IS 2825"],["Dryer","Refrigerated, +3 °C PDP"],["Users","Bag filter pulse, door cylinder, instruments"]]},
+  specs:[]},
  {tag:"ZA-192",name:"Platform scale, ash intake",g:"util",qty:"1 no",L:{x:-5.2,z:0.6,w:2.8,d:1.4,h:0.1},
-  specs:[["Capacity","2 t, 0.5 kg division"],["Output","WT-192 to PLC, batch log"]],note:"Weighs every skip in, so recovery % per batch is measured, not estimated."}
+  specs:[]}
 ];
 const EQI={};EQ.forEach(e=>EQI[e.tag]=e);
-
-/* Motor / electrical loads [feeder, tag, service, kW, starter] */
-const LOADS=[
- ["F01","ZA-110","Drum rotation drive",5.5,"VFD"],["F02","ZA-112","Combustion air blower",2.2,"DOL"],["F03","ZA-114","Tilt hydraulic pack",5.5,"Star-delta"],
- ["F04","ZA-102","Skip tipper hydraulics",3.7,"DOL"],["F05","ZA-120","Carousel index + launder heater",2.75,"DOL"],["F06","ZA-130","Pan traverser",1.5,"VFD"],
- ["F07","ZA-141","Bucket elevator",3.7,"DOL"],["F08","ZA-142","Vibratory feeder",0.5,"Controller"],["F09","ZA-150","Ball mill",22,"Soft starter"],
- ["F10","ZA-151","Screw conveyor",3.0,"DOL"],["F11","ZA-160","Screen vibromotors",2.2,"DOL"],["F12","ZA-163","FIBC station",1.1,"DOL"],
- ["F13","ZA-170","Induction furnace MF panel",160,"MCCB feeder"],["F14","ZA-171","Cooling tower pump + fan",5.9,"DOL"],
- ["F15","ZA-184","ID fan",30,"VFD"],["F16","ZA-187","Recirculation pumps (1W+1S)",7.4,"DOL"],["F17","ZA-188","NaOH dosing",0.37,"DOL"],
- ["F18","ZA-189","Rotary airlock",0.75,"DOL"],["F19","ZA-191","Air compressor + dryer",8.2,"Star-delta"],["F20","ZA-190","Lighting, PLC, small power",6,"MCB DB"]];
-/* Instrument index: [tag, service, type, range/setting, io, P&ID sheet, equipment] */
-const INST=[
- ["HV-101","Gas inlet isolation","Ball valve, lockable","DN40","-","03A","ZA-113"],
- ["F-101","Gas filter","Cartridge, 50 µm","DN40","-","03A","ZA-113"],
- ["PI-101","Gas inlet pressure","Gauge","0–600 mbar","-","03A","ZA-113"],
- ["PCV-101","Gas pressure regulator","Self-acting, slam-shut","Out 40 mbar","-","03A","ZA-113"],
- ["PSL-101","Gas pressure low","Pressure switch","Set 25 mbar","DI:1","03A","ZA-113"],
- ["XV-101A","Main gas safety shut-off 1","Solenoid SSOV, Class A","DN40","DO:1","03A","ZA-113"],
- ["XV-101B","Main gas safety shut-off 2 with POC","Solenoid SSOV, Class A","DN40","DO:1,DI:1","03A","ZA-113"],
- ["PSH-101","Gas pressure high","Pressure switch","Set 55 mbar","DI:1","03A","ZA-113"],
- ["FCV-101","Air/gas ratio regulator","Pneumatic ratio, air-loaded","1:1 impulse","-","03A","ZA-113"],
- ["XV-103","Ignition gas valve","Solenoid, DN15","DN15","DO:1","03A","ZA-113"],
- ["BCU-111","Burner control unit","Flame safeguard + ignition","3 s safety time","DI:2,DO:1","03A","ZA-111"],
- ["BE-111","Flame detector","UV scanner","To BCU","-","03A","ZA-111"],
- ["IGN-111","Direct spark igniter","Ignition transformer + electrode","7.5 kV","-","03A","ZA-111"],
- ["PDS-112","Combustion air proving","Differential pressure switch","Set 8 mbar","DI:1","03A","ZA-112"],
- ["FV-112","Combustion air control","Butterfly + electric actuator","4–20 mA, feedback","AO:1,AI:1","03A","ZA-112"],
- ["M-112","Blower motor","Run / start","2.2 kW","DI:1,DO:1","03A","ZA-112"],
- ["TE/TT-101","Drum gas temperature","Type K thermocouple, transmitter","0–1,000 °C","AI:1","03A","ZA-110"],
- ["TIC-101","Drum temperature control","PLC PID to FV-112","SP 520 °C","-","03A","ZA-110"],
- ["TSHH-101","Drum over-temperature","Independent high-limit relay","Trip 600 °C","DI:1","03A","ZA-110"],
- ["TT-102","Shell temperature","IR pyrometer","0–400 °C, alarm 250 °C","AI:1","03A","ZA-110"],
- ["SIC-110","Drum speed","VFD","0.5–12 rpm","AO:1,AI:1,DO:1,DI:1","03A","ZA-110"],
- ["SSL-110","Drum rotation monitor","Proximity zero-speed","< 0.3 rpm","DI:1","03A","ZA-110"],
- ["ZSL-110","Tilt at home","Limit switch","0°","DI:1","03A","ZA-110"],
- ["ZSH-110","Tilt at tap position","Limit switch","+12°","DI:1","03A","ZA-110"],
- ["ZSHH-110","Tilt at dump limit","Limit switch","+45°","DI:1","03A","ZA-110"],
- ["ZT-110","Tilt angle","Inclinometer","−10 to +50°","AI:1","03A","ZA-110"],
- ["PT-114","Hydraulic pressure","Transmitter","0–250 bar","AI:1","03A","ZA-114"],
- ["LSL-114","Hydraulic oil level low","Float switch","-","DI:1","03A","ZA-114"],
- ["TSH-114","Hydraulic oil temperature high","Thermostat","60 °C","DI:1","03A","ZA-114"],
- ["XY-114","Tilt proportional valve","Proportional DCV + enable","4–20 mA","AO:1,DO:2","03A","ZA-114"],
- ["M-114","Hydraulic pump motor","Run / start","5.5 kW","DI:1,DO:1","03A","ZA-114"],
- ["ZSC-115","Door closed","Limit switch","-","DI:1","03A","ZA-115"],
- ["XY-115","Door cylinder","Pneumatic solenoid valve","6 bar","DO:1","03A","ZA-115"],
- ["ZS-102","Tipper at rest, gate closed","Safety switch","-","DI:2","03A","ZA-102"],
- ["M-102","Tipper hydraulics","Run / raise / tip","3.7 kW","DI:1,DO:3","03A","ZA-102"],
- ["ZS-120","Carousel mould in position","Proximity","-","DI:1","03A","ZA-120"],
- ["M-120","Carousel index drive","Run","0.75 kW","DO:1,DI:1","03A","ZA-120"],
- ["ZS-121","Launder in tap position","Limit switch","-","DI:1","03A","ZA-120"],
- ["TT-121","Launder temperature","Thermocouple","0–600 °C","AI:1","03A","ZA-120"],
- ["ZS-130","Pan under drum mouth","Proximity","-","DI:1","03A","ZA-130"],
- ["M-130","Pan traverser","VFD","1.5 kW","DO:2,DI:1","03A","ZA-130"],
- ["WT-192","Ash intake weight","Load cells + indicator","0–2,000 kg","AI:1","03A","ZA-192"],
- ["HS-001","Emergency stop chain","Safety relay, dual channel","-","DI:2","03A","ZA-190"],
- ["TE/TT-181","Bag filter inlet temperature","Thermocouple + transmitter","0–300 °C","AI:1","03B","ZA-181"],
- ["TIC-181","Dilution air control","PLC PID","SP 130 °C","-","03B","ZA-181"],
- ["TV-181","Dilution air damper","Motorised damper","4–20 mA","AO:1,AI:1","03B","ZA-181"],
- ["PDIT-182","Bag filter differential pressure","Transmitter","0–250 mmWC","AI:1","03B","ZA-182"],
- ["UC-182","Pulse sequencer","ΔP-on-demand controller","14 rows","DI:1,DO:1","03B","ZA-182"],
- ["LSH-189","Hopper level high","Capacitance switch","-","DI:1","03B","ZA-189"],
- ["M-189","Rotary airlock","Run + zero speed","0.75 kW","DO:1,DI:2","03B","ZA-189"],
- ["PSL-191","Compressed air low","Pressure switch","Set 5 bar","DI:1","03B","ZA-191"],
- ["PT-184","Header static pressure","Transmitter","−500 to 0 mmWC","AI:1","03B","ZA-180"],
- ["PIC-184","Header suction control","PLC PID to fan VFD","SP −60 mmWC at hood","-","03B","ZA-184"],
- ["SIC-184","ID fan speed","VFD","0–50 Hz","AO:1,AI:1,DO:1,DI:2","03B","ZA-184"],
- ["VT-184","Fan vibration","Velocity transmitter","0–25 mm/s","AI:1","03B","ZA-184"],
- ["TT-184","Fan bearing temperature","RTD","0–150 °C","AI:1","03B","ZA-184"],
- ["PDI-183","Demister differential pressure","Transmitter","0–100 mmWC","AI:1","03B","ZA-183"],
- ["FIT-187","Recirculation flow","Magnetic flowmeter","0–40 m³/h","AI:1","03B","ZA-187"],
- ["M-187A/B","Recirculation pumps","Run / start","3.7 kW each","DI:2,DO:2","03B","ZA-187"],
- ["LIT-186","Recirculation tank level","Radar","0–1.5 m","AI:1","03B","ZA-186"],
- ["LV-186","Make-up water valve","Solenoid","DN25","DO:1","03B","ZA-186"],
- ["AIT-186","Liquor pH","pH analyser","0–14 pH","AI:1","03B","ZA-186"],
- ["AIC-186","pH control","PLC PID to dosing pump","SP 8.0","AO:1","03B","ZA-188"],
- ["CIT-186","Liquor conductivity","Conductivity analyser","0–200 mS/cm","AI:1","03B","ZA-186"],
- ["XV-186","Bleed to ETP","Actuated ball valve","DN25","DO:1,DI:1","03B","ZA-186"],
- ["LSL-188","NaOH tank low","Float switch","-","DI:1","03B","ZA-188"],
- ["M-188","NaOH dosing pump","Run","0.37 kW","DO:1,DI:1","03B","ZA-188"],
- ["AIT-185","Stack dust (if consent requires)","Triboelectric PM monitor","0–100 mg/Nm³","AI:1","03B","ZA-185"],
- ["TT-170","Melt temperature","Dip thermocouple","0–800 °C","AI:1","SLD","ZA-170"],
- ["FSL-171","Induction cooling water flow low","Flow switch","-","DI:1","SLD","ZA-171"],
- ["TSH-171","Induction cooling water temperature high","Thermostat","45 °C","DI:1","SLD","ZA-171"],
- ["M-171","Cooling tower pump + fan","Run / start","5.9 kW","DI:2,DO:2","SLD","ZA-171"],
- ["UC-170","MF panel status","Ready / run / fault","-","DI:3,DO:1","SLD","ZA-173"],
- ["M-141","Bucket elevator","Run / start","3.7 kW","DI:1,DO:1","SLD","ZA-141"],
- ["SSL-141","Elevator zero speed","Proximity","-","DI:1","SLD","ZA-141"],
- ["LSH/LSL-142","Mill feed bin level","Capacitance switches","-","DI:2","SLD","ZA-142"],
- ["SC-142","Feeder rate","Vibro controller","0–100%","AO:1,DO:1","SLD","ZA-142"],
- ["M-150","Ball mill","Run / start / soft starter fault","22 kW","DI:2,DO:1","SLD","ZA-150"],
- ["II-150","Mill motor current","CT + transducer","0–60 A","AI:1","SLD","ZA-150"],
- ["M-151","Screw conveyor","Run / start","3.0 kW","DI:1,DO:1","SLD","ZA-151"],
- ["M-160","Screen vibromotors","Run / start","2 × 1.1 kW","DI:1,DO:1","SLD","ZA-160"],
- ["LSH-161","Oversize bin high","Capacitance switch","-","DI:1","SLD","ZA-161"],
- ["WT-163","FIBC weight","Load cells","0–1,500 kg","AI:1","SLD","ZA-163"]
-];
 
 /* ============ 3D VIEWER ============ */
 const VW={ready:false};
@@ -1221,592 +1125,15 @@ function initViewer(){
  resize();requestAnimationFrame(loop);VW.ready=true;VW.resize=resize;
  VW.jump=v=>{if(v)view(v);ctl.r=ctl.gr;ctl.th=ctl.gth;ctl.ph=ctl.gph;ctl.target.copy(ctl.gt);};VW.flyTag=t=>{flyTo(t);VW.jump();};VW.layer=(k,on)=>{LY[k].on=on;if(k==='labels')labelsEl.style.display=on?'':'none';else LY[k].g.visible=on;};
 }
-/* ============ DRAWINGS (SVG) ============ */
-(function(){const st=document.createElement('style');st.textContent=`
-.sheet .fr{fill:none;stroke:#1F4E79;stroke-width:2}.sheet .fr2{fill:none;stroke:#1F4E79;stroke-width:1}
-.sheet .b{fill:none;stroke:#14212E;stroke-width:2}.sheet .bf{fill:#fff;stroke:#14212E;stroke-width:2}.sheet .bb{fill:#EAF1F7;stroke:#1F4E79;stroke-width:2}
-.sheet .p{fill:none;stroke:#14212E;stroke-width:3}.sheet .pg{fill:none;stroke:#C99A00;stroke-width:3}.sheet .pa{fill:none;stroke:#2F8FD0;stroke-width:3}
-.sheet .ph{fill:none;stroke:#555;stroke-width:2.2}.sheet .pw{fill:none;stroke:#2FA36B;stroke-width:2.6}.sheet .pf{fill:none;stroke:#0E7C86;stroke-width:4}
-.sheet .s{fill:none;stroke:#0E7C86;stroke-width:1.3;stroke-dasharray:7 5}.sheet .imp{fill:none;stroke:#2F8FD0;stroke-width:1.3;stroke-dasharray:3 3}
-.sheet .h{fill:none;stroke:#8C9AA8;stroke-width:1;stroke-dasharray:10 4 2 4}.sheet .d{fill:none;stroke:#B8412E;stroke-width:1}
-.sheet .t{font-family:'Barlow Condensed','Arial Narrow',sans-serif;fill:#14212E;font-size:15px}.sheet .ts{font-size:12.5px}.sheet .tl{font-size:20px;font-weight:600}
-.sheet .tt{font-size:30px;font-weight:700;fill:#1F4E79}.sheet .tb{font-weight:600}.sheet .tc{text-anchor:middle}.sheet .te{text-anchor:end}.sheet .tr{fill:#B8412E}.sheet .tg{fill:#0E7C86}.sheet .tm{fill:#5A6B7C}
-.sheet .ib{fill:#fff;stroke:#14212E;stroke-width:1.6}.sheet .vf{fill:#fff;stroke:#14212E;stroke-width:1.8}.sheet .vk{fill:#14212E;stroke:#14212E;stroke-width:1.8}
-.sheet .hat{fill:url(#hatch);stroke:#14212E;stroke-width:1}.sheet .ref{fill:#F0E3CC;stroke:#14212E;stroke-width:1}.sheet .ins{fill:url(#dots);stroke:#14212E;stroke-width:1}
-.sheet .zn{fill:#DDE6EE;stroke:#14212E;stroke-width:1.5}.sheet .ash{fill:#CBBFAE;stroke:#14212E;stroke-width:1}
-.sheet .eqt{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;fill:#0E7C86;font-size:15px}
-.sheet .grid{stroke:#8C9AA8;stroke-width:1;stroke-dasharray:14 5 3 5}
-`;document.head.appendChild(st);})();
-const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="t ${c}">${s}</text>`;
-const Ln=(x1,y1,x2,y2,c='b')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
-const PL=(pts,c='p',ar)=>`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" class="${c}"${ar?` marker-end="url(#${ar})"`:''}/>`;
-const R=(x,y,w,h,c='bf',rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
-const Ci=(x,y,r,c='bf')=>`<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`;
-const DEFS=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14212E"/></marker>
-<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E7C86"/></marker>
-<marker id="ard" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8412E"/></marker>
-<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#8C9AA8" stroke-width="1.5"/></pattern>
-<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#FBF7EC"/><circle cx="3.5" cy="3.5" r="1" fill="#A89878"/></pattern></defs>`;
-function sheetSVG(W,H,no,title,sub,scale,body,sheetNo){
- const tx=W-700,ty=H-176;
- return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Barlow Condensed, Arial Narrow, sans-serif">${DEFS}
- <rect width="${W}" height="${H}" fill="#fff"/>${R(20,20,W-40,H-40,'fr')}${R(30,30,W-60,H-60,'fr2')}
- ${[...Array(8)].map((_,i)=>T(30+(W-60)*(i+.5)/8,27,i+1,'ts tc tm')).join('')}${['A','B','C','D','E','F'].map((c,i)=>T(24,30+(H-60)*(i+.5)/6,c,'ts tc tm')).join('')}
- ${body}
- <g>${R(tx,ty,670,146,'bf')}${Ln(tx+150,ty,tx+150,ty+146)}${Ln(tx+150,ty+80,tx+670,ty+80)}${Ln(tx+150,ty+113,tx+670,ty+113)}
- ${[270,370,460,560].map(d=>Ln(tx+d,ty+80,tx+d,ty+146)).join('')}
- <rect x="${tx}" y="${ty}" width="150" height="146" fill="#1F4E79"/>${T(tx+75,ty+62,'SHIVAS','tc').replace('class="t','style="fill:#fff;font-size:34px;font-weight:700;letter-spacing:2px" class="t')}
- ${T(tx+75,ty+86,'Technology Limited','ts tc').replace('class="t','style="fill:#cfe0ef" class="t')}${T(tx+75,ty+104,'Ghaziabad, India','ts tc').replace('class="t','style="fill:#cfe0ef" class="t')}
- ${T(tx+165,ty+30,title,'tl')}${T(tx+165,ty+55,sub,'ts tm')}${T(tx+165,ty+72,'Zinc ash recovery system, package SH-ZAR','ts tm')}
- ${T(tx+158,ty+95,'Drawing no.','ts tm')}${T(tx+158,ty+108,no,'tb')}${T(tx+278,ty+95,'Revision','ts tm')}${T(tx+278,ty+108,'A','tb')}
- ${T(tx+378,ty+95,'Scale','ts tm')}${T(tx+378,ty+108,scale,'tb')}${T(tx+468,ty+95,'Sheet','ts tm')}${T(tx+468,ty+108,sheetNo||'1 of 1','tb')}
- ${T(tx+568,ty+95,'Size','ts tm')}${T(tx+568,ty+108,'A3','tb')}
- ${T(tx+158,ty+128,'Date','ts tm')}${T(tx+158,ty+141,'29.09.2026','tb')}${T(tx+278,ty+128,'Prepared','ts tm')}${T(tx+278,ty+141,'SHIVAS Engg.','tb')}
- ${T(tx+378,ty+128,'Checked','ts tm')}${T(tx+468,ty+128,'Approved','ts tm')}${T(tx+568,ty+128,'Status','ts tm')}${T(tx+568,ty+141,'For review','tb')}</g>
- <g>${R(tx,ty-48,670,48,'bf')}${Ln(tx+60,ty-48,tx+60,ty)}${Ln(tx+170,ty-48,tx+170,ty)}${Ln(tx,ty-24,tx+670,ty-24)}
- ${T(tx+30,ty-30,'Rev','ts tc tm')}${T(tx+115,ty-30,'Date','ts tc tm')}${T(tx+180,ty-30,'Description','ts tm')}${T(tx+30,ty-6,'A','ts tc tb')}${T(tx+115,ty-6,'29.09.2026','ts tc')}${T(tx+180,ty-6,'First issue for review','ts')}</g>
- </svg>`;}
-/* symbols */
-function inst(x,y,tag,kind='f'){const i=tag.indexOf('-');const a=i>0?tag.slice(0,i):tag,n=i>0?tag.slice(i+1):'';
- let s='';if(kind==='p')s+=R(x-22,y-22,44,44,'ib');s+=Ci(x,y,20,'ib');if(kind==='p'||kind==='l')s+=Ln(x-20,y,x+20,y,'b');
- if(kind==='l')s=Ci(x,y,20,'ib')+Ln(x-20,y,x+20,y,'b');
- return `<g>${s}${T(x,y-4,a,'ts tc tb')}${T(x,y+13,n,'ts tc')}</g>`;}
-function valve(x,y,type='gate',vert=false,tag){let g='';const b=`M${-13},-9 L13,9 L13,-9 L-13,9 Z`;
- if(type==='ball'){g=`<path d="${b}" class="vf"/>`+Ci(0,0,4.5,'vk');}
- else if(type==='gate')g=`<path d="${b}" class="vf"/>`;
- else if(type==='sov')g=`<path d="${b}" class="vf"/>`+Ln(0,0,0,-20)+R(-9,-34,18,14,'bf')+T(0,-22,'S','ts tc tb');
- else if(type==='ctl')g=`<path d="${b}" class="vf"/>`+Ln(0,0,0,-18)+`<path d="M-12,-18 A12,12 0 0 1 12,-18 Z" class="vf"/>`;
- else if(type==='motor')g=`<path d="${b}" class="vf"/>`+Ln(0,0,0,-18)+Ci(0,-28,10)+T(0,-24,'M','ts tc tb');
- else if(type==='reg')g=`<path d="${b}" class="vf"/>`+Ln(0,0,0,-16)+`<path d="M-12,-16 A12,12 0 0 1 12,-16 Z" class="vf"/>`+PL([[12,-16],[24,-16],[24,4],[13,4]],'b');
- else if(type==='bfv')g=Ci(0,0,11)+Ln(-9,9,9,-9)+Ln(0,-11,0,-24)+R(-10,-36,20,12,'bf')+T(0,-26,'M','ts tc tb');
- else if(type==='check')g=`<path d="${b}" class="vf"/>`+Ln(-13,-12,13,12);
- else if(type==='ratio')g=`<path d="${b}" class="vf"/>`+Ln(0,0,0,-16)+R(-12,-30,24,14,'bf')+T(0,-19,'R','ts tc tb');
- else if(type==='damper')g=R(-12,-12,24,24,'bf')+Ln(-10,10,10,-10);
- else if(type==='filter')g=`<path d="M-14,0 L0,-14 L14,0 L0,14 Z" class="vf"/>`+Ln(-10,0,10,0,'s');
- else if(type==='relief')g=`<path d="M-9,0 L9,0 L0,-15 Z" class="vf"/>`+PL([[0,-15],[0,-24],[-6,-20]],'b');
- const t=tag?T(vert?22:0,vert?4:26,tag,`ts ${vert?'':'tc'} tb`):'';
- return `<g transform="translate(${x},${y})${vert?' rotate(90)':''}">${g}</g>${tag?`<g transform="translate(${x},${y})">${t}</g>`:''}`;}
-const conn=(x,y,txt,left)=>`<g>${left?`<path d="M${x},${y-12} L${x-80},${y-12} L${x-96},${y} L${x-80},${y+12} L${x},${y+12} Z" class="bf"/>`+T(x-44,y+5,txt,'ts tc tb'):`<path d="M${x},${y-12} L${x+80},${y-12} L${x+96},${y} L${x+80},${y+12} L${x},${y+12} Z" class="bf"/>`+T(x+44,y+5,txt,'ts tc tb')}</g>`;
-const eqTag=(x,y,tag,name,anchor='tc')=>T(x,y,tag,`eqt ${anchor}`)+T(x,y+16,name,`ts ${anchor}`);
-const note=(x,y,lines)=>lines.map((l,i)=>T(x,y+i*19,l,'ts')).join('');
-const diamond=(x,y,n)=>`<g><path d="M${x},${y-13} L${x+15},${y} L${x},${y+13} L${x-15},${y} Z" fill="#E39B2D" stroke="#14212E" stroke-width="1.2"/>${T(x,y+4.5,n,'ts tc tb')}</g>`;
-
-/* ---------- SH-ZAR-02 PFD ---------- */
-function pfdSVG(){const W=1680,H=1188;let b='';
- b+=T(60,70,'Process flow diagram','tl')+T(60,92,'Stream numbers match the mass balance (SH-ZAR-D03). Solid = solids / liquid metal, dashed teal = gas.','ts tm');
- // kettle
- b+=R(60,170,170,70,'bb',4)+`<rect x="72" y="182" width="146" height="18" class="zn"/>`+eqTag(145,262,'KTL','Galvanizing kettle (existing)');
- // skip + scale
- b+=`<path d="M300,180 L380,180 L370,232 L310,232 Z" class="bf"/><rect x="304" y="186" width="72" height="14" class="ash"/>`+R(290,236,100,8,'bb')+eqTag(340,266,'ZA-101 / 192','Skips on intake scale');
- // tipper
- b+=R(440,150,40,100,'bf')+PL([[480,160],[540,190]],'b')+eqTag(460,272,'ZA-102','Skip tipper');
- // separator drum
- b+=`<rect x="560" y="170" width="220" height="80" rx="38" class="bb"/><rect x="585" y="192" width="170" height="36" rx="16" class="ref"/>`+PL([[545,210],[560,210]],'p')+`<path d="M530,200 L545,210 L530,220 Z" class="bf"/>`+T(538,244,'ZA-111','ts tc tg tb')+eqTag(670,272,'ZA-110','Hot ash separator, tilting rotary drum');
- b+=`<path d="M780,195 L800,190 L800,230 L780,225" class="bf"/>`;
- // hood
- b+=`<path d="M770,140 L840,140 L820,120 L790,120 Z" class="bf"/>`+T(764,132,'ZA-115','ts te tg tb');
- // carousel
- b+=Ci(920,150,36,'bb')+[0,1,2,3,4,5,6,7].map(i=>{const a=i/8*Math.PI*2;return R(920+Math.cos(a)*24-5,150+Math.sin(a)*24-5,10,10,'zn');}).join('')+eqTag(920,210,'ZA-120','Ingot carousel');
- // pans
- b+=`<path d="M860,330 L960,330 L950,360 L870,360 Z" class="bf"/><path d="M880,332 Q910,312 940,332" class="ash"/>`+R(840,366,280,5,'bb')+eqTag(990,392,'ZA-130 / 131','Residue cooling pans under hood');
- b+=`<path d="M960,300 L1100,300 L1080,282 L980,282 Z" class="bf"/>`;
- // hopper + elevator
- b+=`<path d="M1150,330 L1210,330 L1192,370 L1168,370 Z" class="bf"/>`+R(1230,160,34,215,'bb')+Ci(1247,160,17,'bf')+eqTag(1210,400,'ZA-140 / 141','Hopper, bucket elevator');
- // feed bin + mill
- b+=`<path d="M1300,440 L1360,440 L1360,480 L1340,500 L1320,500 L1300,480 Z" class="bf"/>`+T(1368,472,'ZA-142','ts tg tb');
- b+=`<rect x="1300" y="530" width="170" height="64" rx="8" class="bb"/>`+[1330,1360,1390,1420,1450].map(x=>Ci(x,562,8,'zn')).join('')+eqTag(1385,618,'ZA-150','Dry ball mill');
- // screw + screen
- b+=PL([[1480,580],[1560,470]],'p')+T(1535,540,'ZA-151','ts tg tb');
- b+=`<path d="M1480,420 L1620,440 L1620,462 L1480,442 Z" class="bb"/>`+Ln(1480,431,1620,451,'s')+eqTag(1560,408,'ZA-160','Two-deck screen','tc');
- // bins
- b+=R(1550,700,60,48,'bf')+`<rect x="1553" y="720" width="54" height="26" class="zn"/>`+eqTag(1580,768,'ZA-161','Oversize');
- b+=R(1450,700,60,48,'bf')+eqTag(1480,768,'ZA-162','Middlings');
- b+=`<path d="M1300,690 L1380,690 L1390,760 L1290,760 Z" class="bf"/>`+T(1340,735,'FIBC','ts tc')+eqTag(1340,782,'ZA-163','Fines bagging');
- // induction + moulds
- b+=R(980,640,90,90,'bb',8)+`<rect x="995" y="652" width="60" height="14" class="zn"/>`+[0,1,2,3,4].map(i=>Ln(982,680+i*9,1068,680+i*9,'fr2')).join('')+eqTag(1025,752,'ZA-170','Induction remelt');
- b+=[0,1,2,3,4,5].map(i=>`<path d="M${820+i*24},700 L${840+i*24},700 L${836+i*24},716 L${824+i*24},716 Z" class="zn"/>`).join('')+eqTag(880,740,'ZA-172','Ingot moulds');
- // material streams
- b+=PL([[230,205],[300,205]],'p','ar')+diamond(265,205,1);
- b+=PL([[390,205],[440,205]],'p','ar')+PL([[540,190],[600,190]],'p','ar');
- b+=PL([[800,210],[860,210],[892,170]],'p','ar')+diamond(840,190,2).replace('M840,177','M840,177');
- b+=PL([[790,245],[790,300],[860,318]],'p','ar')+diamond(790,280,3);
- b+=PL([[1120,345],[1150,345]],'p','ar')+PL([[1192,360],[1230,360]],'p','ar')+PL([[1264,165],[1330,165],[1330,440]],'p','ar')+PL([[1330,500],[1330,530]],'p','ar');
- b+=PL([[1470,580],[1480,580]],'p')+PL([[1560,470],[1560,440]],'p','ar')+diamond(1520,520,4);
- b+=PL([[1620,455],[1640,455],[1640,690],[1590,700]],'p','ar')+diamond(1640,580,5);
- b+=PL([[1550,452],[1480,452],[1480,700]],'p','ar')+diamond(1480,600,6);
- b+=PL([[1480,748],[1480,800],[1430,800],[1430,515],[1360,515]],'s')+T(1436,660,'recycle','ts tm');
- b+=PL([[1510,447],[1510,515],[1280,515],[1280,650],[1318,690]],'p','ar')+diamond(1280,590,7);
- b+=PL([[1580,748],[1580,830],[1100,830],[1070,700]],'p','ar')+diamond(1300,830,5);
- b+=PL([[1070,655],[1100,640],[1100,610],[900,610],[900,700]],'p','ar')+diamond(1000,610,8);
- b+=PL([[1025,730],[1025,790],[980,790]],'p','ar')+T(990,810,'dross to fines','ts tm')+diamond(1025,775,9);
- b+=PL([[820,716],[760,716],[760,850],[145,850],[145,240]],'p','ar')+diamond(450,850,10)+T(470,842,'Zinc ingots back to kettle (streams 2 + 8)','ts tm');
- b+=T(920,250,'ingots to kettle, S10','ts tc tm');
- // fume system
- const fy=990;
- b+=PL([[805,120],[805,95],[1620,95],[1620,120]],'pf')+T(1000,86,'Fume header ZA-180, Ø600','ts tg tb');
- b+=PL([[1010,282],[1010,95]],'s')+PL([[1060,640],[1060,560],[1100,520],[1100,95]],'s')+PL([[1385,530],[1420,95]],'s')+PL([[1550,420],[1580,95]],'s')+PL([[1340,690],[1350,95]],'s');
- b+=T(1640,114,'to ZA-181','ts te tg');
- b+=R(60,fy-90,900,122,'fr2');b+=T(470,fy-70,'Fume train, from header ZA-180','ts tm tb');
- b+=Ci(150,fy-15,26,'bf')+T(150,fy-11,'ZA-181','ts tc tb')+T(150,fy+28,'Spark arrestor, dilution','ts tc');
- b+=valve(215,fy-50,'bfv',false)+T(235,fy-52,'TV-181','ts tb');
- b+=R(300,fy-60,100,80,'bb')+`<path d="M300,${fy+20} L350,${fy+45} L400,${fy+20}" class="bf"/>`+[315,335,355,375].map(x=>Ln(x,fy-50,x,fy+10,'s')).join('')+T(350,fy-66,'ZA-182 bag filter','ts tc tg tb');
- b+=R(560,fy-70,56,110,'bb',20)+[fy-45,fy-20].map(y=>Ln(565,y,611,y,'s')).join('')+T(588,fy-76,'ZA-183 scrubber','ts tc tg tb');
- b+=Ci(760,fy-5,26,'bb')+PL([[760,fy-31],[786,fy-31]],'b')+T(760,fy+36,'ZA-184 ID fan','ts tc tg tb');
- b+=R(900,fy-80,22,110,'bb')+T(911,fy+44,'ZA-185 stack','ts tc tg tb');
- b+=PL([[40,fy-15],[124,fy-15]],'pf','arg')+PL([[176,fy-15],[300,fy-15]],'pf','arg')+diamond(240,fy-15,11);
- b+=PL([[400,fy-40],[480,fy-40],[480,fy+20],[560,fy+20]],'pf','arg')+PL([[616,fy-55],[680,fy-55],[680,fy-5],[734,fy-5]],'pf','arg')+PL([[786,fy-5],[860,fy-5],[860,fy-60],[900,fy-60]],'pf','arg')+diamond(840,fy-5,14);
- b+=PL([[350,fy+45],[350,fy+80]],'p','ar')+T(360,fy+78,'dust to fines (12)','ts')+diamond(330,fy+62,12);
- b+=PL([[588,fy+40],[588,fy+80]],'pw','ar')+T(598,fy+78,'bleed to ETP (13)','ts')+diamond(570,fy+62,13);
- b+=T(60,fy+108,'Utilities: natural gas or LPG to ZA-111, 415 V power, 6 bar dry air to ZA-182, DM cooling water loop ZA-171 for ZA-170,','ts tm')+T(60,fy+127,'raw water make-up and NaOH to scrubber ZA-183.','ts tm');
- return sheetSVG(W,H,'SH-ZAR-02','Process flow diagram','Hot ash separation, cold circuit, remelt and fume train','NTS',b);}
-
-/* ---------- SH-ZAR-03A P&ID separator & combustion ---------- */
-function pid03A(){const W=1680,H=1188;let b='';
- b+=T(60,70,'P&ID, hot ash separator ZA-110 with combustion, tilt and tapping','tl')+T(60,92,'Combustion component set per SHIVAS standard (SH-PID-02 philosophy): common gas train, ratio control, BCU with UV, direct spark ignition.','ts tm');
- const gy=260;
- b+=conn(60,gy,'NG 300 mbar',false).replace(/M60/g,'M40')+T(40,gy+32,'from plant header, DN40','ts tm');
- b+=PL([[136,gy],[960,gy]],'pg');
- b+=valve(170,gy,'ball',false,'HV-101')+valve(235,gy,'filter',false,'F-101')+Ln(270,gy,270,gy-45,'ph')+inst(270,gy-66,'PI-101','f');
- b+=valve(330,gy,'reg',false,'PCV-101')+Ln(405,gy,405,gy-45,'ph')+inst(405,gy-66,'PSL-101','f');
- b+=valve(470,gy,'sov',false,'XV-101A')+valve(550,gy,'sov',false,'XV-101B')+inst(520,gy-100,'ZSC-101B','f')+Ln(548,gy-34,530,gy-80,'s');
- b+=Ln(630,gy,630,gy-45,'ph')+inst(630,gy-66,'PSH-101','f');
- b+=valve(730,gy,'ratio',false,'FCV-101')+valve(830,gy,'ball',false,'HV-102');
- // ignition gas
- b+=PL([[370,gy],[370,340],[960,340]],'pg')+valve(520,340,'ball',false,'HV-103')+valve(640,340,'sov',false,'XV-103')+T(700,332,'DN15 ignition gas','ts tm');
- // burner
- b+=`<path d="M960,230 L1010,245 L1010,355 L960,370 Z" class="bb"/>`+T(985,222,'ZA-111','ts tc tg tb')+T(985,390,'HV burner','ts tc');
- b+=inst(930,430,'BE-111','f')+Ln(950,420,975,360,'s')+inst(1040,430,'IGN-111','f')+Ln(1030,410,1000,360,'s');
- // drum
- b+=`<rect x="1010" y="215" width="440" height="170" rx="30" class="bb"/><rect x="1030" y="235" width="400" height="130" rx="22" class="ref"/><rect x="1045" y="250" width="370" height="100" rx="16" class="bf"/>`;
- b+=`<path d="M1060,330 Q1230,300 1400,330 L1400,340 Q1230,355 1060,340 Z" class="zn"/>`+`<path d="M1450,250 L1480,265 L1480,335 L1450,350" class="bf"/>`+T(1230,300,'ZA-110 hot ash separator','ts tc tg tb')+T(1230,282,'Ø1200 ID × 3000, 400 kg batch','ts tc');
- b+=Ln(1100,385,1100,420,'b')+Ln(1360,385,1360,420,'b')+Ci(1100,428,9)+Ci(1360,428,9)+T(1230,440,'trunnion rollers, riding tyres','ts tc tm');
- // door + hood
- b+=R(1480,245,16,110,'bf')+T(1510,236,'Door','ts')+inst(1560,190,'ZSC-115','f')+Ln(1496,250,1540,205,'s')+valve(1610,270,'sov',false,'XY-115')+Ln(1600,262,1496,300,'s');
- b+=`<path d="M1420,170 L1540,170 L1510,140 L1450,140 Z" class="bf"/>`+PL([[1480,140],[1480,100],[1530,100]],'pf')+conn(1530,100,'to 03B')+T(1480,188,'ZA-115','ts tc tg tb');
- // TE
- b+=Ln(1300,250,1300,200,'b')+inst(1300,178,'TT-101','f')+inst(1180,150,'TIC-101','p')+Ln(1280,172,1202,156,'s')+inst(1380,150,'TSHH-101','l')+Ln(1316,164,1360,154,'s');
- b+=inst(1180,470,'TT-102','f')+Ln(1180,450,1180,385,'s');
- // air
- const ay=560;b+=Ci(150,ay,34,'bb')+PL([[150,ay-34],[190,ay-34]],'b')+T(150,ay+56,'ZA-112 blower','ts tc tg tb')+Ci(95,ay+30,14)+T(95,ay+35,'M','ts tc tb')+inst(95,ay+90,'M-112','p');
- b+=PL([[190,ay-34],[990,ay-34],[990,375]],'pa')+Ln(330,ay-34,330,ay-80,'ph')+inst(330,ay-100,'PDS-112','f');
- b+=valve(560,ay-34,'bfv',false)+T(580,ay-60,'FV-112','ts tb')+inst(560,ay+30,'ZT-112','f')+Ln(560,ay-22,560,ay+10,'s');
- b+=PL([[1180,172],[1180,120],[640,120],[640,150]],'s')+PL([[640,150],[640,ay-80],[570,ay-70]],'s');
- b+=PL([[800,ay-34],[800,gy+60],[735,gy-8]],'imp')+T(810,ay-60,'air impulse to ratio regulator','ts tm');
- // BCU
- b+=R(700,420,120,60,'bf')+T(760,445,'BCU-111','ts tc tb')+T(760,464,'flame safeguard','ts tc');
- b+=PL([[760,420],[760,380],[470,380],[470,226]],'s')+PL([[560,380],[550,226]],'s')+PL([[700,450],[640,450],[640,306]],'s')+PL([[820,450],[910,440]],'s')+PL([[820,470],[1020,440]],'s');
- b+=T(330,680,'Hard-wired safety chain: PSL-101, PSH-101, PDS-112, TSHH-101, HS-001, fan run','ts tm');
- // drive
- b+=Ci(1230,520,26,'bb')+T(1230,525,'M','ts tc tb')+T(1265,510,'M-110 5.5 kW','ts')+PL([[1230,494],[1230,430]],'b')+inst(1160,560,'SIC-110','p')+Ln(1182,555,1206,530,'s');
- b+=inst(1330,560,'SSL-110','f')+Ln(1330,540,1300,430,'s');
- // hydraulics
- const hy=720;b+=R(900,hy,190,100,'bb')+T(995,hy+70,'ZA-114 hydraulic pack','ts tc tg tb')+T(995,hy+88,'150 L, 140 bar','ts tc');
- b+=Ci(940,hy+30,16)+T(940,hy+35,'P','ts tc tb')+Ci(990,hy+30,14)+T(990,hy+35,'M','ts tc tb')+inst(990,hy+150,'M-114','p')+Ln(990,hy+100,990,hy+128,'s');
- b+=inst(840,hy+20,'PT-114','f')+Ln(862,hy+20,925,hy+25,'s')+inst(840,hy+90,'LSL-114','f')+inst(1150,hy+140,'TSH-114','f')+Ln(1130,hy+130,1090,hy+90,'s');
- b+=valve(1130,hy+30,'relief',false)+T(1150,hy+14,'PSV 160 bar','ts');
- b+=R(1200,hy+10,90,40,'bf')+T(1245,hy+35,'XY-114','ts tc tb')+PL([[1090,hy+30],[1200,hy+30]],'ph')+PL([[1290,hy+20],[1400,hy+20],[1400,640]],'ph')+PL([[1290,hy+40],[1440,hy+40],[1440,640]],'ph');
- b+=R(1385,560,70,80,'bf')+Ln(1385,600,1455,600)+T(1470,590,'2 × tilt cylinders','ts')+T(1470,608,'Ø100 × 1000, counterbalance','ts')+Ln(1420,560,1420,440,'b');
- b+=inst(1560,470,'ZT-110','f')+inst(1560,540,'ZSL-110','f')+inst(1620,470,'ZSH-110','f')+inst(1620,540,'ZSHH-110','f')+Ln(1540,505,1455,560,'s');
- b+=inst(1245,hy+110,'PLC','p').replace('>PLC<','>PLC<');
- // tipper, scale
- b+=R(90,720,140,90,'bf')+T(160,760,'ZA-102 skip tipper','ts tc tg tb')+T(160,780,'3.7 kW hydraulic','ts tc')+inst(290,735,'ZS-102','f')+inst(290,800,'M-102','p');
- b+=R(90,880,140,30,'bb')+T(160,900,'ZA-192 scale','ts tc tg tb')+inst(290,895,'WT-192','p')+Ln(230,895,268,895,'s');
- // tapping
- b+=PL([[1480,300],[1520,300],[1520,700],[1528,700]],'p','ar')+T(1527,655,'zinc','ts tm');
- b+=Ci(1570,700,40,'bb')+T(1570,705,'ZA-120','ts tc tg tb')+inst(1570,775,'ZS-120','f')+inst(1630,830,'M-120','p')+inst(1640,640,'ZS-121','f')+inst(1640,760,'TT-121','f');
- b+=R(1200,880,260,50,'bf')+T(1330,910,'ZA-130 pans + traverser','ts tc tg tb')+inst(1510,900,'ZS-130','f')+inst(1590,900,'M-130','p')+PL([[1470,352],[1490,352],[1490,862],[1462,880]],'p','ar')+T(1440,840,'residue','ts te tm');
- b+=inst(420,900,'HS-001','p')+T(450,905,'E-stop chain, dual channel','ts');
- // legend
- const lx=60,ly=980;b+=R(lx,ly-20,560,150,'fr2')+T(lx+10,ly,'Legend','ts tb');
- b+=Ln(lx+10,ly+20,lx+60,ly+20,'pg')+T(lx+70,ly+25,'Gas','ts')+Ln(lx+10,ly+44,lx+60,ly+44,'pa')+T(lx+70,ly+49,'Combustion air','ts')+Ln(lx+10,ly+68,lx+60,ly+68,'ph')+T(lx+70,ly+73,'Hydraulic oil','ts')+Ln(lx+10,ly+92,lx+60,ly+92,'pf')+T(lx+70,ly+97,'Fume','ts');
- b+=Ln(lx+170,ly+20,lx+220,ly+20,'s')+T(lx+230,ly+25,'Electrical signal','ts')+Ln(lx+170,ly+44,lx+220,ly+44,'imp')+T(lx+230,ly+49,'Impulse line','ts')+Ln(lx+170,ly+68,lx+220,ly+68,'p')+T(lx+230,ly+73,'Process / material','ts');
- b+=`<g transform="translate(${lx+400},${ly+30}) scale(.8)">${inst(0,0,'XX-000','f')}</g>`+T(lx+425,ly+35,'Field','ts')+`<g transform="translate(${lx+400},${ly+90}) scale(.8)">${inst(0,0,'XX-000','p')}</g>`+T(lx+425,ly+95,'PLC / HMI','ts')+`<g transform="translate(${lx+490},${ly+30}) scale(.8)">${inst(0,0,'XX-000','l')}</g>`+T(lx+515,ly+35,'Panel','ts');
- return sheetSVG(W,H,'SH-ZAR-03A','P&ID, separator and combustion','ZA-110, ZA-111 to ZA-115, ZA-120, ZA-130','NTS',b,'1 of 2');}
-
-/* ---------- SH-ZAR-03B P&ID fume & scrubber ---------- */
-function pid03B(){const W=1680,H=1188;let b='';
- b+=T(60,70,'P&ID, fume extraction, bag filter, scrubber and ID fan','tl')+T(60,92,'Design flow 12,000 m³/h. Header suction held by PIC-184 on fan speed. Bag filter protected by dilution air at 130 °C.','ts tm');
- const hoods=[['H-1','ZA-115 drum mouth (03A)','5,000',180],['H-2','ZA-131 cooling pans','2,500',290],['H-3','ZA-174 induction','2,000',400],['H-4','ZA-150 mill vent','800',510],['H-5','ZA-160/163 screen, FIBC','1,700',620]];
- hoods.forEach(([h,n,q,y],i)=>{b+=`<path d="M70,${y-20} L130,${y-20} L120,${y} L80,${y} Z" class="bf"/>`+T(100,y+18,h,'ts tc tb')+T(140,y-44,n,'ts')+T(140,y-28,q+' m³/h','ts tm');
-  b+=PL([[120,y-10],[340,y-10]],'pf')+valve(250,y-10,'damper',false)+T(250,y+22,'HD-'+(i+1),'ts tc tb');});
- b+=PL([[340,170],[340,610],[340,400]],'pf')+PL([[340,400],[460,400]],'pf');
- b+=Ci(510,400,48,'bb')+T(510,396,'ZA-181','ts tc tb')+T(510,414,'spark trap','ts tc');
- b+=PL([[510,352],[510,250]],'pf')+valve(510,300,'bfv',false)+T(530,290,'TV-181','ts tb')+`<path d="M490,250 L530,250 L520,232 L500,232 Z" class="bf"/>`+T(540,244,'dilution air','ts tm');
- b+=PL([[558,400],[660,400]],'pf')+Ln(610,400,610,460,'b')+inst(610,482,'TT-181','f')+inst(700,560,'TIC-181','p')+PL([[632,488],[680,545]],'s')+PL([[722,555],[760,555],[760,300],[532,300]],'s');
- b+=R(660,250,200,300,'bb')+`<path d="M660,550 L760,630 L860,550" class="bf"/>`+[690,720,750,780,810,840].map(x=>R(x-6,300,12,200,'fr2')).join('')+T(760,240,'ZA-182 pulse-jet bag filter','ts tc tg tb')+T(760,520,'112 bags, PPS + PTFE','ts tc');
- b+=inst(900,420,'PDIT-182','f')+PL([[860,300],[900,300],[900,398]],'s')+PL([[860,500],[885,500],[885,437]],'s');
- b+=R(700,170,120,30,'bf')+T(760,190,'pulse header','ts tc')+inst(640,150,'UC-182','p')+Ln(662,158,700,180,'s');
- b+=Ci(760,110,24,'bb')+T(760,115,'ZA-191','ts tc tb')+PL([[760,134],[760,170]],'pa')+inst(850,100,'PSL-191','f')+Ln(784,110,828,103,'s')+T(700,82,'6 bar dry air','ts tm');
- b+=R(740,630,40,30,'bf')+T(760,650,'RV','ts tc')+T(790,650,'ZA-189','ts tg tb')+inst(680,660,'LSH-189','f')+inst(850,700,'M-189','p')+Ln(830,690,780,650,'s')+PL([[760,660],[760,720]],'p','ar')+T(700,745,'dust to fines drum','ts');
- // scrubber
- b+=PL([[860,270],[930,270],[930,600],[1000,600]],'pf');
- b+=`<rect x="1000" y="220" width="130" height="420" rx="40" class="bb"/>`+R(1010,380,110,90,'hat')+T(1065,430,'packing','ts tc')+R(1010,250,110,26,'hat')+T(1065,268,'demister','ts tc')+T(1065,210,'ZA-183 PP/FRP scrubber','ts tc tg tb');
- b+=PL([[1020,330],[1110,330]],'p')+[1035,1065,1095].map(x=>`<path d="M${x-6},342 L${x},332 L${x+6},342" class="b"/>`).join('')+T(1140,334,'spray header','ts');
- b+=inst(1200,262,'PDI-183','f')+PL([[1130,250],[1160,250],[1180,258]],'s');
- // tank, pumps
- b+=R(1000,700,200,90,'bb')+`<rect x="1002" y="730" width="196" height="58" fill="#DCEFF7"/>`+T(1100,812,'ZA-186 recirculation tank 3 m³','ts tc tg tb');
- b+=PL([[1065,640],[1065,700]],'p','ar');
- b+=Ci(900,760,20,'bb')+Ci(900,830,20,'bb')+T(930,752,'P-187A','ts tb')+T(930,822,'P-187B','ts tb')+T(900,870,'ZA-187','ts tc tg tb');
- b+=PL([[1000,760],[920,760]],'p')+PL([[940,760],[940,830],[920,830]],'p');
- b+=PL([[880,760],[870,760]],'p')+PL([[880,830],[870,830],[870,720],[970,720],[970,330],[1020,330]],'p')+valve(870,790,'check',true);
- b+=inst(800,720,'FIT-187','f')+Ln(822,720,868,720,'s')+inst(800,800,'M-187','p');
- b+=inst(1250,700,'LIT-186','f')+inst(1250,770,'AIT-186','f')+inst(1320,770,'CIT-186','f')+Ln(1200,715,1228,705,'s')+Ln(1200,765,1228,770,'s');
- b+=PL([[1330,660],[1180,660],[1180,700]],'pw')+valve(1260,660,'sov',false)+T(1285,650,'LV-186','ts tb')+T(1340,664,'raw water make-up','ts');
- b+=PL([[1080,790],[1080,880],[1300,880]],'pw','ar')+valve(1180,880,'motor',false)+T(1200,905,'XV-186','ts tb')+T(1310,884,'bleed to ETP','ts');
- b+=R(1490,620,80,90,'bf')+T(1530,670,'NaOH','ts tc tb')+T(1530,610,'ZA-188','ts tc tg tb')+Ci(1530,760,16)+T(1530,765,'P','ts tc')+PL([[1530,710],[1530,744]],'p')+PL([[1514,760],[1400,760],[1400,745],[1200,745]],'p','ar')+inst(1590,840,'AIC-186','p')+Ln(1575,822,1542,772,'s')+inst(1612,660,'LSL-188','f');
- // fan
- b+=PL([[1065,220],[1065,160],[1300,160],[1300,334]],'pf');
- b+=Ci(1300,380,46,'bb')+PL([[1346,340],[1400,340]],'b')+T(1300,384,'ZA-184','ts tc tb')+T(1300,445,'ID fan 12,000 m³/h, 400 mmWC','ts tc')+Ci(1230,480,18)+T(1230,485,'M','ts tc tb');
- b+=inst(1180,540,'SIC-184','p')+Ln(1196,524,1218,494,'s')+inst(1380,510,'VT-184','f')+inst(1440,450,'TT-184','f');
- b+=inst(400,500,'PT-184','f')+Ln(400,480,380,400,'s')+inst(480,560,'PIC-184','p')+PL([[422,508],[460,548]],'s')+PL([[480,582],[480,600],[600,600],[600,610],[1150,610],[1150,540],[1158,540]],'s');
- // stack
- b+=PL([[1400,340],[1520,340]],'pf')+R(1520,120,40,420,'bb')+T(1540,110,'ZA-185 stack','ts tc tg tb')+T(1540,560,'Ø600 FRP','ts tc');
- b+=inst(1620,260,'AIT-185','f')+Ln(1560,260,1598,260,'s')+T(1580,300,'sampling','ts')+T(1580,316,'ports','ts');
- b+=note(60,900,['Notes','1. Hood face velocity ≥ 0.5 m/s, tap face ≥ 1.0 m/s. Balance with HD-1 to HD-5 at commissioning.','2. TT-181 > 150 °C: TV-181 full open. > 170 °C: burner ZA-111 and induction ZA-170 trip, fan runs on.','3. FIT-187 low for 60 s: alarm; 5 min: hot processes held. Fan never trips on scrubber alarms.','4. Stack monitoring and height as per SPCB consent to operate.']);
- return sheetSVG(W,H,'SH-ZAR-03B','P&ID, fume and scrubber','ZA-180 to ZA-191','NTS',b,'2 of 2');}
-
-/* ---------- SH-ZAR-04 GA plan ---------- */
-const PX=x=>90+(x+15.5)*36,PZ=z=>250+(z+7.5)*36;
-function gaPlan(){const W=1680,H=1188;let b='';
- b+=T(60,70,'General arrangement, plan at FFL +0.000','tl')+T(60,92,'Dimensions in metres. Origin at centre of hot bay, x along the bay, z across. Grid lines at 6.5 m.','ts tm');
- const xs=[-15,-8.5,-2,4.5,11,17.5,24];
- b+=R(PX(-15),PZ(-7.2),PX(24)-PX(-15),PZ(7.2)-PZ(-7.2),'fr2');
- xs.forEach((x,i)=>{b+=Ln(PX(x),PZ(-8.6),PX(x),PZ(8.2),'grid')+Ci(PX(x),PZ(-9.1),14)+T(PX(x),PZ(-9.1)+5,i+1,'ts tc tb');
-  [-7.2,7.2].forEach(z=>b+=R(PX(x)-6,PZ(z)-7,12,14,'bb'));});
- [['A',-7.2],['B',7.2]].forEach(([n,z])=>{b+=Ln(PX(-16.2),PZ(z),PX(27.4),PZ(z),'grid')+Ci(PX(-16.8),PZ(z),14)+T(PX(-16.8),PZ(z)+5,n,'ts tc tb');});
- // header centreline
- b+=PL([[PX(-.25),PZ(-3.8)],[PX(17.6),PZ(-3.8)]],'h')+T(PX(6),PZ(-3.8)-8,'fume header Ø600 at +6.600','ts tg');
- b+=PL([[PX(21.4),PZ(-3.6)],[PX(21.4),PZ(3)]],'h');
- // aisle
- b+=`<rect x="${PX(-6)}" y="${PZ(-1.9)}" width="${PX(8)-PX(-6)}" height="${36*.6}" fill="#FFF4DD"/>`+T(PX(5.2),PZ(-1.6)+4,'forklift aisle','ts tc tm');
- const circ=['ZA-183','ZA-185','ZA-170','ZA-191','ZA-188','ZA-120'];
- EQ.forEach(e=>{const L=e.L;if(['ZA-180','ZA-111','ZA-192'].includes(e.tag))return;
-  const x=PX(L.x-L.w/2),y=PZ(L.z-L.d/2),w=L.w*36,h=L.d*36;
-  if(circ.includes(e.tag))b+=Ci(PX(L.x),PZ(L.z),Math.min(w,h)/2,e.g==='ctx'?'fr2':'bb');else b+=R(x,y,w,h,e.g==='ctx'?'fr2':(['ZA-115','ZA-131','ZA-174'].includes(e.tag)?'h':'bb'));
-  const off={'ZA-141':[0,-.55,'tc'],'ZA-142':[-.62,0,'te'],'ZA-182':[0,-.9,'tc'],'ZA-185':[0,-.75,'tc'],'ZA-188':[.6,0,''],'ZA-161':[.6,0,''],'ZA-191':[0,-.75,'tc']};
-  if(!['ZA-115','ZA-131','ZA-174','ZA-189','ZA-162'].includes(e.tag)){const o=off[e.tag];b+=o?T(PX(L.x+o[0]),PZ(L.z+o[1])+5,e.tag,'ts tb '+o[2]):T(PX(L.x),PZ(L.z)+5,e.tag==='KTL'?'Kettle (ref.)':e.tag,'ts tc tb');}});
- b+=T(PX(18.4)+22,PZ(1.1)+5,'ZA-162','ts tb');b+=T(PX(-.25),PZ(-5.35),'ZA-115 hood','ts tc tg');
- b+=R(PX(-5.2)-50,PZ(.6)-25,100,50,'h')+T(PX(-5.2),PZ(.6)+40,'ZA-192 scale','ts tc tg');
- // drum outline & tilt arc
- b+=R(PX(-3.9),PZ(-4.625),PX(-.5)-PX(-3.9),1.65*36,'fr2');
- // dimensions
- const dimH=(x1,x2,y,t)=>Ln(PX(x1),y,PX(x2),y,'d')+Ln(PX(x1),y-6,PX(x1),y+6,'d')+Ln(PX(x2),y-6,PX(x2),y+6,'d')+T((PX(x1)+PX(x2))/2,y-5,t,'ts tc tr');
- const dimV=(z1,z2,x,t)=>Ln(x,PZ(z1),x,PZ(z2),'d')+Ln(x-6,PZ(z1),x+6,PZ(z1),'d')+Ln(x-6,PZ(z2),x+6,PZ(z2),'d')+`<text x="${x-6}" y="${(PZ(z1)+PZ(z2))/2}" class="t ts tc tr" transform="rotate(-90 ${x-6} ${(PZ(z1)+PZ(z2))/2})">${t}</text>`;
- b+=dimH(-15,24,PZ(-10.4),'39.000 bay length');for(let i=0;i<6;i++)b+=dimH(xs[i],xs[i+1],PZ(9.4),'6.500');
- b+=dimV(-7.2,7.2,PX(-15.9),'14.400');
- b+=dimH(-3.9,-.5,PZ(-2.3),'3.400 drum')+dimH(-.5,1.0,PZ(-6.9),'1.500')+dimH(8.8,12.4,PZ(2.4),'3.600 mill')+dimH(18,21,PZ(-5.6),'3.000')+dimV(-5.1,-2.1,PX(21.9),'3.000');
- b+=dimH(24,25.6,PZ(4.5),'1.600');
- // north arrow
- b+=`<g transform="translate(1560,150)"><circle r="28" class="bf"/><path d="M0,-24 L9,10 L0,4 L-9,10 Z" fill="#1F4E79"/>${T(0,-32,'N','ts tc tb')}</g>`;
- // schedule
- const rows=EQ.filter(e=>e.tag!=='KTL');const cols=3,per=Math.ceil(rows.length/cols);
- b+=T(60,892,'Equipment schedule','ts tb');
- rows.forEach((e,i)=>{const c=Math.floor(i/per),r=i%per;const x=60+c*300,y=912+r*16.5;b+=T(x,y,e.tag,'ts tb tg')+T(x+56,y,e.name.length>38?e.name.slice(0,37)+'…':e.name,'ts');});
- return sheetSVG(W,H,'SH-ZAR-04','General arrangement, plan','Layout of ash bay, cold circuit, remelt and fume train','1:100 (A3)',b);}
-
-/* ---------- SH-ZAR-05 GA elevation ---------- */
-function gaElev(){const W=1680,H=1188;let b='';
- const EX=x=>80+(x+15.5)*33,EY=y=>880-y*33;
- b+=T(60,70,'General arrangement, section A–A at z = +4.5 m looking north','tl')+T(60,92,'Equipment north of the section plane projected onto the x–y plane, far items drawn first. Levels in metres above FFL.','ts tm');
- const xs=[-15,-8.5,-2,4.5,11,17.5,24];
- xs.forEach((x,i)=>{b+=R(EX(x)-5,EY(10),10,EY(0)-EY(10),'bb')+Ci(EX(x),EY(0)+40,14)+T(EX(x),EY(0)+45,i+1,'ts tc tb');});
- b+=PL([[EX(-15),EY(10)],[EX(24),EY(10)]],'b')+PL([[EX(-15),EY(11.3)],[EX(24),EY(11.3)]],'fr2')+T(EX(4.5),EY(11.3)-6,'ridge +11.300 (roof shown dashed, slopes across bay)','ts tc tm');
- b+=PL([[EX(-15),EY(8.45)],[EX(24),EY(8.45)]],'h')+R(EX(10.4),EY(9.45),EX(11.8)-EX(10.4),EY(8.75)-EY(9.45),'bb')+T(EX(12.2),EY(9.2),'EOT crane 5 t, rail +8.450','ts');
- b+=Ln(EX(-16),EY(0),EX(27.5),EY(0),'p');
- const items=[...EQ].filter(e=>!['ZA-111','ZA-192','ZA-180'].includes(e.tag)&&e.L.z<4.5).sort((a,b)=>a.L.z-b.L.z);
- items.forEach(e=>{const L=e.L;let y0=0,h=L.h;
-  if(e.tag==='ZA-115'){y0=2.6;h=.9;}if(e.tag==='ZA-131'){y0=2.6;h=.7;}if(e.tag==='ZA-174'){y0=2.5;h=.9;}if(e.tag==='ZA-181'){y0=6.0;h=1.2;}if(e.tag==='ZA-142'){y0=2.4;h=1.5;}
-  if(e.tag==='ZA-110'){b+=R(EX(-4.8),EY(.62),EX(-.4)-EX(-4.8),10,'bb')+`<rect x="${EX(-3.9)}" y="${EY(2.375)}" width="${(3.45)*33}" height="${1.65*33}" rx="20" class="bb"/>`+Ln(EX(-3.9),EY(1.55),EX(-.2),EY(1.55),'h');return;}
-  if(e.tag==='ZA-150'){b+=`<rect x="${EX(9.4)}" y="${EY(1.91)}" width="${2.4*33}" height="${1.32*33}" rx="6" class="bb"/>`+R(EX(8.8),EY(.9),EX(9.3)-EX(8.8),EY(0)-EY(.9),'hat')+R(EX(11.9),EY(.9),EX(12.4)-EX(11.9),EY(0)-EY(.9),'hat');return;}
-  if(e.tag==='ZA-151'){b+=PL([[EX(12.4),EY(.55)],[EX(15.25),EY(3.45)]],'p');return;}
-  if(e.tag==='ZA-160'){b+=`<path d="M${EX(15.1)},${EY(3.3)} L${EX(17.7)},${EY(2.75)} L${EX(17.7)},${EY(2.3)} L${EX(15.1)},${EY(2.85)} Z" class="bb"/>`+R(EX(15.2),EY(2.45),EX(17.6)-EX(15.2),EY(0)-EY(2.45),'fr2');return;}
-  const x=EX(L.x-L.w/2),w=L.w*33;b+=R(x,EY(y0+h),w,h*33,e.g==='ctx'?'fr2':'bf');});
- b+=R(EX(-.4),EY(6.9),EX(17.9)-EX(-.4),.6*33,'bb')+T(EX(7),EY(6.9)-6,'fume header ZA-180, Ø600, CL +6.600','ts tc tg');
- [[-2.2,'ZA-110',3.0],[3.6,'ZA-130/131',3.6],[8.3,'ZA-141',7.8],[10.6,'ZA-150',2.4],[16.4,'ZA-160',4.2],[19.5,'ZA-182',9.0],[20,'ZA-183',7.9],[22.6,'ZA-184',2.6],[25.6,'ZA-185',16.3],[4.2,'ZA-170',1.8],[-10.5,'Kettle (ref.)',2.0]].forEach(([x,t,y])=>b+=T(EX(x),EY(y)-4,t,'ts tc tb tg'));
- // levels
- [[0,'FFL +0.000'],[1.55,'drum CL +1.550'],[6.6,'header CL +6.600'],[7.45,'BF walkway +7.450'],[10,'eaves +10.000'],[16,'stack top +16.000']].forEach(([y,t])=>{b+=`<path d="M${EX(26.6)},${EY(y)} l10,-10 h-20 z" fill="#B8412E"/>`+Ln(EX(26.2),EY(y),EX(27.4),EY(y),'d')+T(EX(27.6),EY(y)+5,t,'ts tr');});
- b+=note(60,1000,['Notes','1. Stack height shown indicative; final height per SPCB consent.','2. Clear headroom under crane hook +7.200 for mill liner and ball charging.','3. Drum tilt envelope: +45° raises the rear of the drum 2.1 m; keep the zone behind ZA-110 clear.']);
- return sheetSVG(W,H,'SH-ZAR-05','General arrangement, elevation','Section A–A looking north','1:100 (A3)',b);}
-
-/* ---------- SH-ZAR-06 SLD ---------- */
-function sld(){const W=1680,H=1188;let b='';
- b+=T(60,70,'Electrical single line diagram, 415 V MCC','tl')+T(60,92,'Connected load and feeder list per SH-ZAR-D06. Protection and cable sizes to be confirmed at detail engineering.','ts tm');
- const tot=LOADS.reduce((s,l)=>s+l[3],0);
- b+=Ci(820,150,24)+Ci(820,175,24)+T(860,160,'From plant LT panel, 415 V, 3-ph, 50 Hz','ts')+Ln(820,110,820,126,'p');
- b+=Ln(820,199,820,230,'p')+R(795,230,50,40,'bf')+T(820,256,'ACB','ts tc tb')+T(860,254,'800 A, 4P, EDO','ts')+Ln(820,270,820,300,'p');
- b+=Ci(760,285,10)+T(720,289,'MFM','ts te')+Ln(770,285,820,285,'s');
- b+=`<rect x="80" y="300" width="1520" height="10" fill="#14212E"/>`+T(90,295,'MCC bus 800 A, Cu, 50 kA 1 s','ts tb');
- const per=10;LOADS.forEach((l,i)=>{const row=Math.floor(i/per),c=i%per;const x=130+c*148,top=row?618:310;
-  if(row){if(c===0)b+=`<rect x="80" y="613" width="1520" height="6" fill="#14212E"/>`;}
-  b+=Ln(x,top,x,top+40,'b')+R(x-16,top+40,32,28,'bf')+T(x,top+59,l[3]>=100?'MCCB':'MPCB','ts tc').replace('font-size','font-size')+Ln(x,top+68,x,top+95,'b');
-  const s=l[4];b+=R(x-28,top+95,56,32,s==='VFD'?'bb':'bf')+T(x,top+116,s.length>10?s.split(' ')[0]:s,'ts tc tb')+Ln(x,top+127,x,top+160,'b');
-  b+=Ci(x,top+180,20)+T(x,top+185,l[3]>=100?'MF':'M','ts tc tb')+T(x,top+218,l[0]+'  '+l[1],'ts tc tb tg')+T(x,top+234,l[3]+' kW','ts tc tb');
-  const words=l[2].split(' ');let ln1='',ln2='';words.forEach(w=>{if((ln1+w).length<18&&!ln2)ln1+=w+' ';else ln2+=w+' ';});b+=T(x,top+250,ln1.trim(),'ts tc')+T(x,top+265,ln2.trim(),'ts tc');});
- b+=Ln(80,616,80,310,'p');
- b+=R(1300,120,300,140,'fr2')+T(1315,145,'Load summary','ts tb')+T(1315,170,`Connected load: ${tot.toFixed(1)} kW`,'ts')+T(1315,190,`Max demand (diversity 0.65): ${(tot*.65).toFixed(0)} kW`,'ts')+T(1315,210,`Approx. ${Math.round(tot*.65/0.9/0.95)} kVA at 0.9 pf`,'ts')+T(1315,230,'APFC 60 kVAr with detuned reactors','ts')+T(1315,250,'MF furnace: 12-pulse, harmonic filter','ts');
- b+=note(60,920,['Notes','1. All VFD feeders with input line reactors; motor cables screened, glanded both ends.','2. Burner safety chain, E-stop and door interlocks hard-wired through safety relay HS-001, independent of the PLC.','3. Induction furnace MF panel supplied by furnace vendor; SHIVAS scope is the MCCB feeder, interlocks and cooling water trips.','4. Earthing: two distinct earth electrodes for the drum frame; separate clean earth for PLC and instrumentation.','5. UPS 2 kVA, 30 min, for PLC, HMI, BCU and gas valve status monitoring.']);
- return sheetSVG(W,H,'SH-ZAR-06','Electrical single line diagram','415 V MCC with 20 outgoing feeders','NTS',b);}
-
-/* ---------- SH-ZAR-07 separator detail ---------- */
-function sepDetail(){const W=1680,H=1188;let b='';const s=150,ox=300,oy=370; // 180 px per metre, drum axis at oy
- const X=x=>ox+x*s,Y=y=>oy-y*s; // local: x from rear plate(0) to mouth, y about axis
- b+=T(60,70,'Hot ash separator ZA-110, longitudinal section and section B–B','tl')+T(60,92,'Dimensions in mm. Refractory: 150 low-cement castable (60% Al₂O₃) on 75 microporous backup, anchored on V-anchors at 150 mm pitch.','ts tm');
- // shell layers (long section)
- const L=3.0,ro=.825,rs=.813,rc=.738,ri=.588;
- b+=`<path d="M${X(0)},${Y(ro)} L${X(L)},${Y(ro)} L${X(L+.45)},${Y(.55)} L${X(L+.45)},${Y(-.55)} L${X(L)},${Y(-ro)} L${X(0)},${Y(-ro)} Z" class="bb"/>`;
- b+=`<path d="M${X(.02)},${Y(rs)} L${X(L)},${Y(rs)} L${X(L+.43)},${Y(.535)} L${X(L+.43)},${Y(-.535)} L${X(L)},${Y(-rs)} L${X(.02)},${Y(-rs)} Z" class="ins"/>`;
- b+=`<path d="M${X(.1)},${Y(rc)} L${X(L)},${Y(rc)} L${X(L+.4)},${Y(.5)} L${X(L+.4)},${Y(-.5)} L${X(L)},${Y(-rc)} L${X(.1)},${Y(-rc)} Z" class="ref"/>`;
- b+=`<path d="M${X(.25)},${Y(ri)} L${X(L)},${Y(ri)} L${X(L+.45)},${Y(.34)} L${X(L+.45)},${Y(-.34)} L${X(L)},${Y(-ri)} L${X(.25)},${Y(-ri)} Z" fill="#fff" stroke="#14212E" stroke-width="1.2"/>`;
- b+=`<path d="M${X(.6)},${Y(-.45)} Q${X(1.7)},${Y(-.3)} ${X(2.9)},${Y(-.45)} L${X(2.9)},${Y(-ri+.01)} L${X(.6)},${Y(-ri+.01)} Z" class="ash"/>`+`<path d="M${X(.8)},${Y(-.54)} Q${X(1.8)},${Y(-.5)} ${X(2.8)},${Y(-.54)} L${X(2.8)},${Y(-ri+.01)} L${X(.8)},${Y(-ri+.01)} Z" class="zn"/>`;
- b+=Ln(X(-.9),oy,X(L+.8),oy,'h');
- // rear hood + burner
- b+=R(X(-.25),Y(.72),.22*s,1.44*s,'bf')+`<path d="M${X(-.85)},${Y(.17)} L${X(-.25)},${Y(.17)} L${X(-.25)},${Y(-.17)} L${X(-.85)},${Y(-.17)} Z" class="bb"/>`+`<path d="M${X(.1)},${Y(.12)} L${X(1.2)},${oy} L${X(.1)},${Y(-.12)}" fill="#FFD6A8" stroke="#E39B2D" stroke-width="1.5"/>`;
- // tyres, gear
- [[.5,'4'],[2.5,'4']].forEach(([x])=>{b+=R(X(x-.1),Y(.9),.2*s,.075*s,'bb')+R(X(x-.1),Y(-.825),.2*s,.075*s,'bb');});
- b+=R(X(1.8-.065),Y(.95),.13*s,.125*s,'hat')+R(X(1.8-.065),Y(-.825),.13*s,.125*s,'hat');
- // rollers
- [.5,2.5].forEach(x=>{b+=Ci(X(x),Y(-1.06),.16*s,'bb')+R(X(x-.2),Y(-1.2),.4*s,.35*s,'fr2');});
- // door
- b+=R(X(L+.5),Y(.62),.1*s,1.24*s,'bf')+Ln(X(L+.5),Y(.62),X(L+.62),Y(.75),'b')+Ci(X(L+.62),Y(.75),5);
- // tilt frame + pivot + cylinder
- b+=R(X(-.4),Y(-1.18),3.9*s,.16*s,'bb');b+=`<path d="M${X(2.88)},${Y(-1.45)} L${X(3.12)},${Y(-1.45)} L${X(3.05)},${Y(-1.28)} L${X(2.95)},${Y(-1.28)} Z" class="bf"/>`+Ci(X(3.0),Y(-1.26),8,'bf');
- b+=`<rect x="${X(.05)}" y="${Y(-1.34)}" width="${.5*s}" height="12" class="bb" transform="rotate(-8 ${X(.05)} ${Y(-1.34)})"/>`;
- b+=R(X(-.9),Y(-1.45),4.6*s,.1*s,'bb')+Ln(X(-1.0),Y(-1.55),X(4.2),Y(-1.55),'p')+T(X(4.25),Y(-1.55)+5,'FFL','ts tr');
- // balloons
- const bl=(n,x,y,tx,ty)=>Ln(x,y,tx,ty,'fr2')+Ci(tx,ty,12)+T(tx,ty+5,n,'ts tc tb');
- b+=bl(1,X(1.2),Y(ro),X(1.1),Y(1.25))+bl(2,X(1.5),Y(rc-.05),X(1.5),Y(1.25))+bl(3,X(1.9),Y(rs-.03),X(1.9),Y(1.25))+bl(4,X(.5),Y(.9),X(.5),Y(1.25))+bl(5,X(1.8),Y(.95),X(2.25),Y(1.25));
- b+=bl(7,X(.5),Y(-1.06),X(.05),Y(-.95))+bl(9,X(-.6),Y(0),X(-.6),Y(.55))+bl(10,X(-.14),Y(.72),X(-.14),Y(1.0))+bl(11,X(L+.44),Y(.4),X(L+.3),Y(1.0))+bl(12,X(L+.55),Y(.2),X(L+.9),Y(.55));
- b+=bl(13,X(1.5),Y(-1.2),X(1.6),Y(-1.85))+bl(14,X(3.0),Y(-1.3),X(3.4),Y(-1.85))+bl(15,X(.2),Y(-1.36),X(-.3),Y(-1.85))+bl(16,X(2.3),Y(-1.47),X(2.5),Y(-1.85))+bl(17,X(L+.45),Y(-.34),X(L+.9),Y(-.5));
- // dims
- const dh=(x1,x2,y,t)=>Ln(x1,y,x2,y,'d')+Ln(x1,y-6,x1,y+6,'d')+Ln(x2,y-6,x2,y+6,'d')+T((x1+x2)/2,y-5,t,'ts tc tr');
- const dv=(y1,y2,x,t)=>Ln(x,y1,x,y2,'d')+Ln(x-6,y1,x+6,y1,'d')+Ln(x-6,y2,x+6,y2,'d')+`<text x="${x-6}" y="${(y1+y2)/2}" class="t ts tc tr" transform="rotate(-90 ${x-6} ${(y1+y2)/2})">${t}</text>`;
- b+=dh(X(0),X(L),Y(1.5),'3000 working length')+dh(X(L),X(L+.45),Y(1.5),'450')+dh(X(.5),X(2.5),Y(1.42),'2000 tyre centres');
- b+=dv(Y(ro),Y(-ro),X(-1.1),'Ø1650 shell OD')+dv(Y(ri),Y(-ri),X(L+1.15),'Ø1176 working ID')+dv(Y(.34),Y(-.34),X(L+.75),'Ø680 mouth');
- b+=dv(oy,Y(-1.55),X(4.35),'1550 axis above FFL')+dh(X(.1),X(3.0),Y(-2.2),'2900 cylinder to pivot');
- // section B-B
- const cx=1330,cy=370,k=135;
- b+=T(cx,150,'Section B–B through girth gear','ts tc tb');
- b+=Ci(cx,cy,.95*k,'hat')+Ci(cx,cy,ro*k,'bb')+Ci(cx,cy,rs*k,'ins')+Ci(cx,cy,rc*k,'ref')+Ci(cx,cy,ri*k,'bf');
- for(let i=0;i<6;i++){const a=i/6*Math.PI*2;b+=`<rect x="${cx-8}" y="${cy-ri*k}" width="16" height="22" class="ref" transform="rotate(${a*180/Math.PI} ${cx} ${cy})"/>`;}
- b+=`<path d="M${cx-ri*k*.8},${cy+ri*k*.6} Q${cx},${cy+ri*k*.35} ${cx+ri*k*.8},${cy+ri*k*.6} A${ri*k},${ri*k} 0 0 1 ${cx-ri*k*.8},${cy+ri*k*.6} Z" class="ash"/>`;
- [-30,30].forEach(d=>{const a=(90+d)*Math.PI/180;b+=Ci(cx+Math.cos(a)*(ro+.16+.07)*k,cy+Math.sin(a)*(ro+.16+.07)*k,.16*k,'bb');});
- b+=Ci(cx+1.0*k*Math.cos(-.35),cy-1.0*k*Math.sin(-.35),.1*k,'bb')+T(cx+1.22*k,cy+.3*k,'pinion','ts');
- b+=Ln(cx-1.3*k,cy+1.25*k,cx+1.3*k,cy+1.25*k,'p')+T(cx,cy+1.25*k+22,'lifters 6 nos, castable, 120 high','ts tc');
- b+=T(cx,cy+1.25*k+40,'rollers at ±30° from bottom centre','ts tc');
- // tilt diagram
- const tx=1200,ty=800;b+=T(tx+120,ty-150,'Tilt positions (pivot at front)','ts tc tb');
- [[0,'#14212E','0° home, charging, separating'],[12,'#0E7C86','+12° tapping (ZSH-110)'],[40,'#B8412E','+40° residue discharge (ZSHH-110 at +45°)']].forEach(([a,c,t],i)=>{const r=a*Math.PI/180;const px=tx+260,py=ty;const x2=px-Math.cos(r)*230,y2=py-Math.sin(r)*230;
-  b+=`<line x1="${px}" y1="${py}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="10" stroke-linecap="round" opacity=".75"/>`+T(tx-60,ty+30+i*18,t,'ts').replace('class="t ts"',`class="t ts" style="fill:${c}"`);});
- b+=Ci(tx+260,ty,7,'bf');
- // parts list
- const parts=[['1','Shell, IS 2062 E250, 12 thk, rolled and welded'],['2','Castable lining 150 thk, 60% Al₂O₃, LC'],['3','Microporous backup 75 thk'],['4','Riding tyres 2 nos, forged, machined'],['5','Girth gear, split, cast steel, guarded'],['6','Pinion, gearbox and 5.5 kW motor on VFD'],['7','Trunnion rollers 4 nos, EN8 on spherical roller bearings'],['8','Thrust roller (not shown in section)'],['9','Burner ZA-111, HV-series, 150 kW class'],['10','Stationary rear hood with burner port, labyrinth seal'],['11','Mouth ring, cast heat-resisting steel'],['12','Door, refractory faced, pneumatic'],['13','Tilting frame, ISMC 200 box'],['14','Front pivot, 2 nos, Ø90 pin, bronze bush'],['15','Hydraulic cylinders 2 nos, Ø100 × 1000, counterbalance valves'],['16','Base frame, grouted on RCC foundation'],['17','Tap lip, replaceable castable pre-shape']];
- b+=T(60,780,'Parts list','ts tb');parts.forEach((p,i)=>{const c=i<9?0:1,r=c?i-9:i;b+=Ci(72+c*470,798+r*20,8)+T(72+c*470,802+r*20,p[0],'ts tc')+T(88+c*470,803+r*20,p[1],'ts');});
- return sheetSVG(W,H,'SH-ZAR-07','Hot ash separator, sections','ZA-110 drum, lining, drive and tilt','1:20 (A3)',b);}
-/* ============ MASS BALANCE ============ */
-const IN=Object.freeze({zn:100,ash:12,met:65,hot:75,scr:70,conc:85,rem:92,days:26,batch:400,mid:15,dust:1.5,fuel:'NG',burn:90,cyc:30,pZn:280,pFine:40,pAsh:0,pGas:55,pLpg:90,pPow:9,lab:60000,capex:0});
-let MB={...IN};
-const fmt=(v,d=1)=>isFinite(v)?Number(v).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d}):'-';
-const inr=v=>{if(!isFinite(v))return '-';const a=Math.abs(v);const s=v<0?'−':'';if(a>=1e7)return s+'₹ '+fmt(a/1e7,2)+' cr';if(a>=1e5)return s+'₹ '+fmt(a/1e5,2)+' lakh';return s+'₹ '+fmt(a,0);};
-function calc(p){const A=p.zn*p.ash/100,Am=A*p.met/100,T2=Am*p.hot/100,R=A-T2,Rm=Am-T2,Om=Rm*p.scr/100,O=Om/(p.conc/100),S8=Om*p.rem/100,D=O-S8,F=R-O+D,Dust=A*p.dust/100;
- const S10=T2+S8,batches=A*1000/p.days/p.batch;const opH=p.days*16;
- const ncv=p.fuel==='NG'?9.9:12.8;const fuelPerBatch=p.burn*p.cyc/60/ncv;const fuelM=fuelPerBatch*A*1000/p.batch;const fuelCost=fuelM*(p.fuel==='NG'?p.pGas:p.pLpg);
- const kwh=opH*24+opH*15+(R/0.6)*31.4+O*125;const powCost=kwh*p.pPow;
- const val=S10*1000*p.pZn,fines=F*1000*p.pFine,ashForgone=A*1000*p.pAsh;const net=val+fines-ashForgone-fuelCost-powCost-p.lab;
- return {A,Am,T2,R,Rm,Om,O,S8,D,F,Dust,S10,batches,recMet:S10/Am*100,recAsh:S10/A*100,util:batches/5*100,fuelPerBatch,fuelM,fuelCost,kwh,powCost,val,fines,ashForgone,net,pay:p.capex>0&&net>0?p.capex/net:NaN,finesMet:(Rm-Om)/F*100};}
-function streams(p,c){return [
- ["1","Hot ash from kettle","Solid, 400–450 °C",c.A,c.Am],["2","Liquid zinc tapped","Liquid, 480–520 °C",c.T2,c.T2],["3","Hot residue to pans","Solid, 500 °C",c.R,c.Rm],
- ["4","Mill product to screen","Solid, < 5 mm, ambient",c.R*(1+p.mid/100),c.Rm*(1+p.mid/100)],["5","Oversize concentrate","Solid, > 0.85 mm",c.O,c.Om],["6","Middlings (circulating)","Solid, 0.25–0.85 mm",c.R*p.mid/100,NaN],
- ["7","Fines to authorised recycler","Solid, < 0.25 mm, FIBC",c.F,c.Rm-c.Om],["8","Remelt metal to moulds","Liquid, 470–500 °C",c.S8,c.S8],["9","Remelt dross (to stream 7)","Solid",c.D,NaN],
- ["10","Zinc ingots back to kettle","Solid, 25 kg ingots",c.S10,c.S10],["11","Fume to bag filter","Gas, ≤ 130 °C, 12,000 m³/h",NaN,NaN],["12","Bag filter dust (in stream 7)","Solid, fine",c.Dust,NaN],
- ["13","Scrubber bleed to ETP","Liquid, ≈ 0.5 m³/day",NaN,NaN],["14","Clean gas to stack","Gas, ≈ 40 °C, saturated",NaN,NaN]];}
-function streamTable(p,c){return `<div class="tw"><table><thead><tr><th>Stream</th><th>Description</th><th>Phase / condition</th><th class="n">Mass t/month</th><th class="n">kg/day</th><th class="n">Metallic Zn t/month</th></tr></thead><tbody>${
- streams(p,c).map(s=>`<tr><td class="tag">S${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td><td class="n">${isNaN(s[3])?'-':fmt(s[3],2)}</td><td class="n">${isNaN(s[3])?'-':fmt(s[3]*1000/p.days,0)}</td><td class="n">${isNaN(s[4])?'-':fmt(s[4],2)}</td></tr>`).join('')
- }<tr class="tot"><td></td><td>Check: stream 1 = streams 10 + 7</td><td></td><td class="n">${fmt(c.A,2)} = ${fmt(c.S10+c.F,2)}</td><td></td><td></td></tr></tbody></table></div>`;}
-
-/* ============ DOCUMENT RENDERERS ============ */
+/* V92 (owner, 6 Dec 2026): the drawing set, design basis, equipment datasheets, mass balance, PLC I/O, control philosophy,
+   utilities, erection, safety and register were taken out of this page and given to SHIVAS */
 const $=id=>document.getElementById(id);
-function dwgTab(id,title,no,lede,svgs,extra){
- $(id).innerHTML=`<div class="docno">${no}</div><h2>${title}</h2><p class="lede">${lede}</p>
- <div class="dwg-bar">${svgs.length>1?svgs.map((s,i)=>`<button class="btn ${i?'':'p'}" data-sh="${i}">${s[0]}</button>`).join(''):''}<span class="sp"></span><button class="btn" data-z="-">Zoom out</button><button class="btn" data-z="+">Zoom in</button><button class="btn" data-z="0">Fit</button></div>
- <div class="sheet-wrap"><div class="sheet" style="width:100%">${svgs[0][1]()}</div></div>${extra||''}`;
- const sh=$(id).querySelector('.sheet');let z=1;
- const fit=()=>{sh.style.width=(z*100)+'%';};
- $(id).querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{z=b.dataset.z==='0'?1:Math.max(.6,Math.min(4,z*(b.dataset.z==='+'?1.35:1/1.35)));fit();});
- $(id).querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('[data-sh]').forEach(x=>x.classList.toggle('p',x===b));sh.innerHTML=svgs[+b.dataset.sh][1]();});}
-
-function renderBasis(){const rows=[
- ["Feed","Zinc ash (skimmings) from the HDG kettle: zinc oxide, entrained metallic zinc, chloride flux residues. Lumps up to 150 mm, charged hot at 400–450 °C direct from the kettle, or cold."],
- ["Reference plant","100 t/month zinc consumption, 12% ash generation, 65% metallic zinc in ash. All figures are parametric in SH-ZAR-D03."],
- ["Design capacity","Hot ash separator 2.0 t/day on 2 shifts (5 × 400 kg batches); up to 3.2 t/day on 3 shifts. Covers plants up to ≈ 430 t/month zinc at 12% ash on 2 shifts. Cold circuit 0.5–0.8 t/h. For smaller plants the same drum runs fewer batches, or a 250 kg drum can be offered."],
- ["Primary product","Zinc ingots 25 kg, ≥ 98.5% Zn, returned to the kettle. Fe and Pb checked per batch before return."],
- ["By-product","Fines < 0.25 mm, ZnO / ZnCl₂ rich, bagged in 1 t FIBCs for authorised recyclers. Target metallic zinc in fines < 8%."],
- ["Recovery targets","Hot stage 60–80% of metallic zinc in ash; overall 85–92% of metallic zinc with cold circuit and remelt."],
- ["Fuel","Natural gas 300 mbar or LPG via vaporiser. Burner 150 kW class, direct spark ignition."],
- ["Power","415 V ± 10%, 3-phase, 50 Hz. Connected load ≈ 280 kW including 160 kW induction furnace."],
- ["Compressed air","6 bar, dry (+3 °C PDP), ≈ 0.4 Nm³/min average."],
- ["Water","DM water closed loop for induction coil; raw water make-up ≈ 1 m³/day for scrubber and cooling tower. Scrubber bleed to existing ETP."],
- ["Emission design targets","Particulate < 30 mg/Nm³, HCl < 20 mg/Nm³ at stack. Final limits per SPCB consent, whichever is stricter."],
- ["Work area","Hood capture ≥ 0.5 m/s face, ≥ 1.0 m/s at the tap. Noise ≤ 85 dB(A) at 1 m."],
- ["Site","Covered bay 39.0 × 14.4 m, column grid 6.5 m, eaves +10.0 m, 5 t EOT crane. Stack outside the building."],
- ["Operation","2 shifts, 26 days/month (adjustable). One operator for the hot stage, one shared for cold circuit and remelt."],
- ["Codes and practice","IS 800 structural steel, IS 2062 plates, IS 2825 air receiver, EN 746-2 / NFPA 86 combustion safety practice, IEC 61439 panels, IS 3043 earthing."]];
- $('t-basis').innerHTML=`<div class="docno">SH-ZAR-D01</div><h2>Design basis</h2><p class="lede">What the plant is designed to take in, produce and emit. Sizes follow this basis; any change in ash tonnage or fuel is re-checked in the mass balance.</p>
- <div class="tw"><table><tbody>${rows.map(r=>`<tr><th style="width:190px;white-space:normal">${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>
- <h3>Process concept</h3>
- <div class="grid2">
-  <div class="box"><h4>Stage 0: cut ash at source</h4><ul class="il"><li>Flux in specification: correct ZnCl₂:NH₄Cl ratio, low iron, controlled concentration.</li><li>Work fully dried and preheated before dipping.</li><li>Skim once, just before dipping, and rake thin so metal drains back before lifting.</li><li>Lidded skips keep hot ash from oxidising further on the way to the separator.</li></ul></div>
-  <div class="box"><h4>Stage 1: hot ash separation</h4><ul class="il"><li>Tilting rotary drum at 500–540 °C tumbles the ash so oxide skins break and free zinc coalesces.</li><li>Zinc pools, then is tapped at +12° into preheated moulds.</li><li>Residue discharged at +40° into cooling pans.</li></ul></div>
-  <div class="box"><h4>Stage 2: cold residue circuit</h4><ul class="il"><li>Dry ball mill: brittle oxide goes to powder, malleable zinc flattens to flakes.</li><li>Two-deck screen: oversize is metallic concentrate, fines are the oxide product, middlings recycle.</li></ul></div>
-  <div class="box"><h4>Stage 3 and 4: remelt, fume control</h4><ul class="il"><li>Coreless induction furnace melts concentrate with minimum oxidation; ingots back to kettle.</li><li>All hot and dusty points hooded to one header, bag filter, PP/FRP scrubber, ID fan, stack.</li></ul></div>
- </div>
- <h3>Scope split</h3><div class="tw"><table><thead><tr><th>Item</th><th>SHIVAS</th><th>Client</th></tr></thead><tbody>
- ${[["Equipment ZA-101 to ZA-192, design, supply, erection","✓",""],["Scrubber, tank, dosing (SHIVAS Reinplast)","✓",""],["Burner and gas train","✓ (Bloom / Eclipse make)",""],["Induction furnace and MF panel","✓ (bought out)",""],["Civil foundations, pits, floor, trenches","Drawings and loads","✓"],["Building, crane","","✓ (existing or by client)"],["Gas, power, water, air up to battery limit","","✓"],["SPCB consent amendment, HOWM authorisation","Technical data","✓"],["Commissioning, training, trial batches","✓","Operators, ash"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`;}
-
-function renderEq(){const gs=Object.keys(GROUPS);
- $('t-eq').innerHTML=`<div class="docno">SH-ZAR-D02</div><h2>Equipment list and datasheets</h2><p class="lede">${EQ.length-1} equipment items. Tap any line to open its datasheet. Sizes are the design basis; the quotation governs final sizes.</p>
- <div class="row"><input type="search" id="eqQ" placeholder="Filter by tag or name" aria-label="Filter datasheets" style="flex:1;max-width:360px"><button class="btn" id="eqOpen">Open all</button><button class="btn" id="eqClose">Close all</button></div>
- <div id="eqBody">${gs.map(g=>{const list=EQ.filter(e=>e.g===g);if(!list.length)return '';return `<h3>${GROUPS[g]}</h3>`+list.map(e=>`<details class="ds" id="ds-${e.tag}" data-s="${(e.tag+' '+e.name).toLowerCase()}"><summary><span class="tag">${e.tag}</span><span>${e.name}</span><span class="q">${e.qty}</span></summary>
-  <div class="tw"><table><tbody>${e.specs.map(s=>`<tr><th style="width:38%;white-space:normal;position:static">${s[0]}</th><td>${s[1]}</td></tr>`).join('')}</tbody></table></div>${e.note?`<p>${e.note}</p>`:''}
-  <p><button class="btn" data-v3="${e.tag}">Show in 3D</button></p></details>`).join('');}).join('')}</div>`;
- $('eqQ').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#eqBody details').forEach(d=>d.style.display=d.dataset.s.includes(q)?'':'none');};
- $('eqOpen').onclick=()=>document.querySelectorAll('#eqBody details').forEach(d=>d.open=true);$('eqClose').onclick=()=>document.querySelectorAll('#eqBody details').forEach(d=>d.open=false);
- document.querySelectorAll('[data-v3]').forEach(b=>b.onclick=()=>{showTab('t-3d');setTimeout(()=>VW.select&&VW.select(b.dataset.v3,true),60);});}
-
-function renderMB(){
- const f=[["hd","Plant"],["zn","Zinc consumption","t/month"],["ash","Ash generation","% of zinc"],["met","Metallic zinc in ash","%"],["days","Working days","per month"],["batch","Batch size","kg"],
-  ["hd","Recovery"],["hot","Hot stage recovery","% of metallic"],["scr","Screen recovery","% of residual metallic"],["conc","Oversize grade","% Zn"],["rem","Remelt yield","%"],["mid","Middlings circulating","% of residue"],["dust","Bag filter dust","% of ash"],
-  ["hd","Energy"],["fuel","Fuel","NG / LPG"],["burn","Average burner firing","kW"],["cyc","Batch cycle","min"],
-  ["hd","Rates (enter current)"],["pZn","Zinc price","₹/kg"],["pFine","Fines realisation","₹/kg"],["pAsh","Ash sale price today","₹/kg"],["pGas","Natural gas","₹/Sm³"],["pLpg","LPG","₹/kg"],["pPow","Power","₹/kWh"],["lab","Operators and upkeep","₹/month"],["capex","Plant cost (for payback)","₹"]];
- $('t-mb').innerHTML=`<div class="docno">SH-ZAR-D03</div><h2>Mass balance and benefit calculator</h2><p class="lede">Change any input. The stream table here, the PFD stream table and the utilities sheet update together.</p>
- <div class="calc"><div class="panel"><div class="inp">${f.map(x=>x[0]==='hd'?`<div class="hd">${x[1]}</div>`:x[0]==='fuel'?`<label for="i-fuel">${x[1]}</label><select id="i-fuel"><option value="NG">Natural gas</option><option value="LPG">LPG</option></select>`
-  :`<label for="i-${x[0]}">${x[1]} <span style="color:var(--muted);font-size:12px">${x[2]}</span></label><input type="number" id="i-${x[0]}" value="${MB[x[0]]}" step="any" inputmode="decimal">`).join('')}</div>
-  <div class="row" style="margin-top:10px"><button class="btn" id="mbReset">Reset to design basis</button></div></div>
-  <div><div class="kpis" id="kpis"></div><div id="mbWarn"></div><div class="bars" id="bars"></div><h3>Stream table</h3><div id="mbStreams"></div><h3>Monthly benefit</h3><div id="mbMoney"></div></div></div>`;
- f.forEach(x=>{if(x[0]==='hd')return;const el=$('i-'+x[0]);el.addEventListener('input',()=>{MB[x[0]]=x[0]==='fuel'?el.value:(parseFloat(el.value)||0);updateMB();});});
- $('mbReset').onclick=()=>{MB={...IN};f.forEach(x=>{if(x[0]!=='hd')$('i-'+x[0]).value=MB[x[0]];});updateMB();};updateMB();}
-function updateMB(){const p=MB,c=calc(p);
- $('kpis').innerHTML=`<div class="kpi"><small>Zinc back to kettle</small><strong>${fmt(c.S10,2)} t</strong><em>per month, ${fmt(c.S10*1000/p.days,0)} kg/day</em></div>
- <div class="kpi"><small>Recovery of metallic zinc</small><strong>${fmt(c.recMet,1)}%</strong><em>${fmt(c.recAsh,1)}% of ash mass</em></div>
- <div class="kpi b"><small>Batches per day</small><strong>${fmt(c.batches,1)}</strong><em>${fmt(c.util,0)}% of 2-shift design</em></div>
- <div class="kpi a"><small>Net benefit</small><strong>${inr(c.net)}</strong><em>per month${isFinite(c.pay)?', payback '+fmt(c.pay,1)+' months':''}</em></div>`;
- let w='';if(c.util>100)w+=`<div class="warn">Ash load needs ${fmt(c.batches,1)} batches/day, above the 5-batch two-shift design. Run a third shift (up to 8 batches) or specify a 600 kg drum.</div>`;
- if(c.util>160)w+=`<div class="warn">Load exceeds three-shift capacity. Two separators or a larger drum are needed.</div>`;
- if(p.pAsh===0)w+=`<div class="warn">Ash sale price is zero. If your ash is sold today, enter its price so the benefit is net of that income.</div>`;
- if(c.finesMet>12)w+=`<div class="warn">Metallic zinc in fines is ${fmt(c.finesMet,1)}%, above the 8% target. Check mill residence time and screen aperture.</div>`;
- $('mbWarn').innerHTML=w;
- const tot=c.A;const bar=(n,v,col)=>`<div class="b"><span>${n}</span><div class="t"><i style="width:${Math.max(0,Math.min(100,v/tot*100))}%;background:${col}"></i></div><span style="text-align:right">${fmt(v,2)} t</span></div>`;
- $('bars').innerHTML=bar('Ash in',c.A,'#6d665c')+bar('Hot stage zinc (S2)',c.T2,'#0E7C86')+bar('Remelt zinc (S8)',c.S8,'#14A3AF')+bar('Fines out (S7)',c.F,'#E39B2D');
- $('mbStreams').innerHTML=streamTable(p,c);
- $('mbMoney').innerHTML=`<div class="tw"><table><tbody>
- <tr><td>Zinc recovered, ${fmt(c.S10,2)} t × ₹ ${fmt(p.pZn,0)}/kg</td><td class="n">${inr(c.val)}</td></tr>
- <tr><td>Fines sold, ${fmt(c.F,2)} t × ₹ ${fmt(p.pFine,0)}/kg</td><td class="n">${inr(c.fines)}</td></tr>
- <tr><td>Less ash income forgone, ${fmt(c.A,2)} t × ₹ ${fmt(p.pAsh,0)}/kg</td><td class="n">${inr(-c.ashForgone)}</td></tr>
- <tr><td>Less fuel, ${fmt(c.fuelM,0)} ${p.fuel==='NG'?'Sm³':'kg LPG'} (${fmt(c.fuelPerBatch,1)} per batch)</td><td class="n">${inr(-c.fuelCost)}</td></tr>
- <tr><td>Less power, ${fmt(c.kwh,0)} kWh</td><td class="n">${inr(-c.powCost)}</td></tr>
- <tr><td>Less operators and upkeep</td><td class="n">${inr(-p.lab)}</td></tr>
- <tr class="tot"><td>Net monthly benefit</td><td class="n">${inr(c.net)}</td></tr></tbody></table></div>
- <p style="font-size:13px;color:var(--muted)">Benefit figures use the rates you enter. They are not a price for the plant.</p>`;
- const ps=$('pfdStreams');if(ps)ps.innerHTML=streamTable(p,c);const u=$('utilGas');if(u)renderUt();}
-
-function renderIO(){const cnt={DI:0,DO:0,AI:0,AO:0};INST.forEach(i=>{if(i[4]==='-')return;i[4].split(',').forEach(x=>{const [k,n]=x.split(':');cnt[k]+=+n;});});
- const tot=Object.values(cnt).reduce((a,b)=>a+b,0);
- $('t-io').innerHTML=`<div class="docno">SH-ZAR-D04</div><h2>Instrument index and PLC I/O</h2><p class="lede">${INST.length} tagged items across P&IDs 03A and 03B plus the cold circuit and remelt. I/O includes 20% spare in the PLC sizing below.</p>
- <div class="kpis">${Object.entries(cnt).map(([k,v])=>`<div class="kpi"><small>${k}</small><strong>${v}</strong><em>+20% spare: ${Math.ceil(v*1.2)}</em></div>`).join('')}<div class="kpi a"><small>Total I/O</small><strong>${tot}</strong><em>PLC sized for ${Math.ceil(tot*1.2)}</em></div></div>
- <div class="row" style="margin-top:10px"><input type="search" id="ioQ" placeholder="Filter by tag, service or equipment" aria-label="Filter instruments" style="flex:1;max-width:380px"><select id="ioS"><option value="">All sheets</option><option>03A</option><option>03B</option><option>SLD</option></select></div>
- <div class="tw"><table id="ioT"><thead><tr><th>Tag</th><th>Service</th><th>Type</th><th>Range / setting</th><th>I/O</th><th>Sheet</th><th>Equipment</th></tr></thead><tbody>${INST.map(i=>`<tr data-s="${(i.join(' ')).toLowerCase()}" data-sh="${i[5]}"><td class="tag">${i[0]}</td><td>${i[1]}</td><td>${i[2]}</td><td>${i[3]}</td><td>${i[4]}</td><td>${i[5]}</td><td>${i[6]}</td></tr>`).join('')}</tbody></table></div>
- <h3>Control system architecture</h3><div class="grid2">
- <div class="box"><h4>PLC and HMI</h4><ul class="il"><li>PLC with Ethernet, remote I/O drop at the fume end (bag filter, scrubber, fan).</li><li>15" operator panel at the separator; SCADA PC in ZA-190 with batch reports.</li><li>Batch log per charge: ash weight, zinc tapped, residue, gas used, cycle time, recovery %.</li></ul></div>
- <div class="box"><h4>Safety layer, independent of PLC</h4><ul class="il"><li>BCU-111 flame safeguard with its own safety times.</li><li>Hard-wired chain: gas pressure switches, air proving, TSHH-101, E-stop, fan run.</li><li>Door and tipper guards on a dual-channel safety relay.</li></ul></div></div>`;
- const fl=()=>{const q=$('ioQ').value.toLowerCase(),s=$('ioS').value;document.querySelectorAll('#ioT tbody tr').forEach(r=>r.style.display=(r.dataset.s.includes(q)&&(!s||r.dataset.sh===s))?'':'none');};$('ioQ').oninput=fl;$('ioS').onchange=fl;}
-
-function renderCP(){const steps=[
- ["Pre-start permissives","ID fan running with PT-184 header suction proven. Bag filter ΔP normal. Hydraulic pack healthy. Drum at home (ZSL-110). Door closed (ZSC-115). Gas pressure between PSL-101 and PSH-101. E-stop chain healthy."],
- ["Pre-purge","Blower starts, FV-112 driven to high fire, PDS-112 proves air. Purge at least 4 volume changes of drum and hood, minimum 60 s."],
- ["Ignition","FV-112 to low fire. BCU opens XV-103 and fires IGN-111 (direct spark). UV flame proven within 3 s safety time, then XV-101A/B open. Failure locks out; manual reset at BCU."],
- ["Heat-up and idle","TIC-101 holds 500–520 °C on FV-112 with ratio regulator following. Drum idles at 2 rpm to spread heat through the lining."],
- ["Charge","Operator requests charge. Burner forced to low fire, door opens, hood branch damper full open. Tipper enabled only with drum at home and door open; light curtain healthy. 400 kg charged, WT-192 weight logged."],
- ["Separation","Door closes. SIC-110 ramps to 8–12 rpm. 12–18 min at 500–540 °C. Optional separation flux dose per trial results, added through the door at low fire."],
- ["Settle","Rotation stops for about 2 min so liquid zinc pools. SSL-110 must confirm zero speed before tilt is enabled."],
- ["Tap","Launder in position (ZS-121) and at temperature (TT-121 > 150 °C). Mould in position (ZS-120). Tilt to +12° (ZSH-110). Carousel indexes on time. Tilt returns to home."],
- ["Discharge","Launder swung clear, pan under mouth (ZS-130). Door opens, tilt to +40° with 4 rpm rotation. ZSHH-110 at +45° is a hard stop. Return to home."],
- ["Next batch or hold","Door closed, burner low fire. Pan traverses under ZA-131 to cool 45–60 min before tipping into ZA-140."]];
- const trips=[["Flame failure (BCU)","Gas valves close, lockout, alarm","Manual BCU reset"],["PSL-101 / PSH-101","Burner trip","Auto after healthy + reset"],["PDS-112 air not proven","Burner trip","Reset"],["TSHH-101 drum > 600 °C","Burner trip, rotation continues","Manual reset at panel"],["ID fan trip or header suction low 10 s","Burner and induction trip, door forced closed","Reset after fan proven"],["TT-181 > 150 °C","TV-181 full open, alarm","Auto"],["TT-181 > 170 °C","Burner and induction trip, fan keeps running","Reset"],["FIT-187 low 60 s","Alarm; 5 min: new charges and melts held","Auto"],["AIT-186 pH < 6.5","Alarm, dosing to max","Auto"],["Hydraulic LSL-114 / TSH-114","Tilt inhibited at current position (load held by check valves)","Reset"],["FSL-171 / TSH-171","Induction MF power trip","Reset"],["E-stop","All drives and burner stop, hydraulics hold, fan runs","Reset at MCC"]];
- $('t-cp').innerHTML=`<div class="docno">SH-ZAR-D05</div><h2>Control philosophy</h2><p class="lede">How the plant runs, step by step, and what stops it. The same batch sequence plays in the 3D model under "Run batch".</p>
- <h3>Hot ash batch sequence (ZA-110)</h3><ol class="seq">${steps.map(s=>`<li><b>${s[0]}</b><p>${s[1]}</p></li>`).join('')}</ol>
- <h3>Trips and alarms</h3><div class="tw"><table><thead><tr><th>Initiator</th><th>Action</th><th>Reset</th></tr></thead><tbody>${trips.map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join('')}</tbody></table></div>
- <h3>Fume and scrubber control</h3><ul class="il"><li>PIC-184 trims fan speed to hold header suction; set point fixed at commissioning so the tap face gives ≥ 1.0 m/s.</li><li>TIC-181 opens dilution air to keep bag filter inlet ≤ 130 °C.</li><li>UC-182 cleans on ΔP between 90 and 130 mmWC, with a timed backup cycle.</li><li>AIC-186 doses NaOH for pH 8.0; CIT-186 opens XV-186 bleed at high conductivity; LV-186 tops up on level.</li><li>Fan starts first and stops last, with a 15 min run-on after the last hot operation.</li></ul>
- <h3>Cold circuit</h3><ul class="il"><li>Start against the flow: screen, screw, mill, elevator, feeder. Stop with the flow, with a 5 min mill run-out.</li><li>Any downstream trip stops everything upstream. SSL-141 zero speed stops the feeder.</li><li>Mill motor current II-150 trends load; low current warns of an empty mill, high current of overload.</li></ul>
- <h3>Induction remelt</h3><ul class="il"><li>MF power enabled only with cooling water flow and temperature healthy and ZA-174 hood extraction running.</li><li>Charge concentrate dry. Melt at 470–500 °C (TT-170). Skim dross to the fines drum.</li></ul>`;}
-
-function renderUt(){const tot=LOADS.reduce((s,l)=>s+l[3],0);const c=calc(MB);
- $('t-ut').innerHTML=`<div class="docno">SH-ZAR-D06</div><h2>Utilities and electrical loads</h2><p class="lede">Connected load ${fmt(tot,1)} kW. Fuel and energy figures follow the current mass balance inputs.</p>
- <div class="kpis"><div class="kpi"><small>Connected load</small><strong>${fmt(tot,0)} kW</strong><em>max demand ≈ ${fmt(tot*.65,0)} kW</em></div><div class="kpi a" id="utilGas"><small>Fuel per month</small><strong>${fmt(c.fuelM,0)} ${MB.fuel==='NG'?'Sm³':'kg'}</strong><em>${MB.fuel==='NG'?'natural gas':'LPG'}, ${fmt(c.fuelPerBatch,1)} per batch</em></div><div class="kpi b"><small>Power per month</small><strong>${fmt(c.kwh,0)} kWh</strong><em>estimated</em></div><div class="kpi"><small>Burner maximum</small><strong>150 kW</strong><em>${fmt(150/9.9,1)} Sm³/h NG, ${fmt(150/12.8,1)} kg/h LPG</em></div></div>
- <h3>Motor and feeder list</h3><div class="tw"><table><thead><tr><th>Feeder</th><th>Tag</th><th>Service</th><th class="n">kW</th><th>Starter</th></tr></thead><tbody>${LOADS.map(l=>`<tr><td>${l[0]}</td><td class="tag">${l[1]}</td><td>${l[2]}</td><td class="n">${fmt(l[3],2)}</td><td>${l[4]}</td></tr>`).join('')}<tr class="tot"><td></td><td></td><td>Total connected</td><td class="n">${fmt(tot,2)}</td><td></td></tr></tbody></table></div>
- <h3>Other utilities</h3><div class="tw"><table><thead><tr><th>Utility</th><th>Condition</th><th>Consumption</th><th>User</th></tr></thead><tbody>
- <tr><td>Compressed air</td><td>6 bar, dry, +3 °C PDP</td><td>≈ 0.4 Nm³/min average</td><td>ZA-182 pulse, ZA-115 door, instruments</td></tr>
- <tr><td>DM water</td><td>Closed loop</td><td>≈ 3 m³ fill, 60 kW rejection</td><td>ZA-170 coil via ZA-171</td></tr>
- <tr><td>Raw water</td><td>2 bar</td><td>≈ 1 m³/day</td><td>ZA-186 make-up, ZA-171 evaporation</td></tr>
- <tr><td>Caustic soda</td><td>30% NaOH</td><td>≈ 5–15 kg/day, depends on chloride load</td><td>ZA-188</td></tr>
- <tr><td>Effluent</td><td>Scrubber bleed, pH 7–9</td><td>≈ 0.5 m³/day</td><td>To existing ETP</td></tr>
- <tr><td>Grinding media</td><td>Forged balls 40–80 mm</td><td>Top-up ≈ 0.3–0.5 kg/t milled</td><td>ZA-150</td></tr>
- <tr><td>Filter bags</td><td>PPS + PTFE membrane</td><td>Set life 18–24 months</td><td>ZA-182</td></tr>
- <tr><td>Refractory</td><td>Castable repair</td><td>Mouth ring and tap lip, 6–12 months</td><td>ZA-110</td></tr></tbody></table></div>`;}
-
-function renderER(){const er=[["Civil handover","Foundations for ZA-110, ZA-150, ZA-182, ZA-183, ZA-184, ZA-185 checked for level and bolt positions; grout pockets clean; hopper pit for ZA-140 ready."],
- ["Base frames","Set ZA-110 base frame and pivots; level to 0.5 mm/m; align pivot bores on one axis."],["Tilt frame and rollers","Place tilt frame; set trunnion rollers to the tyre skew; install thrust roller."],
- ["Drum","Lift drum with EOT crane onto rollers; check tyre run-out and axial float; fit girth gear and pinion, set backlash and root clearance, then fit guard."],
- ["Refractory","Weld V-anchors, fix microporous backup, cast lining in sections; cure and dry-out per supplier schedule before first zinc."],
- ["Hydraulics and burner","Install cylinders and power pack; flush lines to NAS 8. Mount burner, gas train, blower; pressure test gas train at 1.5 × working pressure, leak test with soap solution."],
- ["Cold circuit","Mill on foundations, align gearbox and motor; charge balls last. Elevator, feed bin, screw, screen, bins, FIBC station."],
- ["Remelt","Induction furnace, MF panel, cooling tower and DM loop; pressure test coil circuit."],
- ["Fume train","Duct supports, header, branches, arrestor; bag filter casing, bags last after hot work ends; scrubber, tank, pumps, fan on inertia base; stack with platform."],
- ["Electrical and controls","MCC, cables, earthing, PLC, field instruments; loop check every I/O from field to HMI."]];
- const cm=["Earthing resistance recorded, below 1 Ω for drum frame","Insulation resistance of all motors recorded","Rotation direction of every motor checked uncoupled","Gas train leak test passed and signed","BCU safety time and flame failure trip proven","PSL, PSH, PDS and TSHH trips proven by simulation","E-stop chain proven from each station","Door interlock and tipper light curtain proven","Hydraulic hold on power loss proven at +12° and +40°","Tilt limit switches ZSL, ZSH, ZSHH set and proven","Refractory dry-out completed per curve","ID fan balanced, vibration below 4.5 mm/s","Hood face velocities measured and dampers locked","TIC-181 dilution control tuned, 170 °C trip proven","Bag filter pulse sequence and ΔP control checked","Scrubber pH loop tuned, bleed and make-up proven","Induction cooling water trips proven","Ingot moulds and launder preheat procedure trained","Trial batch 1: cold ash, 200 kg, rotation and tap only","Trial batches 2–5: hot ash, 400 kg, recovery logged","Mill and screen run on residue; fines assay taken","Stack monitoring done by accredited lab","Operator training record signed","As-built drawings and O&M manual handed over"];
- let done={};try{done=JSON.parse(localStorage.getItem('zar-cl')||'{}');}catch(e){}
- $('t-er').innerHTML=`<div class="docno">SH-ZAR-D07</div><h2>Erection and commissioning</h2><p class="lede">Erection runs in this order. The checklist below is ticked at site; ticks are kept on this device.</p>
- <h3>Erection sequence</h3><ol class="seq">${er.map(s=>`<li><b>${s[0]}</b><p>${s[1]}</p></li>`).join('')}</ol>
- <h3>Commissioning checklist <span class="prog" id="clP"></span></h3><div class="cl" id="cl">${cm.map((c,i)=>`<label class="${done[i]?'done':''}"><input type="checkbox" data-i="${i}" ${done[i]?'checked':''}><span>${c}</span></label>`).join('')}</div>
- <div class="row"><button class="btn" id="clReset">Clear ticks</button></div>`;
- const prog=()=>{const n=Object.values(done).filter(Boolean).length;$('clP').textContent=`${n} of ${cm.length} done`;};prog();
- document.querySelectorAll('#cl input').forEach(i=>i.onchange=()=>{done[i.dataset.i]=i.checked;i.parentElement.classList.toggle('done',i.checked);try{localStorage.setItem('zar-cl',JSON.stringify(done));}catch(e){}prog();});
- $('clReset').onclick=()=>{done={};try{localStorage.removeItem('zar-cl');}catch(e){}renderER();};}
-
-function renderSF(){const hz=[["Tapping / moulds","Moisture in mould or launder","Steam explosion, molten metal ejection","Moulds preheated > 150 °C and stored dry; TT-121 permissive; face shields and aluminised aprons"],
- ["Drum charging","Wet or frozen ash, tools","Violent reaction in drum","Ash kept dry and covered; no water hoses in hot bay; charge only at low fire"],
- ["Combustion","Gas leak, failed ignition","Fire, explosion in drum","Double SSOV with POC, pre-purge, BCU with UV, pressure switches, gas detector near skid"],
- ["Fume","Hood capture loss","Zinc oxide fume (metal fume fever), chloride fume","Header suction control, fan trips hot processes, face velocity checked monthly"],
- ["Fines and dust","Metallic zinc powder wet or in acid","Hydrogen release, fire","FIBCs stored dry, away from acid pickling; Class D powder or dry sand at station; no water on zinc fines"],
- ["Tilt","Hydraulic hose failure","Uncontrolled drum movement","Counterbalance and pilot check valves on both cylinders; burst-rated hoses; exclusion zone behind drum"],
- ["Rotating equipment","Contact with gears, rollers, couplings","Entanglement","Fixed guards, interlocked access gates, LOTO procedure"],
- ["Bag filter","Hot sparks","Bag fire","Spark arrestor ZA-181, dilution control, temperature trips, no hot work with bags fitted"],
- ["Scrubber","NaOH handling","Chemical burns","Closed dosing, bunded tank, eyewash and shower at ZA-188"]];
- $('t-sf').innerHTML=`<div class="docno">SH-ZAR-D08</div><h2>Safety and compliance</h2><p class="lede">Main hazards, their safeguards, and the permissions to check before the plant runs.</p>
- <h3>Hazard review (HAZOP-lite)</h3><div class="tw"><table><thead><tr><th>Area</th><th>Cause</th><th>Consequence</th><th>Safeguards</th></tr></thead><tbody>${hz.map(h=>`<tr><td>${h[0]}</td><td>${h[1]}</td><td>${h[2]}</td><td>${h[3]}</td></tr>`).join('')}</tbody></table></div>
- <h3>Personal protection</h3><ul class="il"><li>Hot bay: aluminised apron and gloves, face shield over safety glasses, safety boots, FR clothing.</li><li>Mill, screen, FIBC: P2/P3 half mask, hearing protection above 85 dB(A).</li><li>Scrubber and dosing: chemical goggles and gloves.</li></ul>
- <h3>Regulatory checklist (India)</h3><div class="warn">Confirm the exact requirements with your State Pollution Control Board before ordering. The points below are the usual items, not legal advice.</div>
- <ul class="il"><li>Zinc ash and skimmings are regulated under the Hazardous and Other Wastes (Management and Transboundary Movement) Rules, 2016. In-house processing is likely to need an amended authorisation for the generator's site.</li><li>Fines and bag filter dust go only to recyclers registered under those rules, with the transport manifest system.</li><li>The new stack and burner need an amendment to the Consent to Establish / Operate under the Air Act; stack height and monitoring per consent.</li><li>Scrubber bleed routed to the existing ETP within its consented capacity (Water Act).</li><li>Factory Act and state factory rules: hot work, material handling, dust exposure monitoring and medical surveillance for zinc fume.</li><li>Air receiver ZA-191 registered and tested as required under state rules.</li></ul>`;}
-
-function renderReg(){const d=[["SH-ZAR-00","Drawing and document register","t-reg"],["SH-ZAR-01","3D model, interactive","t-3d"],["SH-ZAR-02","Process flow diagram with stream table","t-pfd"],["SH-ZAR-03A","P&ID, separator and combustion","t-pid"],["SH-ZAR-03B","P&ID, fume and scrubber","t-pid"],["SH-ZAR-04","General arrangement, plan","t-ga"],["SH-ZAR-05","General arrangement, elevation","t-ga"],["SH-ZAR-06","Electrical single line diagram","t-sld"],["SH-ZAR-07","Hot ash separator, sections","t-sep"],["SH-ZAR-D01","Design basis","t-basis"],["SH-ZAR-D02","Equipment list and datasheets","t-eq"],["SH-ZAR-D03","Mass balance and benefit calculator","t-mb"],["SH-ZAR-D04","Instrument index and PLC I/O","t-io"],["SH-ZAR-D05","Control philosophy","t-cp"],["SH-ZAR-D06","Utilities and electrical loads","t-ut"],["SH-ZAR-D07","Erection sequence and commissioning checklist","t-er"],["SH-ZAR-D08","Safety review and compliance checklist","t-sf"]];
- $('t-reg').innerHTML=`<div class="docno">SH-ZAR-00</div><h2>Drawing and document register</h2><p class="lede">All issued at revision A for review on 29.09.2026.</p>
- <div class="tw"><table><thead><tr><th>Number</th><th>Title</th><th>Rev</th><th>Status</th><th></th></tr></thead><tbody>${d.map(r=>`<tr><td class="tag">${r[0]}</td><td>${r[1]}</td><td>A</td><td>For review</td><td><button class="btn" data-go="${r[2]}">Open</button></td></tr>`).join('')}</tbody></table></div>
- <h3>To follow at detail engineering</h3><ul class="il"><li>Civil foundation and load data drawings for each equipment item.</li><li>Duct and pipe isometrics, cable schedule, PLC program and HMI screens.</li><li>Vendor drawings: burner and gas train, induction furnace, ID fan, hydraulic pack.</li><li>Refractory installation and dry-out procedure; O&M manual.</li></ul>`;
- document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showTab(b.dataset.go));}
-
 /* ============ TABS & INIT ============ */
 const built={};
-function build(id){if(built[id])return;built[id]=1;
- if(id==='t-3d')initViewer();
- if(id==='t-basis')renderBasis();
- if(id==='t-pfd')dwgTab('t-pfd','Process flow diagram','SH-ZAR-02','Material and gas streams through the four stages. The stream table below follows the mass balance inputs.',[['SH-ZAR-02',pfdSVG]],'<h3>Stream table</h3><div id="pfdStreams"></div>');
- if(id==='t-pid')dwgTab('t-pid','Piping and instrumentation diagrams','SH-ZAR-03A / 03B','Two sheets. Instrument tags match the index in SH-ZAR-D04.',[['03A Separator and combustion',pid03A],['03B Fume and scrubber',pid03B]]);
- if(id==='t-ga')dwgTab('t-ga','General arrangement','SH-ZAR-04 / 05','Plan and elevation drawn from the same layout coordinates as the 3D model.',[['04 Plan',gaPlan],['05 Elevation',gaElev]]);
- if(id==='t-sep')dwgTab('t-sep','Hot ash separator, sections','SH-ZAR-07','Drum lining build-up, drive, support and tilt geometry.',[['SH-ZAR-07',sepDetail]]);
- if(id==='t-sld')dwgTab('t-sld','Electrical single line diagram','SH-ZAR-06','415 V MCC feeders with starter type and rating.',[['SH-ZAR-06',sld]]);
- if(id==='t-eq')renderEq();if(id==='t-mb')renderMB();if(id==='t-io')renderIO();if(id==='t-cp')renderCP();if(id==='t-ut')renderUt();if(id==='t-er')renderER();if(id==='t-sf')renderSF();if(id==='t-reg')renderReg();
- if(id==='t-pfd'){const c=calc(MB);$('pfdStreams').innerHTML=streamTable(MB,c);}}
+function build(id){if(built[id])return;built[id]=1;if(id==='t-3d')initViewer();}
 function showTab(id){if(!$(id))id='t-3d';build(id);document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id===id));
  document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.t===id;b.setAttribute('aria-selected',on);if(on)b.scrollIntoView({inline:'nearest',block:'nearest'});});
- if(id==='t-ut')renderUt();if(id==='t-3d'&&VW.resize)setTimeout(VW.resize,20);
+ if(id==='t-3d'&&VW.resize)setTimeout(VW.resize,20);
  try{history.replaceState(null,'','#'+id.slice(2));}catch(e){}}
 window.showTab=showTab;
 $('tabs').innerHTML=TABS.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="false"><small>${t[1]}</small><span>${t[2]}</span></button>`).join('');

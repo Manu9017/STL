@@ -304,4 +304,6 @@
     }
     n = 0; it.gallery.forEach(function (x) { if (L.assets[x] && L.assets[x].type === 'photo') n++; }); it.photos = n;
   }
+  /* 6 Dec 2026: the furnace callout was renamed "Burner control + UV per burner" (no bought-in makes on the site); it keeps its hover card */
+  s = L.segments || {}; if (s['xp:furnace:bcu-uv-per-burner'] && !s['xp:furnace:burner-control-uv-per-burner']) s['xp:furnace:burner-control-uv-per-burner'] = s['xp:furnace:bcu-uv-per-burner'];
 })();
