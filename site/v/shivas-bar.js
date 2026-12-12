@@ -19,7 +19,7 @@
   var D = me.dataset, NAME = D.name || document.title.replace(/\s*[·|].*$/, ''), PHONE = '919810920468';
   var base = me.src.replace(/v\/shivas-bar\.js.*$/, '');
   var MODELS = [            // in groups of like models (owner, 25 Nov 2026), most important first
-    ['Complete plants', [['hdg-plant', 'Hot-dip galvanizing plant'], ['spin-galvanizing', 'Spin galvanizing plant'], ['acid-room-2line', 'Enclosed acid room, two lines']]],
+    ['Complete plants', [['hdg-plant', 'Hot-dip galvanizing plant'], ['pickling-house', 'Wire rod pickling house'], ['spin-galvanizing', 'Spin galvanizing plant'], ['acid-room-2line', 'Enclosed acid room, two lines']]],
     ['Furnaces', [['hv-furnace', 'High-velocity furnace and four-position dryer'], ['electric-furnace', 'Electric kettle furnace']]],
     ['Acid regeneration and effluent', [['etp-zld-compact', 'ETP and ZLD, compact site'], ['etp-zld-spread', 'ETP and ZLD, open site'], ['arp-10', 'Acid regeneration plant ARP-10']]],
     ['Zinc recovery and dross removal', [['zinc-ash-plant', 'Zinc ash recovery plant'], ['zinc-ash-hoist', 'Zinc ash unit, hoist tilt'], ['zinc-ash-hydraulic', 'Zinc ash unit, hydraulic tilt'], ['dross-grab', 'Pneumatic dross grab']]]
