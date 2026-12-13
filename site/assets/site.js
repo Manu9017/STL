@@ -130,9 +130,6 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', calcs); else calcs();
 
-  // short forms: the full form on hover or tap, from one list (assets/abbr.js; owner, 13 Dec 2026)
-  if (ME && !window.SHIVAS_ABBR) { var ab = document.createElement('script'); ab.src = ME.replace(/site\.js(\?.*)?$/, '') + 'abbr.js'; document.head.appendChild(ab); }
-
   // settings, then the visitor log (it does nothing until assets/config.js is filled in)
   if (ME && !window.SHIVAS_TRACK) {
     var base = ME.replace(/site\.js(\?.*)?$/, ''), c = document.createElement('script');

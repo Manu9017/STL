@@ -383,19 +383,6 @@ def main():
             warnings.append("related articles out of date: run python3 tools/build_related.py")
         except Exception as e:
             warnings.append(f"calculator page check failed ({e})")
-        try:
-            import build_abbr, io, contextlib
-            with contextlib.redirect_stdout(io.StringIO()):
-                old_argv = sys.argv; sys.argv = ["build_abbr.py", "--check"]
-                try:
-                    build_abbr.main()
-                finally:
-                    sys.argv = old_argv
-        except SystemExit as e:
-            if e.code:
-                warnings.append("short forms out of date: run python3 tools/build_abbr.py")
-        except Exception as e:
-            warnings.append(f"short forms check failed ({e})")
 
     print(f"SHIVAS site check: {len(pages)} HTML pages, {len(files)} files in {os.path.relpath(root)}")
     print(f"Visitor tracking: {tracking}")
