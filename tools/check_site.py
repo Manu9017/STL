@@ -25,7 +25,7 @@ BASE_URL = "https://www.shivastechnology.com/"
 # The 3D viewers in v/ are self-contained apps; we only check their links and claims.
 VIEWER_DIR = "v/"
 # Pages that should not be in the sitemap.
-NOINDEX_OK = {"items/r-frp.html"}
+NOINDEX_OK = {"items/r-frp.html", "items/r-tunnelpick.html"}
 # Claims the brief says not to make until certificates are confirmed, and a withdrawn standard.
 CLAIMS = [
     (re.compile(r"\bCE[- ](?:mark|marked|certified|certification|compliant)\b", re.I), "CE claim (confirm certificate first)"),
