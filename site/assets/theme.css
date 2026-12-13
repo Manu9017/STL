@@ -124,7 +124,7 @@
 :root:not(#_) body[data-pt="home"] #enquire{--ico:var(--i-chat)}
 :root:not(#_) body[data-pt="app"] :is(#dip,#wire,#hdg-machines,#hdg-fume,#hdg-flux,#wire-machines,#wire-takeup,#wire-coating,#rein-machines,#rein-fume,#rein-water){--ico:var(--i-play)}
 :root:not(#_) body[data-pt="app"] #kettle{--ico:var(--i-flame)}
-:root:not(#_) body[data-pt="app"] :is(#plants,#rein-lines,#rein-rod,#rein-plants){--ico:var(--i-factory)}
+:root:not(#_) body[data-pt="app"] :is(#plants,#rein-lines,#rein-rod,#rein-plants,#rein-house){--ico:var(--i-factory)}
 :root:not(#_) body[data-pt="app"] :is(#hall,#rein-3d){--ico:var(--i-cube)}
 :root:not(#_) body[data-pt="app"] :is(#range,#rein-range){--ico:var(--i-grid)}
 :root:not(#_) body[data-pt="app"] :is(#tools,#rein-calc){--ico:var(--i-calc)}
@@ -423,3 +423,39 @@
  :root:not(#_) #app .ln-solo .ln-turn>.ln-scope{grid-column:2;grid-row:1/span 4}
  :root:not(#_) #app .ln-solo .ln-turn>.card-btn{align-self:start;justify-self:start}
 }
+
+/* ============================== 16. THE WIRE ROD PICKLING HOUSE ON REINPLAST (13 Dec 2026) ==============================
+   Owner: the automatic wire rod pickling house (his 3D model and the photos from his offer) comes first on the
+   Reinplast page, before the wire galvanizing lines. A tinted band, so it stands apart from the white #rein-lines below. */
+:root:not(#_) #app[data-brand="rein"] #rein-house{background:var(--s-band)!important;padding:clamp(48px,6vw,84px) 0}
+:root:not(#_) #rein-house .rh-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:stretch;margin-top:22px}
+:root:not(#_) #rein-house .rh-3d{position:relative;display:block;overflow:hidden;border-radius:14px!important;background:#0f2338;box-shadow:var(--s-sh)!important;text-decoration:none!important}
+:root:not(#_) #rein-house .rh-3d img{display:block;width:100%!important;height:100%!important;min-height:100%;aspect-ratio:16/10;object-fit:cover!important;transition:transform .4s ease}
+:root:not(#_) #rein-house .rh-3d:hover img{transform:scale(1.03)}
+:root:not(#_) #rein-house .rh-play{position:absolute;left:14px;bottom:14px;right:14px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px!important;background:rgba(10,24,38,.86);color:#fff!important;font:700 15px/1.3 Archivo,"Noto Sans",sans-serif}
+:root:not(#_) #rein-house .rh-play i{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--s-amber);color:#111;font-style:normal;font-size:13px;font-variant-emoji:text}
+:root:not(#_) #rein-house .rh-side{display:flex;flex-direction:column;gap:16px}
+:root:not(#_) #rein-house .rh-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+:root:not(#_) #rein-house .rh-facts>div{padding:14px;border-radius:12px!important;background:var(--s-card);border-top:4px solid var(--s-rein);box-shadow:var(--s-sh)!important}
+:root:not(#_) #rein-house .rh-facts dt{font:700 16px/1.25 Archivo,"Noto Sans",sans-serif;color:var(--s-rein-x)}
+:root:not(#_) #rein-house .rh-facts dd{margin:4px 0 0;font-size:14px;line-height:1.45}
+:root:not(#_) #rein-house .rh-acts{display:flex;flex-wrap:wrap;gap:10px}
+:root:not(#_) #rein-house .rh-h{margin:34px 0 12px;font:700 clamp(18px,1.9vw,22px)/1.25 Archivo,"Noto Sans",sans-serif}
+:root:not(#_) #rein-house .rh-steps{list-style:none;counter-reset:rh;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+:root:not(#_) #rein-house .rh-steps li{counter-increment:rh;display:flex;align-items:baseline;gap:6px;padding:8px 12px 8px 8px;border-radius:999px!important;background:var(--s-card);border:1px solid var(--s-line,#dde5ee);font-size:14px}
+:root:not(#_) #rein-house .rh-steps li::before{content:counter(rh);display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--s-rein);color:#fff;font:700 12px/1 "Noto Sans",sans-serif}
+:root:not(#_) #rein-house .rh-steps small{opacity:.8}
+:root:not(#_) #rein-house .rh-strip{align-items:start;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+:root:not(#_) #rein-house .rh-ph{scroll-snap-align:start;display:block;border-radius:12px!important;overflow:hidden;background:var(--s-card);box-shadow:var(--s-sh)!important;text-decoration:none!important;color:inherit!important}
+:root:not(#_) #rein-house .rh-ph img{display:block;width:100%!important;height:auto!important;aspect-ratio:3/2!important;object-fit:cover!important;max-height:none}
+:root:not(#_) #rein-house .rh-ph span{display:block;padding:8px 10px 10px;font-size:13px;line-height:1.35}
+:root:not(#_) #rein-house .rh-more{margin:18px 0 0;font-size:15px}
+:root:not(#_)[data-theme="dark"] #app[data-brand="rein"] #rein-house{background:var(--s-band)!important}
+:root:not(#_)[data-theme="dark"] #rein-house .rh-steps li{border-color:#24405a}
+@media (max-width:900px){:root:not(#_) #rein-house .rh-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){:root:not(#_) #rein-house .rh-facts{grid-template-columns:1fr}:root:not(#_) #rein-house .rh-strip{grid-auto-columns:72%}:root:not(#_) #rein-house .rh-play{font-size:14px}}
+
+/* ============================== 17. WIDE TABLES IN ARTICLES (13 Dec 2026) ==============================
+   .post is a grid, so its body took the width of its widest table on phones and the page scrolled sideways.
+   With min-width 0 the body keeps the screen width and the table scrolls inside its .tw box. */
+:root:not(#_) .post>*,:root:not(#_) main.wrap>*{min-width:0}
