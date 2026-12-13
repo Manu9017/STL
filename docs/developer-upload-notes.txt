@@ -1,13 +1,13 @@
-SHIVAS website: notes for the developer (7 Dec 2026)
+SHIVAS website: notes for the developer (13 Dec 2026)
 
 THE FILE
-SHIVAS-website-final-2026-12-07-v24.zip is the complete new website for www.shivastechnology.com.
-- It replaces every earlier zip (v5 to v23). If one of those is already online, upload this whole zip over it,
+SHIVAS-website-final-2026-12-13-v25.zip is the complete new website for www.shivastechnology.com.
+- It replaces every earlier zip (v5 to v24). If one of those is already online, upload this whole zip over it,
   then delete the file calculators/wire-weight.html from the server: that calculator was removed and its
   page is no longer linked from anywhere.
 - Static files only: HTML, CSS, JavaScript and images. No PHP, no database, no build step.
 - The files are at the top level of the zip, so index.html must end up directly in the web root.
-- 785 files, about 39 MB. The largest file is 11 MB (3D model data).
+- 851 files, about 78 MB unpacked (the zip itself is about 41 MB). The largest file is 11 MB (3D model data).
 - On 24 Nov 2026 www.shivastechnology.com still showed the old 2019 site. Please upload this zip there.
 - If an earlier copy of the new site was put anywhere for testing (another address or a test server), please
   take it down once this one is live: it sends its visits to the same SHIVAS visitor log.
@@ -85,6 +85,12 @@ CHECKS AFTER UPLOAD
 - https://www.shivastechnology.com/calculators/eg-rectifier.html has a Rectifiers choice (IGBT or Thyristor); with
   Thyristor and a zinc coating above 40 g/m² it shows a warning to choose IGBT.
 - SHIVAS Products India shows "since 2006" in the page headers and footers and on the About page (it said 2002).
+- On the Reinplast page, the first section after the top is "Automatic wire rod pickling house": a 3D model
+  link, the eleven stations and a strip of photos, before the wire galvanizing lines.
+  https://www.shivastechnology.com/items/r-wirepick.html opens with the tunnel photo and has 21 photos;
+  /items/r-tunnelpick.html forwards to it.
+- https://www.shivastechnology.com/blog/index.html lists 68 articles, with "Inside an automatic wire rod
+  pickling house" as the featured article; /gallery.html shows 209 photos.
 - If the browser still shows the old look after the upload, reload the page once (Ctrl+F5); the server
   may keep the previous files for a short while.
 - Pages are compressed:
