@@ -4143,7 +4143,7 @@ const EX_HDG=[
  }},
 {id:'fluxregen',code:'Galvanizing',name:'Flux regeneration · filter press',prod:'Flux regeneration',
  lead:'Iron dragged in from pickling builds up in the flux. The regeneration loop oxidises it and raises pH so it drops out as iron hydroxide, and a filter press removes it as cake. Clean flux goes back to the tank.',
- calls:[['Flux tank','Flux carrying dissolved iron from pickling.'],['Transfer pump','Draws flux to the reactor.'],['Dosing','Hydrogen peroxide oxidises the iron; ammonia adjusts pH.'],['Reactor','Agitated vessel where iron hydroxide forms.'],['Filter press','Plates trap iron hydroxide as cake.'],['Cake discharge','Plates open one by one and the cake drops out.'],['Clean flux return','Filtrate goes back to the flux tank.']],
+ calls:[['Flux tank','Flux carrying dissolved iron from pickling.'],['Transfer pump','Draws flux to the reactor.'],['Dosing','Hydrogen peroxide oxidises the iron; ammonium hydroxide (NH₄OH) adjusts the pH.'],['Reactor','Agitated vessel where iron hydroxide forms.'],['Filter press','Plates trap iron hydroxide as cake.'],['Cake discharge','Plates open one by one and the cake drops out.'],['Clean flux return','Filtrate goes back to the flux tank.']],
  specs:[['Removes','Iron as Fe(OH)₃'],['Separation','Plate filter press'],['Benefit','Less dross and ash'],['Mode','Continuous or batch']],
  draw(g,t){const tc=t%16,filt=tc<9,open=tc>=9&&tc<14,fe=filt?lerp(5,1,ease(tc/9)):1,N=10,c=g.ctx;
   g.floor();
@@ -4153,8 +4153,8 @@ const EX_HDG=[
   // transfer pump on its base, up to the reactor
   g.pump(240,384,16,filt?t*7:0);g.pipe([[184,384],[224,384]],'#3d5a70',6);
   const p2=[[256,384],[262,384],[262,150],[300,150]];g.pipe(p2,'#3d5a70',6);if(filt){g.flow([[184,384],[224,384]],t,80,16,C.flux,2.2);g.flow(p2,t,80,16,C.flux,2.2)}
-  // dosing: H2O2 and ammonia day tanks with metering pumps
-  [[296,'H₂O₂'],[374,'NH₃']].forEach(([x,lab],i)=>{g.tankPP(x,30,46,52,{col:'#e7e3d8',legs:false});c.strokeStyle='rgba(60,70,80,.4)';c.lineWidth=1;for(let k=1;k<3;k++){c.beginPath();c.moveTo(x,30+k*17);c.lineTo(x+46,30+k*17);c.stroke();c.beginPath();c.moveTo(x+k*15,30);c.lineTo(x+k*15,82);c.stroke()}
+  // dosing: H2O2 and ammonium hydroxide (NH4OH) day tanks with metering pumps
+  [[296,'H₂O₂'],[374,'NH₄OH']].forEach(([x,lab],i)=>{g.tankPP(x,30,46,52,{col:'#e7e3d8',legs:false});c.strokeStyle='rgba(60,70,80,.4)';c.lineWidth=1;for(let k=1;k<3;k++){c.beginPath();c.moveTo(x,30+k*17);c.lineTo(x+46,30+k*17);c.stroke();c.beginPath();c.moveTo(x+k*15,30);c.lineTo(x+k*15,82);c.stroke()}
    g.label(lab,x+23,20,{size:10,col:C.fg});g.box(x+12,88,22,14,'#3b5b7b',{d:2,shadow:false});const on=filt&&((t*2+i)%1)<.5;g.circ0(x+29,95,2.2,on?C.ok:'#2a3a33');
    g.line([[x+23,102],[x+23,150]],'#cfd8e0',1.4);if(filt){const p=(t*1.5+i*.5)%1;g.circ0(x+23,104+p*44,2.2,'#eef3f8')}});
   // reactor: agitated vessel where iron hydroxide forms

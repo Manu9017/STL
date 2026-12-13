@@ -2906,7 +2906,7 @@ function buildFluxSkid(TK){
   /* T-101 oxidation reactor (cylindrical, agitated) under the deck */
   const rx=grp(Fz);tag(rx,'fru_reactor');const rxx=5.0,rxz=9.45;vesselG(rx,rxx,0.14,rxz,0.42,1.2,MAT.pp,{leg:0.2,flatTop:true,legs:4});agitatorG(rx,rxx,1.68,rxz,1.1,0.9);
   /* dosing day tanks with metering pumps */
-  for(const [z,t,nm] of [[9.25,'h2o2tank','H₂O₂'],[10.35,'nh3tank','NH₃']]){const d=grp(Fz);tag(d,t);vesselG(d,3.05,0.14,z,0.2,0.75,MAT.elec,{leg:0.12,flatTop:true});
+  for(const [z,t,nm] of [[9.25,'h2o2tank','H₂O₂'],[10.35,'nh3tank','NH₄OH']]){const d=grp(Fz);tag(d,t);vesselG(d,3.05,0.14,z,0.2,0.75,MAT.elec,{leg:0.12,flatTop:true});
     const mp=grp(d,3.35,0.5,z);box(0.14,0.12,0.12,MAT.yellow,0,0,0,mp);motorG(mp,0.13,0,0,'x',0.045,0.12)}
   /* filter press on the deck, cake chute and trolley below */
   const fp=grp(Fz);tag(fp,'filterpress');const yP=YD+0.3;filterPressG(fp,4.62,7.45,yP,9.8,0.78,24,MAT.red,0.3);
@@ -3205,14 +3205,14 @@ function build() {
   const OXs = 23.8, OZs = 7.45;
   const fru = place('FRS-01', {
     tag: 'FRS-01', name: 'Flux treatment skid: filtration (FFU) + regeneration (FRU)', area: 'FRS',
-    sub: 'SHIVAS Rev B skid · duplex bags → cartridge → heater · H₂O₂ reactor → NH₃ settler → filter press · ' + BASIS.size + ' m³/h',
+    sub: 'SHIVAS Rev B skid · duplex bags → cartridge → heater · H₂O₂ reactor → NH₄OH settler → filter press · ' + BASIS.size + ' m³/h',
     specs: [['Duty', 'Keep iron in the flux below 1.0 g/L (to 0.1 g/L after regeneration) and the bath free of solids'], ['Iron in', `${BASIS.fe.toFixed(2)} kg Fe/h at ${BASIS.tph} t/h and 0.30 kg Fe/t carried in`],
       ['FRU flow', `${BASIS.fe.toFixed(2)} / (1.0 − 0.1) = ${BASIS.flow.toFixed(1)} m³/h → unit ${BASIS.size} m³/h`], ['T-101 reactor', `Agitated, H₂O₂ dosed on ORP · ≈ ${BASIS.h2o2_50.toFixed(2)} kg/h of 50 %`],
-      ['T-102 settler', `PP, hopper bottom, agitated · NH₃ (aq) to pH 4.5–5 · ≈ ${BASIS.nh3.toFixed(2)} kg/h`], ['Filter press', `24-plate PP press on the deck · Fe(OH)₃ cake ≈ ${BASIS.cake.toFixed(1)} kg/h wet down the chute into the cake bin`],
+      ['T-102 settler', `PP, hopper bottom, agitated · NH₄OH to pH 4.5–5 · ≈ ${BASIS.nh3.toFixed(2)} kg/h`], ['Filter press', `24-plate PP press on the deck · Fe(OH)₃ cake ≈ ${BASIS.cake.toFixed(1)} kg/h wet down the chute into the cake bin`],
       ['T-103', 'Clear flux tank, P-103 back to the flux tank'], ['Pumps', 'P-101 FRU feed · P-102 press feed (AODD) · P-103 clear-flux return · FFU circulation pump'],
       ['FFU', `Flux 7.5 × 1.70 × 1.25 = ${BASIS.fluxV.toFixed(1)} m³ · 2 turnovers/h → ${BASIS.ffuQ} m³/h · duplex bag filters A / B → heater → cartridge`],
       ['Skid', '6.6 × 1.9 m, navy SHS frame, grating deck +2.4 m, handrails 1.1 m, inclined stair'], ['Tank connections', 'Suctions low on the flux tank end wall; both returns over the long rim, clear of the jig']],
-    note: 'Ferrous iron dragged into the flux becomes dross in the kettle. The FRU oxidises Fe²⁺ with hydrogen peroxide, precipitates iron hydroxide with ammonia, settles it and presses it out; the FFU side stream keeps the bath clear of fine solids and at temperature.',
+    note: 'Ferrous iron dragged into the flux becomes dross in the kettle. The FRU oxidises Fe²⁺ with hydrogen peroxide, precipitates iron hydroxide with ammonium hydroxide, settles it and presses it out; the FFU side stream keeps the bath clear of fine solids and at temperature.',
     flags: [],
     src: '', anchor: [28.4, 4.6, 17.3], lbl: 1,
     view: { p: [22.4, 6.4, 24.8], t: [28.3, 1.6, 17.2] }
@@ -3469,9 +3469,9 @@ function buildStorage() {
 
   /* ---- STO-03 flux and chemicals store ---- */
   make('STO-03', {
-    tag: 'STO-03', name: 'Flux and chemicals store', area: 'FRS', sub: 'Bunded pallets: flux salt, H₂O₂, ammonia, degreaser',
-    specs: [['Flux salt', 'Zinc ammonium chloride, 25 kg bags on pallets'], ['Oxidiser', 'H₂O₂ 50 % in IBCs, on its own bund, kept apart from ammonia and organics'], ['Ammonia', 'NH₃ (aq) in IBCs, separate bund'], ['Degreaser', 'Alkaline concentrate in drums'], ['Location', 'Beside the flux regeneration unit, by the room\'s pedestrian door']],
-    note: 'Everything the flux and the regeneration unit consume sits next to them, on spill bunds, with oxidiser and ammonia kept on separate trays.',
+    tag: 'STO-03', name: 'Flux and chemicals store', area: 'FRS', sub: 'Bunded pallets: flux salt, H₂O₂, ammonium hydroxide, degreaser',
+    specs: [['Flux salt', 'Zinc ammonium chloride, 25 kg bags on pallets'], ['Oxidiser', 'H₂O₂ 50 % in IBCs, on its own bund, kept apart from ammonium hydroxide and organics'], ['Ammonium hydroxide', 'NH₄OH in IBCs, separate bund'], ['Degreaser', 'Alkaline concentrate in drums'], ['Location', 'Beside the flux regeneration unit, by the room\'s pedestrian door']],
+    note: 'Everything the flux and the regeneration unit consume sits next to them, on spill bunds, with oxidiser and ammonium hydroxide kept on separate trays.',
     flags: [],
     src: '', anchor: [22.8, 2.4, 18.6], lbl: 2,
     view: { p: [19.2, 3.6, 21.5], t: [22.8, .7, 18.4] }
@@ -3482,7 +3482,7 @@ function buildStorage() {
       for (let L = 0; L < 4; L++) for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) b.box('bagW', x - .52 + i * .52 + .02, .14 + L * .16, z - .48 + j * .32 + .02, x - .02 + i * .52, .29 + L * .16, z - .18 + j * .32);
     });
     // IBC totes on two separate spill trays
-    [[21.9, 18.6, 'liqFlux', 'H₂O₂'], [23.6, 18.6, 'liqWat', 'NH₃'], [21.9, 20.1, 'liqFlux', 'H₂O₂'], [23.6, 20.1, 'liqWat', 'NH₃']].forEach(([x, z, lq]) => {
+    [[21.9, 18.6, 'liqFlux', 'H₂O₂'], [23.6, 18.6, 'liqWat', 'NH₄OH'], [21.9, 20.1, 'liqFlux', 'H₂O₂'], [23.6, 20.1, 'liqWat', 'NH₄OH']].forEach(([x, z, lq]) => {
       b.box('yellow', x - .7, 0, z - .65, x + .7, .12, z + .65);
       b.box('timber', x - .55, .12, z - .5, x + .55, .26, z + .5);
       b.box('ibc', x - .5, .26, z - .45, x + .5, 1.2, z + .45); b.box(lq, x - .47, .28, z - .42, x + .47, .95, z + .42);
@@ -3935,7 +3935,7 @@ const SYSTEMS = [
   { n: 'Acid fume extraction', d: 'Slot hoods → tapered FRP header → packed scrubber → FRP blower → chimney', c: '#D4E83A', flows: ['afe'], eq: 'AFE-04', view: [[4, 13, 36], [17, 2.5, 18]] },
   { n: 'Zinc fume extraction', d: 'Enclosure → Ø700 duct → pulse-jet bag filter → ID fan → chimney', c: '#F4F7FA', flows: ['zfe'], eq: 'ZFE-02', view: [[34, 14, 36], [47, 4, 16]] },
   { n: 'Heat recovery & dryer', d: 'Flue + dryer return → mixing box → blower → hot air across four loads; bleed to stack', c: '#FFB547', flows: ['flue', 'ret', 'suct', 'supp', 'fresh', 'bleed'], eq: 'HRL-07', view: [[28, 13, 26], [39, -.5, 11]], under: true },
-  { n: 'Flux treatment skid', d: 'FRU: flux → H₂O₂ reactor → NH₃ settler → filter press → clear flux back · FFU: duplex bags → heater → cartridge → back', c: '#34D3B6', flows: ['flux'], eq: 'FRS-01', view: [[22.0, 6.4, 25.0], [28.6, 1.4, 16.5]] },
+  { n: 'Flux treatment skid', d: 'FRU: flux → H₂O₂ reactor → NH₄OH settler → filter press → clear flux back · FFU: duplex bags → heater → cartridge → back', c: '#34D3B6', flows: ['flux'], eq: 'FRS-01', view: [[22.0, 6.4, 25.0], [28.6, 1.4, 16.5]] },
   { n: 'Combustion gas & air', d: 'Common gas train A1–A11 → mains → 2 burners; blower → air ring → branches', c: '#FF9A2E', flows: ['gas', 'cair'], eq: 'FUR-05', view: [[54, 7, 22], [46, 0, 9]], cut: true },
   { n: 'Tank heating from flue gas', d: 'Bleed heat → exchanger → hot-water loop → flux and degreasing coils', c: '#FF5C93', flows: ['hotw'], eq: 'HRL-10', view: [[22, 12, 30], [24, 3, 15]] },
   { n: 'Acid supply and return', d: 'Acid storage → pickling tanks; spent acid back to storage', c: '#E2D23C', flows: ['acid'], eq: 'UTL-02', view: [[36, 22, 58], [36, 1, 24]] },
@@ -4751,10 +4751,10 @@ const TOURS = [
     keep: [...TANKS.map(t => t.id), 'AFE-01', 'AFE-02', 'AFE-03', 'MHS-07', 'JIG-01', 'AER-01'], view: [[14, 5.2, 16.5], [18, 1.2, 8.5]], sect: 'line',
     co: [[[TANKX(0), 2.6, 8.5], 'Degreasing'], [[TANKX(3), 2.6, 8.5], 'Pickling ×4'], [[TANKX(7), 2.6, 8.5], 'Rinses'], [[TANKX(8), 2.6, 8.5], 'Flux'], [[TANKX(3) + 1, 2.9, 5], 'Slot hood']],
     play: u => { const x = lerp(TANKX(2), TANKX(4), pulse(u)); const y = Y.roomUp - (Y.roomUp - Y.tankRest) * pulse(u * 2 % 1); hoistTo(x, y + LUGTOP); setJig(x, y, LAY.LZ); } },
-  { s: 'Flux treatment', t: 'One skid keeps the flux clean and iron-free', w: 'Iron dragged into the flux becomes dross in the kettle. On one SHIVAS skid the regeneration unit oxidises the iron with H₂O₂, precipitates it with ammonia and presses it out, while the filtration unit runs a side stream through bags, a heater and a cartridge.',
-    how: ['FFU: duplex bag filters A / B → heater → cartridge', 'T-101 agitated oxidation reactor, H₂O₂ on ORP', 'T-102 settler with hopper bottom, NH₃ to pH 4.5–5', 'Filter press on the +2.4 m deck, cake down the chute to the bin', 'T-103 clear flux, P-103 back over the long rim', 'Suctions low on the end wall, clear of the jig'], watch: 'Flow dots show both loops.',
+  { s: 'Flux treatment', t: 'One skid keeps the flux clean and iron-free', w: 'Iron dragged into the flux becomes dross in the kettle. On one SHIVAS skid the regeneration unit oxidises the iron with H₂O₂, precipitates it with ammonium hydroxide and presses it out, while the filtration unit runs a side stream through bags, a heater and a cartridge.',
+    how: ['FFU: duplex bag filters A / B → heater → cartridge', 'T-101 agitated oxidation reactor, H₂O₂ on ORP', 'T-102 settler with hopper bottom, NH₄OH to pH 4.5–5', 'Filter press on the +2.4 m deck, cake down the chute to the bin', 'T-103 clear flux, P-103 back over the long rim', 'Suctions low on the end wall, clear of the jig'], watch: 'Flow dots show both loops.',
     view: [[22.0, 6.4, 25.0], [28.6, 1.4, 16.5]], flows: ['flux'],
-    co: [[[25.3, 1.1, 16.65], 'Bag filters'], [[26.85, 1.1, 17.25], 'H₂O₂ / NH₃'], [[28.8, 1.7, 16.9], 'Reactor'], [[27.4, 3.9, 17.25], 'Settler'], [[29.85, 3.4, 17.25], 'Filter press'], [[30.95, 1.5, 16.95], 'Clear flux'], [[31.7, 2.6, 11.95], 'Returns over the rim'], [[22.8, 1.6, 18.6], 'Chemicals store']] },
+    co: [[[25.3, 1.1, 16.65], 'Bag filters'], [[26.85, 1.1, 17.25], 'H₂O₂ / NH₄OH'], [[28.8, 1.7, 16.9], 'Reactor'], [[27.4, 3.9, 17.25], 'Settler'], [[29.85, 3.4, 17.25], 'Filter press'], [[30.95, 1.5, 16.95], 'Clear flux'], [[31.7, 2.6, 11.95], 'Returns over the rim'], [[22.8, 1.6, 18.6], 'Chemicals store']] },
   { s: 'Pit dryer', t: 'Four positions in a pit, under the room wall', w: 'The jig is lowered through the entry door inside the acid room, indexed P1 → P4 by a two-strand chain, and lifted out through the exit door in the hall. The acid room never opens to the hall.',
     how: ['Top entry door at P1, inside the room', 'Chain with saddles, indexes 1.5 m', 'Perforated supply and extraction boxes: cross-flow air', 'Top exit door at P4, in the hall'], watch: 'Doors open, the chain indexes, the sprockets turn.',
     keep: ['DRY-01', 'DRY-02', 'DRY-03', 'DRY-04', 'DRY-05', 'DRY-06', 'JIG-02', 'BLD-05'], view: [[38.0, 1.6, 14.4], [38.0, -.55, 7.6]], sect: 'line', under: true,
@@ -4794,7 +4794,7 @@ const TOURS = [
     keep: ['QPS-01', 'QPS-02', 'MHS-04', 'DSP-01', 'STO-02', 'MHS-03'], view: [[64.5, 7.2, 8.6], [56, 1.0, -4]],
     co: [[[LAY.QX, 2.5, 8.5], 'Quench'], [[LAY.PX, 2.5, 8.5], 'Passivation'], [[60, 1.5, 2], 'Exit trolley'], [[60.5, 1.5, -12.6], 'Finished goods']] },
   { s: 'Storage', t: 'Where the materials wait', w: 'Every material has a place: black steel on cantilever racks by the steel door, chemicals on bunds beside the flux units, zinc ingots by the south door, ash and dross in closed bins, finished work on dunnage in dispatch.',
-    how: ['Black steel stockyard: racks + plate stack', 'Flux salt, H₂O₂, ammonia, degreaser: bunded, segregated', 'Zinc ingots on pallets + platform scale', 'Ash and dross bins, weighed', 'Galvanized stock, tagged, ready to ship'], watch: 'Click any stack to read what it holds.',
+    how: ['Black steel stockyard: racks + plate stack', 'Flux salt, H₂O₂, ammonium hydroxide, degreaser: bunded, segregated', 'Zinc ingots on pallets + platform scale', 'Ash and dross bins, weighed', 'Galvanized stock, tagged, ready to ship'], watch: 'Click any stack to read what it holds.',
     keep: ['STO-01', 'STO-02', 'STO-03', 'STO-04', 'UTL-03', 'UTL-02', 'FAB-01'], view: [[33, 46, 38], [33, 0, 2]], pv: [[33, 70, 18], [33, 0, 3]],
     co: [[[7.2, 2.6, -13.6], 'Black steel'], [[22.8, 1.6, 18.6], 'Chemicals'], [[56.6, 1.6, 18.4], 'Zinc ingots'], [[51.2, 1.4, 20.4], 'Ash + dross bins'], [[60.5, 1.6, -12.6], 'Finished goods'], [[8, 5, 28], 'Acid storage']] }
 ];
@@ -4860,9 +4860,9 @@ function setSpeed(s) { RUN.speed = s; $$('[data-spd]').forEach(b => b.setAttribu
 /* ---------------- part-level inspection for the ported units ---------------- */
 const PARTINFO = {
   fru_reactor: ['Oxidation reactor', 'H₂O₂ dosed on ORP; agitated.', 'PP / FRP'], agitator: ['Agitator', 'Keeps the reactor mixed while H₂O₂ oxidises the iron.', ''],
-  fru_settler: ['Neutralisation / settler', 'NH₃ dosed to pH ≈ 4.5–5; the hydroxide settles in the cone.', 'PP / FRP'], filterpress: ['Filter press', 'Presses the iron hydroxide into cake.', ''],
+  fru_settler: ['Neutralisation / settler', 'NH₄OH dosed to pH ≈ 4.5–5; the hydroxide settles in the cone.', 'PP / FRP'], filterpress: ['Filter press', 'Presses the iron hydroxide into cake.', ''],
   fp_plate: ['Filter plate', 'Recessed PP plate.', 'PP'], cakebin: ['Cake bin', 'Collects the Fe(OH)₃ cake.', 'Steel'], fru_clear: ['Clear flux tank', 'Returns to the flux tank over the rim, so it never fouls the jig.', 'PP'],
-  h2o2tank: ['H₂O₂ tank', '50 % hydrogen peroxide for oxidation.', 'HDPE'], nh3tank: ['NH₃ (aq) tank', 'Ammonia solution for neutralisation.', 'HDPE'], frupump: ['FRU pump', 'Transfer pump.', ''], frupanel: ['FRU panel', 'ORP, pH and density control.', ''],
+  h2o2tank: ['H₂O₂ tank', '50 % hydrogen peroxide for oxidation.', 'HDPE'], nh3tank: ['NH₄OH tank', 'Ammonium hydroxide for neutralisation.', 'HDPE'], frupump: ['FRU pump', 'Transfer pump.', ''], frupanel: ['FRU panel', 'ORP, pH and density control.', ''],
   ffu_bag: ['Bag filter (duplex A / B)', 'One on line while the other is changed.', 'PP housing'], ffu_cart: ['Cartridge filter', 'Polishes the side stream after the bags.', 'PP housing'], ffu_heater: ['Inline heater', 'Trim heat on the filtered return.', ''],
   ffu_pump: ['Filtration pump', 'PP magnetic-drive, 1.5 kW.', ''], ffu_panel: ['FFU panel', 'Pump, heater and differential-pressure alarms.', ''], ffu_fe: ['Fe analyser', 'Watches iron on the return.', ''],
   zar_shell: ['Drum shell', 'Ø915 × 8 mm, castable + ceramic fibre lined.', 'IS 2062 + refractory'], zar_cone: ['Drum cone', 'Leads to the mouth.', 'IS 2062'], zar_tyre: ['Riding tyre (2 no.)', 'Runs on the trunnion rollers.', 'EN8, machined'],

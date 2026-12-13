@@ -2178,7 +2178,7 @@ function buildFluxSkid(G){
   /* T-101 oxidation reactor (cylindrical, agitated) under the deck */
   const rx=grp(Fz);tag(rx,'fru_reactor');const rxx=5.0,rxz=9.45;vesselG(rx,rxx,0.14,rxz,0.42,1.2,MAT.pp,{leg:0.2,flatTop:true,legs:4});agitatorG(rx,rxx,1.68,rxz,1.1,0.9);
   /* dosing day tanks with metering pumps */
-  for(const [z,t,nm] of [[9.25,'h2o2tank','H₂O₂'],[10.35,'nh3tank','NH₃']]){const d=grp(Fz);tag(d,t);vesselG(d,3.05,0.14,z,0.2,0.75,MAT.elec,{leg:0.12,flatTop:true});
+  for(const [z,t,nm] of [[9.25,'h2o2tank','H₂O₂'],[10.35,'nh3tank','NH₄OH']]){const d=grp(Fz);tag(d,t);vesselG(d,3.05,0.14,z,0.2,0.75,MAT.elec,{leg:0.12,flatTop:true});
     const mp=grp(d,3.35,0.5,z);box(0.14,0.12,0.12,MAT.yellow,0,0,0,mp);motorG(mp,0.13,0,0,'x',0.045,0.12)}
   /* filter press on the deck, cake chute and trolley below */
   const fp=grp(Fz);tag(fp,'filterpress');const yP=YD+0.3;filterPressG(fp,4.62,7.45,yP,9.8,0.78,24,MAT.red,0.3);
@@ -2849,10 +2849,10 @@ Object.assign(PART,{
  afefan:['AFE FRP fan','≈ '+C.afe.kW.toFixed(1)+' kW at '+N0(C.afe.Q)+' m³/h → '+C.afe.motor+' kW. Fan + recirculation proven is the pretreatment-transfer permissive.','FRP','calc'],afemotor:['AFE fan motor','-','','std'],
  afestack:['AFE stack','Ø'+Math.round(C.afe.stackD*1000)+' mm, 3.5 m above roof, sampling port.','FRP','calc'],recircpump:['Recirculation pump (duty / standby)','Magnetic-drive, PP.','','std'],
  naoh:['NaOH dosing','pH-controlled caustic dosing ≈ '+C.afe.naoh.toFixed(2)+' kg/h NaOH (100 %) at design HCl load.','','calc'],naohtank:['NaOH day tank','-','HDPE','std'],dosingpump:['Dosing pump','-','','std'],phpanel:['pH / ORP controller','-','','std'],
- fru:['SHIVAS flux regeneration unit','Keeps iron in the flux below '+P.feMax+' g/L: oxidise Fe²⁺ with H₂O₂, raise pH with NH₃ to precipitate Fe(OH)₃, filter-press, return clear flux. Size ≈ '+C.fru.size+' m³/h.','','calc'],
- fru_reactor:['Oxidation reactor','H₂O₂ dosed on ORP; agitated.','PP / FRP','calc'],agitator:['Agitator','-','','std'],fru_settler:['Neutralisation / settler','NH₃ dosed to pH ≈ 4.5–5.','PP / FRP','calc'],
+ fru:['SHIVAS flux regeneration unit','Keeps iron in the flux below '+P.feMax+' g/L: oxidise Fe²⁺ with H₂O₂, raise pH with NH₄OH to precipitate Fe(OH)₃, filter-press, return clear flux. Size ≈ '+C.fru.size+' m³/h.','','calc'],
+ fru_reactor:['Oxidation reactor','H₂O₂ dosed on ORP; agitated.','PP / FRP','calc'],agitator:['Agitator','-','','std'],fru_settler:['Neutralisation / settler','NH₄OH dosed to pH ≈ 4.5–5.','PP / FRP','calc'],
  filterpress:['Filter press','Iron hydroxide cake ≈ '+C.fru.cake.toFixed(1)+' kg/h wet (preliminary).','','calc'],fp_plate:['Filter plate','-','PP','std'],cakebin:['Cake bin','-','Steel','calc'],fru_clear:['Clear flux tank','Returns to the flux tank over the rim (no drum clash).','PP','calc'],
- h2o2tank:['H₂O₂ tank','≈ '+C.fru.h2o2_50.toFixed(2)+' kg/h of 50 % H₂O₂.','HDPE','calc'],nh3tank:['NH₃ (aq) tank','-','HDPE','calc'],frupump:['FRU pump','-','','std'],frupanel:['FRU panel','ORP, pH, density control.','','std'],fru_pipe:['Flux pipe','Low supply, over-rim return.','PP','calc'],
+ h2o2tank:['H₂O₂ tank','≈ '+C.fru.h2o2_50.toFixed(2)+' kg/h of 50 % H₂O₂.','HDPE','calc'],nh3tank:['NH₄OH tank','-','HDPE','calc'],frupump:['FRU pump','-','','std'],frupanel:['FRU panel','ORP, pH, density control.','','std'],fru_pipe:['Flux pipe','Low supply, over-rim return.','PP','calc'],
  zar:['SHIVAS zinc ash recovery','Rotary drum melts the metallic zinc out of skimmed ash; metal is tapped into ingots and fed back to the kettle. ≈ '+C.zar.znMonth.toFixed(2)+' t/month zinc recovered (assumed '+P.ashRec+' %).','','calc'],
  zar_drum:['ZAR rotary drum','Refractory-lined, burner-fired, rotates on trunnion rollers.','Fabricated + refractory','pre'],zar_ring:['Riding ring','-','Steel','calc'],zar_gear:['Girth gear','-','Steel','pre'],zar_roller:['Trunnion roller','-','Steel','calc'],zar_mouth:['Charging mouth','-','Refractory','pre'],
  zar_drive:['ZAR drive','-','','std'],zar_burner:['ZAR burner','-','','std'],zar_hood:['ZAR charging hood','Ducted to the ZFE collector riser (zinc oxide fume).','Stainless','calc'],zar_duct:['ZAR fume duct','-','Stainless','calc'],
@@ -3335,7 +3335,7 @@ const TOURS=[
  {id:'fru',vw:()=>({c:[4.1,0.9,R.fruZ-0.4],dir:[-0.25,0.55,1],d:7}),g:'Environment',t:'Flux regeneration',sys:'SHIVAS FRU',v:'fru',show:['pre','fru','building','afe'],flows:['fru'],
   hl:['fru_reactor','fru_settler','filterpress','fru_clear','h2o2tank','nh3tank'],co:[['fru_reactor','Oxidise Fe²⁺'],['fru_settler','Precipitate Fe(OH)₃'],['filterpress','Filter press'],['fru_clear','Clear flux back']],
   w:'Iron dragged into the flux makes dross and thick coatings. The FRU removes it continuously instead of dumping the flux.',
-  h:[()=>'Flux is drawn from the flux tank at low level (≈ '+C.fru.flow.toFixed(2)+' m³/h needed; '+C.fru.size+' m³/h unit).','H₂O₂ oxidises Fe²⁺ to Fe³⁺; ammonia lifts the pH to ≈ 4.5–5 so Fe(OH)₃ precipitates.','A filter press removes the iron cake; clear flux returns over the tank rim, clear of the drum hanger.',()=>'Target: Fe below '+P.feMax+' g/L, every day, without stopping the line.'],
+  h:[()=>'Flux is drawn from the flux tank at low level (≈ '+C.fru.flow.toFixed(2)+' m³/h needed; '+C.fru.size+' m³/h unit).','H₂O₂ oxidises Fe²⁺ to Fe³⁺; ammonium hydroxide lifts the pH to ≈ 4.5–5 so Fe(OH)₃ precipitates.','A filter press removes the iron cake; clear flux returns over the tank rim, clear of the drum hanger.',()=>'Target: Fe below '+P.feMax+' g/L, every day, without stopping the line.'],
   watch:'Teal arrows show the loop.'},
  {id:'ffu',vw:()=>({c:[8.6,0.65,9.75],dir:[0.6,0.6,1],d:4.6}),g:'Environment',t:'Flux filtration',sys:'SHIVAS FFU',v:'ffu',show:['pre','fru','building','afe'],flows:['fru'],
   hl:['ffu_bag','ffu_cart','ffu_pump','ffu_heater','ffu_panel','ffu_valve'],co:[['ffu_bag','Duplex bag filters'],['ffu_cart','5 µm cartridge'],['ffu_heater','Flux heater'],['ffu_panel','Fe / density / pH']],
