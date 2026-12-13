@@ -12,6 +12,7 @@ site/calculators.html. Titles, descriptions, products and articles are set below
 Run it after changing a calculator's inputs, results or note in calcs.js, or the header or footer of
 calculators.html; tools/check_site.py runs the check. New pages also go in site/sitemap.xml.
 """
+import build_abbr  # noqa: E402  (tools/build_abbr.py)
 import html
 import json
 import os
@@ -254,7 +255,7 @@ def pages():
         if c["id"] not in PAGES:
             sys.exit(f"build_calc_pages: no PAGES entry for calculator '{c['id']}'")
         rel, text = build_page(c, D, tpl)
-        want[rel] = text
+        want[rel] = build_abbr.first_use(text)[0]   # full forms next to short forms, as on every page
     return want
 
 

@@ -130,6 +130,10 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', calcs); else calcs();
 
+  // full forms next to short forms in the text the division pages draw from scripts (owner, 13 Dec 2026; assets/abbr.js)
+  var abbr = function () { if (ME && !window.SHIVAS_ABBR && document.getElementById('app')) { var ab = document.createElement('script'); ab.src = ME.replace(/site\.js(\?.*)?$/, '') + 'abbr.js'; document.head.appendChild(ab); } };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', abbr); else abbr();
+
   // settings, then the visitor log (it does nothing until assets/config.js is filled in)
   if (ME && !window.SHIVAS_TRACK) {
     var base = ME.replace(/site\.js(\?.*)?$/, ''), c = document.createElement('script');
