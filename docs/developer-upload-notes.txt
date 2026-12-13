@@ -1,13 +1,13 @@
 SHIVAS website: notes for the developer (13 Dec 2026)
 
 THE FILE
-SHIVAS-website-final-2026-12-13-v27.zip is the complete new website for www.shivastechnology.com.
-- It replaces every earlier zip (v5 to v26). If one of those is already online, upload this whole zip over it,
+SHIVAS-website-final-2026-12-13-v28.zip is the complete new website for www.shivastechnology.com.
+- It replaces every earlier zip (v5 to v27). If one of those is already online, upload this whole zip over it,
   then delete the file calculators/wire-weight.html from the server: that calculator was removed and its
   page is no longer linked from anywhere.
 - Static files only: HTML, CSS, JavaScript and images. No PHP, no database, no build step.
 - The files are at the top level of the zip, so index.html must end up directly in the web root.
-- 851 files, about 78 MB unpacked (the zip itself is about 41 MB). The largest file is 11 MB (3D model data).
+- 852 files, about 78 MB unpacked (the zip itself is about 41 MB). The largest file is 11 MB (3D model data).
 - On 24 Nov 2026 www.shivastechnology.com still showed the old 2019 site. Please upload this zip there.
 - If an earlier copy of the new site was put anywhere for testing (another address or a test server), please
   take it down once this one is live: it sends its visits to the same SHIVAS visitor log.
@@ -91,10 +91,12 @@ CHECKS AFTER UPLOAD
   /items/r-tunnelpick.html forwards to it.
 - https://www.shivastechnology.com/blog/index.html lists 68 articles, with "Inside an automatic wire rod
   pickling house" as the featured article; /gallery.html shows 209 photos.
-- If zip v26 was uploaded, delete glossary.html and assets/abbr.js from the server: the short-forms page
-  was taken out again.
-- On the Reinplast page, ARP is written out as "acid regeneration plant (ARP)", for example under the
-  push-pull pickling line animation and in the 3D model list ("Acid regeneration plant (ARP-10)").
+- If zip v26 was uploaded, delete glossary.html from the server (that page was taken out again).
+  assets/abbr.js is used again, so keep it.
+- Short forms are explained where they are written: the first time ETP, ZLD, PP-H, FRP, PLC and so on
+  appear on a page (on the Galvanizing, Wire drawing and Reinplast pages, in each section), the full form
+  follows in brackets, for example "ETP (effluent treatment plant)". ARP is written "acid regeneration
+  plant (ARP)". There is no separate list page and nothing to tap.
 - The look is plainer than before: no shadows, no coloured pills or icons above the section headings, and
   the cards no longer fade in as the page scrolls. On the Reinplast page the eleven pickling house stations
   are a numbered list (number, name and one line) like the other numbered lists.
