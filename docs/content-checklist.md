@@ -33,3 +33,7 @@ The owner does not make copper or aluminium equipment. The Aluminium wire drawin
 - [ ] ETP and ZLD calculator defaults: steam economy 2.5, 3.2 and 3.9 for 3, 4 and 5 effects, MVR 30 kWh per m³ evaporated, ATFD 1.25 kg of steam per kg of water, steam ₹2,500 a tonne and power ₹8 a kWh. Replace any of them with SHIVAS figures from plants built.
 - [ ] High-velocity furnace 3D model (`site/v/hv-furnace.html`): the parts list names Bloom burners and Eclipse ratio controllers. Keep the brand names public, or replace them with "high-velocity burner" and "ratio controller"?
 - [ ] Die box photo in red primer (`site/assets/library/diebox-photo-own-fa22d6fda9_*`): on 23 Nov 2026 the owner asked for the blue and white die box instead, so `diebox-photo-own-be841dd299` now leads everywhere and the red one is only the fourth die box photo in the galleries. Remove it from the site altogether?
+
+## Short forms (added 13 Dec 2026)
+- [ ] "DSQ kettle" in the spin galvanizing plant (division pages and `v/spin-galvanizing.html`): what does DSQ stand for? It is left out of the short forms list (`site/assets/abbr.js`) and `glossary.html` until we know.
+- [ ] Any other short form a visitor might not know: add it to `site/assets/abbr.js` (with its full form and one plain line), then run `python3 tools/build_abbr.py`.

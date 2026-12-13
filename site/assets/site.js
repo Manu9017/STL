@@ -80,6 +80,7 @@
   // scroll reveal: below-the-fold cards and sections fade up once. Progressive: without JS nothing is hidden,
   // and it is skipped for reduced motion and on the three division apps (they manage their own sections).
   function reveal() {
+    return;   /* owner, 13 Dec 2026: no fade-in (part of the "AI look"); kept switched off */
     if (MAIN || !('IntersectionObserver' in window)) return;
     try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) { return; }
     var sel = '.dv,.m3c,.cl a,.ph,.ar,.grp a,.steps li,.trust>div,.v37-quick a,.mini,.bcard,.ab-co,.pp';
@@ -128,6 +129,9 @@
     [].forEach.call(els, function (el) { io.observe(el); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', calcs); else calcs();
+
+  // short forms: the full form on hover or tap, from one list (assets/abbr.js; owner, 13 Dec 2026)
+  if (ME && !window.SHIVAS_ABBR) { var ab = document.createElement('script'); ab.src = ME.replace(/site\.js(\?.*)?$/, '') + 'abbr.js'; document.head.appendChild(ab); }
 
   // settings, then the visitor log (it does nothing until assets/config.js is filled in)
   if (ME && !window.SHIVAS_TRACK) {

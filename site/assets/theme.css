@@ -441,21 +441,76 @@
 :root:not(#_) #rein-house .rh-facts dd{margin:4px 0 0;font-size:14px;line-height:1.45}
 :root:not(#_) #rein-house .rh-acts{display:flex;flex-wrap:wrap;gap:10px}
 :root:not(#_) #rein-house .rh-h{margin:34px 0 12px;font:700 clamp(18px,1.9vw,22px)/1.25 Archivo,"Noto Sans",sans-serif}
-:root:not(#_) #rein-house .rh-steps{list-style:none;counter-reset:rh;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
-:root:not(#_) #rein-house .rh-steps li{counter-increment:rh;display:flex;align-items:baseline;gap:6px;padding:8px 12px 8px 8px;border-radius:999px!important;background:var(--s-card);border:1px solid var(--s-line,#dde5ee);font-size:14px}
-:root:not(#_) #rein-house .rh-steps li::before{content:counter(rh);display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--s-rein);color:#fff;font:700 12px/1 "Noto Sans",sans-serif}
-:root:not(#_) #rein-house .rh-steps small{opacity:.8}
+:root:not(#_) #rein-house .rh-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;margin:0;padding:0}
+:root:not(#_) #rein-house .rh-steps li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+:root:not(#_) #rein-house .rh-steps i{display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:2px!important;background:#0e7c86;color:#fff;font:600 11px/1 "Noto Sans",sans-serif;font-style:normal}
+:root:not(#_) #rein-house .rh-steps b{display:block;font-size:15px;line-height:1.35}
+:root:not(#_) #rein-house .rh-steps span{display:block;font-size:14px;line-height:1.45;color:var(--s-mut,#4f6275)}
 :root:not(#_) #rein-house .rh-strip{align-items:start;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
 :root:not(#_) #rein-house .rh-ph{scroll-snap-align:start;display:block;border-radius:12px!important;overflow:hidden;background:var(--s-card);box-shadow:var(--s-sh)!important;text-decoration:none!important;color:inherit!important}
 :root:not(#_) #rein-house .rh-ph img{display:block;width:100%!important;height:auto!important;aspect-ratio:3/2!important;object-fit:cover!important;max-height:none}
 :root:not(#_) #rein-house .rh-ph span{display:block;padding:8px 10px 10px;font-size:13px;line-height:1.35}
 :root:not(#_) #rein-house .rh-more{margin:18px 0 0;font-size:15px}
 :root:not(#_)[data-theme="dark"] #app[data-brand="rein"] #rein-house{background:var(--s-band)!important}
-:root:not(#_)[data-theme="dark"] #rein-house .rh-steps li{border-color:#24405a}
-@media (max-width:900px){:root:not(#_) #rein-house .rh-grid{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:520px){:root:not(#_) #rein-house .rh-facts{grid-template-columns:1fr}:root:not(#_) #rein-house .rh-strip{grid-auto-columns:72%}:root:not(#_) #rein-house .rh-play{font-size:14px}}
+:root:not(#_)[data-theme="dark"] #rein-house .rh-steps span{color:#a3b5c7}
+@media (max-width:900px){:root:not(#_) #rein-house .rh-grid{grid-template-columns:minmax(0,1fr)}:root:not(#_) #rein-house .rh-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){:root:not(#_) #rein-house .rh-facts{grid-template-columns:1fr}:root:not(#_) #rein-house .rh-steps{grid-template-columns:1fr}:root:not(#_) #rein-house .rh-strip{grid-auto-columns:72%}:root:not(#_) #rein-house .rh-play{font-size:14px}}
 
 /* ============================== 17. WIDE TABLES IN ARTICLES (13 Dec 2026) ==============================
    .post is a grid, so its body took the width of its widest table on phones and the page scrolled sideways.
    With min-width 0 the body keeps the screen width and the table scrolls inside its .tw box. */
 :root:not(#_) .post>*,:root:not(#_) main.wrap>*{min-width:0}
+
+/* ============================== 18. PLAIN LOOK (13 Dec 2026) ==============================
+   Owner: "remove the AI look from the whole website". The template decoration goes: no pill labels with icons,
+   no coloured stripes on top of cards, no soft drop shadows, no cards lifting on hover, no badges on photos,
+   smaller corners. The company colours stay on buttons, tags and text, so the four businesses still read apart. */
+:root:not(#_){--s-sh:none;--s-sh-h:none}
+:root:not(#_)[data-theme="dark"]{--s-sh:none;--s-sh-h:none}
+/* section labels: a plain line of text in the company colour, no pill, no icon, no capitals */
+:root:not(#_) :is(body[data-pt="home"] main>section:not(.hero):not(.hbn)>.wrap>.k,
+  body[data-pt="app"] #app section>.wrap>.eyebrow:first-of-type,
+  body[data-pt="app"] #app section>.wrap>div:first-child>.eyebrow:first-child){
+  display:block!important;width:auto;padding:0!important;margin:0 0 8px!important;border:0!important;border-radius:0!important;background:none!important;
+  font:600 15px/1.3 "Noto Sans",Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+:root:not(#_) :is(body[data-pt="home"] main>section:not(.hero):not(.hbn)>.wrap>.k,
+  body[data-pt="app"] #app section>.wrap>.eyebrow:first-of-type,
+  body[data-pt="app"] #app section>.wrap>div:first-child>.eyebrow:first-child)::before{content:none!important;display:none!important}
+/* headings without the coloured bar beside them */
+:root:not(#_) body:is([data-pt="item"],[data-pt="calc"],[data-pt="hub"],[data-pt="page"]) main>section.sec>h2{display:block}
+:root:not(#_) body:is([data-pt="item"],[data-pt="calc"],[data-pt="hub"],[data-pt="page"]) main>section.sec>h2::before{content:none}
+/* panels and cards: a thin border and small corners, no stripe on top */
+:root:not(#_) body:is([data-pt="item"],[data-pt="calc"],[data-pt="hub"],[data-pt="page"]) main>section.sec:not(.pu-ask),
+:root:not(#_) body[data-pt="item"] .hero,
+:root:not(#_) body:is([data-pt="hub"],[data-pt="page"],[data-pt="calc"]) main>section.hero,
+:root:not(#_) body[data-pt="post"] article.post{border:1px solid var(--s-line)!important;border-radius:6px!important}
+:root:not(#_) body[data-pt="item"] main>section.ask{border-left:0!important;border-radius:6px!important}
+:root:not(#_) :is(.mini[data-div],.bcard,.bfeat){border:1px solid var(--s-line)!important;border-radius:6px!important;transition:border-color .15s!important}
+:root:not(#_) :is(.mini[data-div],.bcard):hover{transform:none!important;border-color:var(--s-line2)!important}
+:root:not(#_) .mini[data-div] .mph{border-radius:4px!important}
+:root:not(#_) body[data-pt="item"] .facts>div{background:var(--s-soft);border:1px solid var(--s-line);border-radius:6px!important}
+:root:not(#_) body[data-pt="item"] .facts>div b{color:var(--s-ink)!important}
+:root:not(#_) body[data-pt="item"] .hero .shot,:root:not(#_) body:is([data-pt="item"],[data-pt="calc"],[data-pt="page"]) main>section.sec :is(.bens>article,.how){border-radius:6px!important}
+/* the company or topic tag is coloured text, not a filled badge */
+:root:not(#_) :is(body[data-pt="item"] .hero .k,body[data-pt="calc"] .hero .k,body[data-pt="post"] .post-h>.k){display:block;padding:0;border-radius:0!important;background:none!important;color:var(--div-x,var(--s-hdg-x))!important;letter-spacing:0!important;text-transform:none!important;font-size:14px!important}
+:root:not(#_) :is(.bcard .bc-k,body[data-pt="home"] #articles .ar-b small){padding:0;background:none!important;border-radius:0!important;letter-spacing:0!important}
+/* home page */
+:root:not(#_) body[data-pt="home"] .hero{background:var(--s-card)!important}
+:root:not(#_) body[data-pt="home"] #how{background:#123150!important}
+:root:not(#_) body[data-pt="home"] :is(#calc .cl a,#articles .ar,#group .grp a,#go .v37-quick a,#what .dv,#enquire .pp,#enquire form.q){border:1px solid var(--s-line)!important;border-radius:6px!important}
+:root:not(#_) body[data-pt="home"] #models3d .m3c{border-radius:6px!important}
+:root:not(#_) body[data-pt="home"] #models3d .m3c::before,
+:root:not(#_) body[data-pt="home"] #photos .ph::before,
+:root:not(#_) body[data-pt="home"] #photos .ph::after{content:none!important}
+:root:not(#_) body[data-pt="home"] :is(#photos .ph,.hmos a,#what .dv-ph){border-radius:4px!important}
+:root:not(#_) body[data-pt="home"] :is(#go .v37-quick a,#models3d .m3c,#calc .cl a,#articles .ar,#group .grp a,#photos .ph,#what .dv):hover{transform:none!important}
+:root:not(#_) body[data-pt="home"] :is(.v37-calc,.v37-first){border-radius:6px!important}
+:root:not(#_) body[data-pt="home"] .hproof a{border-radius:4px!important}
+/* the pickling house section on Reinplast */
+:root:not(#_) #rein-house :is(.rh-3d,.rh-ph){border-radius:6px!important}
+:root:not(#_) #rein-house .rh-facts>div{border:1px solid var(--s-line);border-top:1px solid var(--s-line);border-radius:6px!important}
+:root:not(#_) #rein-house .rh-facts dt{color:var(--s-ink)}
+/* buttons: smaller corners */
+:root:not(#_) :is(.btn,.v31-btn,a.btn,button.btn){border-radius:6px!important}
+:root:not(#_) .bens>article{border-top:1px solid var(--s-line)!important}
+:root:not(#_) body[data-pt="home"] #models3d .m3c,:root:not(#_) body[data-pt="home"] #models3d .m3c:hover{box-shadow:none!important}
