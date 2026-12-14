@@ -1,8 +1,8 @@
 SHIVAS website: notes for the developer (13 Dec 2026)
 
 THE FILE
-SHIVAS-website-final-2026-12-13-v29.zip is the complete new website for www.shivastechnology.com.
-- It replaces every earlier zip (v5 to v28). If one of those is already online, upload this whole zip over it,
+SHIVAS-website-final-2026-12-13-v30.zip is the complete new website for www.shivastechnology.com.
+- It replaces every earlier zip (v5 to v29). If one of those is already online, upload this whole zip over it,
   then delete the file calculators/wire-weight.html from the server: that calculator was removed and its
   page is no longer linked from anywhere.
 - Static files only: HTML, CSS, JavaScript and images. No PHP, no database, no build step.
@@ -98,6 +98,8 @@ CHECKS AFTER UPLOAD
   follows in brackets, for example "ETP (effluent treatment plant)". ARP is written "acid regeneration
   plant (ARP)". Everyday ones such as AC, DC and PLC have no full form. There is no separate list page
   and nothing to tap.
+- The flux regeneration (Galvanizing page animation, /items/flux.html, the plant calculator's chemical table
+  and the galvanizing plant 3D model) names ammonium hydroxide (NH4OH) for the pH step, not NH3.
 - The look is plainer than before: no shadows, no coloured pills or icons above the section headings, and
   the cards no longer fade in as the page scrolls. On the Reinplast page the eleven pickling house stations
   are a numbered list (number, name and one line) like the other numbered lists.
