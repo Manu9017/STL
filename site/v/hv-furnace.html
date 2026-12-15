@@ -2,221 +2,300 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f4e79">
-<title>High-velocity furnace and four-position dryer · 3D model | SHIVAS</title>
-<meta name="description" content="A pulse-fired furnace with two high-velocity burners round a 6.7 m kettle, with the four-position dryer, heat-recovery loop, zinc fume enclosure and gas train. 236 parts you can open and cut away.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1220">
+<title>High-velocity furnace and four-position dryer, 3D model | SHIVAS</title>
+<meta name="claude:search" content="Interactive 3D model of a SHIVAS high-velocity pulse-fired galvanizing furnace with a 6.7 m zinc kettle, a four-position dryer and its heat-recovery loop. Visitors watch the burner flames and gas flows, ride the flue gas or the dryer air, cut sections through the furnace walls and tap any of 236 parts for its data. Dark glass control panels over a lit plant.">
+<meta name="description" content="SHIVAS high-velocity pulse-fired furnace with a 6.7 m kettle, four-position dryer and heat-recovery loop: 236 clickable parts, live burner flames and gas flows, section cuts through the wall build-up.">
 <link rel="canonical" href="https://www.shivastechnology.com/v/hv-furnace.html">
-<meta property="og:type" content="website"><meta property="og:site_name" content="SHIVAS"><meta property="og:title" content="High-velocity furnace and four-position dryer · 3D model | SHIVAS"><meta property="og:description" content="A pulse-fired furnace with two high-velocity burners round a 6.7 m kettle, with the four-position dryer, heat-recovery loop, zinc fume enclosure and gas train. 236 parts you can open and cut away."><meta property="og:url" content="https://www.shivastechnology.com/v/hv-furnace.html"><meta property="og:image" content="https://www.shivastechnology.com/v/img/hv-furnace.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SHIVAS">
+<meta property="og:title" content="High-velocity furnace and four-position dryer, 3D model | SHIVAS">
+<meta property="og:description" content="SHIVAS pulse-fired furnace, 6.7 m kettle, four-position dryer and heat-recovery loop with live flames and gas flows.">
+<meta property="og:url" content="https://www.shivastechnology.com/v/hv-furnace.html">
+<meta property="og:image" content="https://www.shivastechnology.com/v/img/hv-furnace.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: full-bleed 3D stage; header bar on top; system tree left, inspector right (bottom sheets on phones);
-   section + view tools along the bottom. Deliberately one dark theme: a model reads best on a dark ground. Editable from claude.ai chat. */
-:root{
-  --bg:#070C16; --stage:#0A1120; --panel:rgba(10,18,34,.94); --panel2:#111D35; --chip:#16243F; --line:#22355A;
-  --text:#E7EDF9; --muted:#93A4C4; --dim:#5F7398;
-  --red:#E3000F; --red2:#FF4655; --gold:#FFB400; --blue:#43A6E8;
-  --pass:#4FD18B; --fail:#FF6B76; --marg:#FFC24A; --sup:#93A4C4; --info:#6EC6F0;
-  --f-ui:"Archivo","Helvetica Neue",Arial,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-  --r:4px; --lw:300px; --rw:360px;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0B1220;--panel:rgba(12,20,36,.78);--line:rgba(140,190,255,.18);--ink:#EAF2FF;--mute:#9DB0CC;--t1:#3D86FF;--t2:#FF7A1F;--acc:#14E0C8;--warn:#FFC400}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 [hidden]{display:none!important}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 var(--f-ui);overflow:hidden}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-#app{position:fixed;inset:0;background:var(--stage)}
-#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.lb{position:absolute;left:0;top:0;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:auto;cursor:pointer;will-change:transform}
-.lb span{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:2px 6px;font-size:11.5px;font-weight:600;font-stretch:90%;white-space:nowrap}
-.lb span em{font-style:normal;font-family:var(--f-mono);font-size:10px;color:var(--gold);margin-right:5px}
-.lb i{width:1px;height:12px;background:var(--muted)}
-.lv{position:absolute;left:0;top:0;transform:translate(6px,-50%);font:500 10.5px var(--f-mono);color:var(--gold);white-space:nowrap;pointer-events:none;text-shadow:0 0 4px #000,0 0 2px #000}
-.ms{position:absolute;left:0;top:0;transform:translate(-50%,-130%);background:var(--gold);color:#1A1200;font:600 11px var(--f-mono);padding:2px 7px;border-radius:3px;white-space:nowrap;pointer-events:none}
-
-/* header */
-#top{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:12px;
-  padding-block:calc(8px + env(safe-area-inset-top,0px)) 8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  background:var(--panel);border-bottom:1px solid var(--line)}
-#top::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;background:linear-gradient(90deg,var(--red) 0 33.3%,var(--gold) 33.3% 66.6%,var(--blue) 66.6%)}
-.brand{display:flex;flex-direction:column;line-height:1.05;min-width:0}
-.brand b{font-weight:800;font-stretch:118%;letter-spacing:.06em;color:var(--red2);font-size:13px}
-.brand span{font-weight:750;font-stretch:96%;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta{font:500 11px var(--f-mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
-.acts{display:flex;gap:6px;margin-left:auto;flex:none}
-.btn{border:1px solid var(--line);background:var(--panel2);border-radius:var(--r);padding:6px 11px;font-weight:600;font-size:12.5px;white-space:nowrap}
-.btn:hover{border-color:var(--muted)}
-.btn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1A1200}
-.btn.red{background:var(--red);border-color:var(--red);color:#fff}
-
-/* side panels */
-.side{position:absolute;z-index:15;top:calc(66px + env(safe-area-inset-top,0px));bottom:64px;background:var(--panel);border:1px solid var(--line);
-  display:flex;flex-direction:column;backdrop-filter:blur(10px);border-radius:var(--r)}
-#left{left:max(12px,env(safe-area-inset-left,0px));width:var(--lw)}
-#right{right:max(12px,env(safe-area-inset-right,0px));width:var(--rw)}
-.ph{display:flex;align-items:center;gap:8px;padding:10px 12px 8px;border-bottom:1px solid var(--line)}
-.ph h2{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.ph .x{margin-left:auto;border:0;background:none;color:var(--muted);font-size:16px;padding:0 4px;display:none}
-.pb{flex:1;overflow:auto;overscroll-behavior:contain;padding:8px 10px 14px;min-height:0}
-.search{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:7px 9px;font-size:13px}
-.sys{margin-top:6px;border-bottom:1px solid var(--line);padding-bottom:4px}
-.sysh{display:grid;grid-template-columns:auto auto 1fr auto auto;gap:7px;align-items:center;padding:5px 2px}
-.sysh input{margin:0;accent-color:var(--gold)}
-.sw{width:11px;height:11px;border-radius:2px;border:1px solid rgba(255,255,255,.25)}
-.sysh .t{font-weight:650;font-size:13px;cursor:pointer;min-width:0}
-.sysh .n{font:500 10.5px var(--f-mono);color:var(--dim)}
-.sysh .tw{border:0;background:none;color:var(--muted);padding:0 2px;font-size:12px;width:18px}
-.plist{display:none;padding:0 0 4px 20px}
-.sys.open .plist{display:block}
-.pr{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:baseline;width:100%;text-align:left;border:0;background:none;padding:3px 4px;border-radius:3px}
-.pr:hover{background:var(--chip)}
-.pr[aria-current="true"]{background:rgba(255,180,0,.16)}
-.pr .tg{font:600 10.5px var(--f-mono);color:var(--gold);white-space:nowrap}
-.pr .nm{font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pr.off .nm{color:var(--dim);text-decoration:line-through}
-.pidr{grid-template-columns:76px 1fr auto;align-items:center}
-.pidr .pill{font-size:10px;padding:0 5px}
-
-.tabs{display:flex;gap:2px;padding:6px 8px 0;border-bottom:1px solid var(--line)}
-.tabs button{flex:1;border:0;background:none;padding:8px 2px 9px;font-weight:700;font-size:12.5px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
-.tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--red)}
-.empty{color:var(--muted);font-size:13px;padding:6px 2px}
-.card h3{margin:2px 0 4px;font-size:18px;line-height:1.2;font-weight:750;font-stretch:94%;text-wrap:balance}
-.tagrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.tag{font:600 11.5px var(--f-mono);background:var(--chip);color:var(--gold);padding:2px 7px;border-radius:3px}
-.pill{font:600 10.5px var(--f-mono);padding:2px 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
-.st-C{color:var(--pass)}.st-D{color:var(--info)}.st-A{color:var(--marg)}.st-O{color:var(--fail)}
-.kv{display:grid;grid-template-columns:96px 1fr;margin-top:10px;border-top:1px solid var(--line)}
-.kv dt,.kv dd{margin:0;padding:6px 0;border-bottom:1px solid var(--line);font-size:12.5px}
-.kv dt{color:var(--muted);padding-right:8px}
-.kv dd{min-width:0;overflow-wrap:anywhere}
-.kv dd.mono{font-size:11.5px}
-.note{margin-top:10px;font-size:12.5px;background:var(--panel2);border-left:3px solid var(--gold);padding:8px 10px}
-.row-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.sb{border:1px solid var(--line);background:var(--panel2);border-radius:var(--r);padding:5px 9px;font-size:12px;font-weight:600}
-.sb:hover{border-color:var(--muted)}
-.counts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
-.S{font:600 10.5px var(--f-mono);padding:2px 6px;border-radius:2px;white-space:nowrap}
-.S.PASS{color:var(--pass);background:rgba(79,209,139,.12)}.S.FAIL{color:var(--fail);background:rgba(255,107,118,.13)}
-.S.MARGINAL{color:var(--marg);background:rgba(255,194,74,.13)}.S.SUPERSEDED{color:var(--sup);background:rgba(147,164,196,.13)}.S.INFO{color:var(--info);background:rgba(110,198,240,.12)}
-.ck{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px}
-.ck .v{grid-column:2;font:500 11.5px var(--f-mono);color:var(--muted)}
-.ck .c{font:600 10.5px var(--f-mono);color:var(--dim)}
-.dc{padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px}
-.dc b{font-family:var(--f-mono);color:var(--gold);margin-right:6px}
-.dc p{margin:4px 0 0;color:var(--muted)}
-.lnk{color:var(--blue)}
-.filter{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
-.filter button{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:2px 9px;font-size:11.5px}
-.filter button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
-
-/* bottom tools */
-#tools{position:absolute;z-index:16;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:calc(var(--lw) + 24px);right:calc(var(--rw) + 24px);
-  display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
-.grp{display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:3px}
-.grp button{border:0;background:none;border-radius:3px;padding:5px 9px;font-size:12px;font-weight:650;color:var(--muted);white-space:nowrap}
-.grp button:hover{color:var(--text)}
-.grp button[aria-pressed="true"]{background:var(--gold);color:#1A1200}
-#sect{position:absolute;z-index:17;bottom:calc(58px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 32px));
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
-.srow{display:grid;grid-template-columns:28px 1fr 74px 32px;gap:8px;align-items:center;margin:4px 0}
-.srow label{font:600 12px var(--f-mono);color:var(--muted)}
-.srow input[type=range]{width:100%;accent-color:var(--gold)}
-.srow output{font:500 11.5px var(--f-mono);text-align:right}
-.srow input[type=checkbox]{accent-color:var(--gold)}
-.presets{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
-#hint{position:absolute;z-index:14;left:50%;transform:translateX(-50%);top:calc(74px + env(safe-area-inset-top,0px));font-size:11.5px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:4px 10px;border-radius:var(--r);pointer-events:none;white-space:nowrap}
-#load{position:absolute;inset:0;z-index:60;display:grid;place-items:center;background:var(--stage);transition:opacity .4s}
-#load.done{opacity:0;pointer-events:none}
-.ld{width:min(360px,80vw)}
-.ld b{font-weight:800;font-stretch:118%;letter-spacing:.06em;color:var(--red2)}
-.ld h1{margin:4px 0 12px;font-size:24px;font-weight:800;font-stretch:96%}
-.ld .bar{height:3px;background:var(--line)}.ld .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
-.ld p{font:500 11.5px var(--f-mono);color:var(--muted);margin:8px 0 0}
-#mtog{display:none}
-
-@media (max-width:900px){
-  :root{--lw:0px;--rw:0px}
-  .meta,.acts .wide{display:none}
-  .side{top:auto;bottom:0;left:0!important;right:0!important;width:auto!important;height:52%;border-radius:12px 12px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);z-index:30}
-  .side[hidden]{display:none}
-  .ph .x{display:block}
-  #tools{left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
-  #tools::-webkit-scrollbar{display:none}
-  .grp{flex:none}
-  #mtog{display:flex;gap:6px}
-  #hint{display:none}
-}
-@media (prefers-reduced-motion:reduce){#load{transition:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body.following:not(.peek) #speed button{color:#EAF2FF}
+body.following:not(.peek) .shv,body.following:not(.peek) #top,body.following:not(.peek) #compass,body.following:not(.peek) #title{opacity:0!important;pointer-events:none!important;transition:opacity .35s}
+body.following:not(.peek) #speed{opacity:0!important;pointer-events:none!important}body.following:not(.peek) #play{opacity:.6!important}
 </style>
 </head>
 <body>
-<div id="app">
-  <canvas id="cv" aria-label="3D model of the SHIVAS high-velocity pulse-fired furnace, kettle, dryer and heat-recovery loop. Drag to orbit, scroll or pinch to zoom, tap a part to inspect it."></canvas>
-  <div id="labels"></div>
-  <header id="top">
-    <div class="brand"><b>SHIVAS</b><span>HV pulse-fired furnace · kettle 6.7 m · 4-position dryer</span></div>
-    <div class="meta mono" id="metaline">Indicative 3D model of a SHIVAS design</div>
-    <div class="acts">
-      <div id="mtog"><button class="btn" id="bSys" type="button">Systems</button><button class="btn" id="bInfo" type="button">Details</button></div>
-    </div>
-  </header>
-
-  <aside class="side" id="left" aria-label="Systems and parts">
-    <div class="ph"><h2>Systems</h2><button class="x" type="button" data-close="left" aria-label="Close">✕</button></div>
-    <div class="pb">
-      <input class="search" id="q" type="search" placeholder="Find a part or tag (e.g. GAS-02, shield)" autocomplete="off" aria-label="Find a part">
-      <div id="tree"></div>
-    </div>
-  </aside>
-
-  <aside class="side" id="right" aria-label="Details">
-    <div class="ph" style="padding-bottom:0;border:0"><h2>Details</h2><button class="x" type="button" data-close="right" aria-label="Close">✕</button></div>
-    <div class="pb" id="pane"></div>
-  </aside>
-
-  <div id="sect" hidden>
-    <div class="presets" id="spre"></div>
-    <div class="srow"><label for="sx">X</label><input id="sx" type="range" min="-13000" max="5000" step="10" value="0"><output id="ox" class="mono">0</output><input id="ex" type="checkbox" aria-label="Cut along X"></div>
-    <div class="srow"><label for="sy">Y</label><input id="sy" type="range" min="-16000" max="7000" step="10" value="0"><output id="oy" class="mono">0</output><input id="ey" type="checkbox" aria-label="Cut along Y"></div>
-    <div class="srow"><label for="sz">Z</label><input id="sz" type="range" min="-2800" max="13000" step="10" value="0"><output id="oz" class="mono">0</output><input id="ez" type="checkbox" aria-label="Cut along Z"></div>
+<style>
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.glass{background:var(--panel);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#top{position:fixed;left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));display:flex;gap:10px;align-items:flex-start;pointer-events:none;flex-wrap:wrap}
+#top>*{pointer-events:auto}
+#title{padding:8px 14px 8px 8px;display:flex;gap:12px;align-items:center}
+#logo{height:46px;width:auto;background:#fff;border-radius:9px;padding:4px 8px}
+#title h1{margin:0;font:700 18px/1.1 "Space Grotesk",sans-serif;letter-spacing:.2px}
+#title p{margin:3px 0 0;color:var(--mute);font-size:12.5px}
+#kpis{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;padding:8px}
+.k{padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.04);min-width:76px}
+.k b{display:block;font:700 17px/1.15 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.k span{font-size:11px;color:var(--mute)}
+#side{position:fixed;right:calc(12px + env(safe-area-inset-right));top:118px;bottom:96px;width:300px;padding:12px;overflow:auto;transition:transform .25s}
+#side h2{margin:0 0 8px;font:600 14px "Space Grotesk",sans-serif;display:flex;justify-content:space-between;align-items:center}
+#side.hide{transform:translateX(calc(100% + 30px))}
+.st{display:grid;grid-template-columns:10px 1fr auto;gap:2px 8px;align-items:center;padding:6px 6px;border-radius:9px;cursor:pointer}
+.st:hover{background:rgba(255,255,255,.06)}
+.st i{width:10px;height:10px;border-radius:3px}
+.st em{font-style:normal;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.st .bar{grid-column:2/4;height:4px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.st .bar s{display:block;height:100%;background:var(--acc);width:0}
+#bottom{position:fixed;left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;padding:8px}
+.btn{min-height:44px;min-width:44px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.05);display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-weight:600;font-size:13.5px}
+.btn:hover{background:rgba(255,255,255,.1)}
+.btn.on{background:var(--acc);color:#04201C;border-color:transparent}
+.btn svg{width:20px;height:20px}
+#views{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;flex:1;padding:2px;scrollbar-width:none}
+#views::-webkit-scrollbar{display:none}
+#views .btn{scroll-snap-align:start;flex:none}
+.seg{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.seg button{min-height:44px;min-width:40px;border:0;background:transparent;font-weight:600;font-size:13px;padding:0 8px}
+.seg button.on{background:var(--acc);color:#04201C}
+#menu{position:fixed;left:calc(12px + env(safe-area-inset-left));bottom:84px;width:min(360px,calc(100vw - 24px));padding:14px;display:none}
+#menu.open{display:block}
+#menu h3{margin:10px 0 6px;font:600 12.5px Inter;color:var(--mute)}
+#menu h3:first-child{margin-top:0}
+#menu .seg{width:100%}#menu .seg button{flex:1}
+#card{position:fixed;left:calc(12px + env(safe-area-inset-left));top:118px;width:min(340px,calc(100vw - 24px));padding:14px 16px;display:none}
+#card.open{display:block}
+#card h4{margin:0 0 6px;font:700 17px "Space Grotesk",sans-serif;padding-right:40px}
+#card p{margin:4px 0;font-size:13.5px;color:#cfdcf0}
+#card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0;font-size:13px}
+#card dt{color:var(--mute)}#card dd{margin:0;font-weight:600}
+#card .x{position:absolute;right:6px;top:6px}
+.lbl{position:fixed;left:0;top:0;pointer-events:none;transform:translate(-50%,-100%);font:600 12px Inter;padding:3px 8px;border-radius:8px;background:rgba(8,14,26,.82);border:1px solid rgba(255,255,255,.14);white-space:nowrap;color:#fff}
+.lbl small{display:block;font-weight:500;font-size:11px;color:#bcd0ee;font-variant-numeric:tabular-nums}
+.lbl.big{font-size:13px}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#help{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45);padding:20px}
+#help.open{display:flex}
+#help .glass{max-width:460px;padding:18px 20px}
+#help h4{margin:0 0 8px;font:700 18px "Space Grotesk"}
+#help li{margin:4px 0;color:#cfdcf0;font-size:14px}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 40%,#13223D,#070C16);z-index:9}
+#load h2{margin:0;font:700 26px "Space Grotesk",sans-serif}
+#load p{margin:0;color:var(--mute)}
+#load .pb{width:min(320px,70vw);height:6px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+#load .pb s{display:block;height:100%;width:5%;background:linear-gradient(90deg,var(--t1),var(--acc),var(--t2));transition:width .3s}
+/* SHIVAS site: room for the SHIVAS buttons (shivas-bar.js) beside the stations panel; the closed panel no longer peeks under the bottom bar on phones */
+@media (min-width:761px){#side{right:calc(68px + env(safe-area-inset-right))}}
+#side.hide{visibility:hidden}
+#cyc{position:fixed;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}
+#cyc s{display:block;height:100%;background:linear-gradient(90deg,var(--t1),var(--acc));width:0}
+@media (max-width:760px){
+ #title p{display:none}#title h1{font-size:15px}#logo{height:34px}
+ .k{min-width:64px;padding:3px 8px}.k b{font-size:15px}
+ #kpis .opt{display:none}
+ #side{top:auto;bottom:84px;left:12px;right:12px;width:auto;max-height:42vh}
+ #side.hide{transform:translateY(calc(100% + 120px))}
+ #card{top:auto;bottom:84px}
+ .hidem{display:none}
+ #bottom{flex-wrap:wrap;gap:6px}
+ #views{order:9;flex-basis:100%}
+ #side,#card,#menu{bottom:146px}
+}
+</style>
+<style>
+#views button{min-height:44px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-weight:600;font-size:13.5px;white-space:nowrap;flex:none;scroll-snap-align:start}
+#views button:hover{background:rgba(255,255,255,.1)}
+.folb[aria-pressed="true"]{background:var(--acc);color:#04201C;border-color:transparent}
+#folGroup{display:flex;gap:6px;flex:none}
+#side{display:flex;flex-direction:column}
+#side .search{width:100%;min-height:40px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;margin-bottom:8px}
+#tree{overflow:auto;flex:1}
+.sys{border-bottom:1px solid rgba(255,255,255,.06);padding:4px 0}
+.sysh{display:flex;align-items:center;gap:8px;min-height:40px}
+.sysh .tw{border:0;background:none;min-width:28px;min-height:36px;color:var(--mute)}
+.sysh .t{flex:1;font-size:13.5px;cursor:pointer}.sysh .n{font-size:12px;color:var(--mute)}.sysh .sw{width:10px;height:10px;border-radius:3px}
+.sysh input{accent-color:var(--acc);width:18px;height:18px}
+.plist{display:none;padding:2px 0 6px 36px}.sys.open .plist{display:block}
+.pr{display:flex;gap:8px;width:100%;text-align:left;border:0;background:none;padding:6px 4px;border-radius:8px;font-size:12.5px;color:var(--ink)}
+.pr:hover{background:rgba(255,255,255,.06)}.pr[aria-current="true"]{background:rgba(20,224,200,.16)}.pr.off{opacity:.45}
+.pr .tg{color:var(--acc);font-weight:600;min-width:62px}
+#card .card h3{margin:0 40px 6px 0;font:700 17px "Space Grotesk",sans-serif}
+#card .tag{color:var(--acc);font-weight:700;font-size:12px}
+#card .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0;font-size:13px}#card .kv dt{color:var(--mute)}#card .kv dd{margin:0;font-weight:600}
+#card .row-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#card .sb{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-weight:600;font-size:13px}
+#card #pFly{background:var(--acc);color:#04201C;border-color:transparent}
+#card .empty,#card .note{font-size:13.5px;color:#cfdcf0}
+#pane{padding-right:4px}
+#menu .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#menu .tools button,#spre .sb{min-height:40px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-weight:600;font-size:12.5px;padding:0 8px}
+#menu .tools button[aria-pressed="true"]{background:var(--acc);color:#04201C;border-color:transparent}
+#spre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:6px}
+#sect .srow{display:flex;align-items:center;gap:8px;margin:4px 0}#sect input[type=range]{flex:1;accent-color:var(--acc)}#sect output{min-width:60px;font-size:12px;color:var(--mute);text-align:right}
+#menu{max-height:calc(100vh - 220px);overflow:auto}
+.lb{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer}
+.lb span{display:block;background:rgba(8,14,26,.82);border:1px solid rgba(255,255,255,.14);border-radius:8px;color:#fff;font:600 12px Inter,sans-serif;padding:3px 8px;white-space:nowrap}
+.lb em{font-style:normal;color:var(--acc);margin-right:6px}
+.lv{position:absolute;left:0;top:0;font:600 11px Inter,sans-serif;color:#FFC400;white-space:nowrap}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#load.done{opacity:0;pointer-events:none;transition:opacity .5s}
+#side,#card,#menu{bottom:var(--bb,84px)}
+#card{max-height:calc(100vh - 118px - var(--bb,84px) - 12px);overflow:auto}
+body.following:not(.peek) #side,body.following:not(.peek) #menu,body.following:not(.peek) #card,body.following:not(.peek) #kpis{opacity:0;pointer-events:none!important}
+body.following:not(.peek) #bottom{background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.following:not(.peek) #bottom>*:not(#play):not(#folGroup):not(#zz){opacity:0;pointer-events:none!important}
+#bottom>*,#kpis{transition:opacity .3s}
+body.following:not(.peek) #play,body.following:not(.peek) .folb{box-shadow:0 4px 18px rgba(0,0,0,.45);background:rgba(12,20,36,.82)}
+@media (max-width:760px){#side,#card,#menu{bottom:var(--bb,146px)}#folGroup{order:-1;flex-basis:100%}#folGroup .btn{flex:1}#fsBtn{display:none!important}}
+</style>
+<canvas id="cv" aria-label="3D model of the SHIVAS high-velocity pulse-fired furnace, kettle, dryer and heat-recovery loop"></canvas>
+<div id="labels"></div>
+<div id="top">
+  <div id="title" class="glass"><img src="../assets/logo-tech.jpg" alt="SHIVAS Technology Ltd" id="logo"><div><h1>High-velocity furnace and dryer</h1><p id="metaline">Kettle 6.7 m, 2 pulse-fired burners, 4-position dryer, heat-recovery loop</p></div></div>
+  <div id="kpis" class="glass">
+    <div class="k"><b>450<small style="font-size:12px;color:var(--mute)"> °C</small></b><span>Zinc</span></div>
+    <div class="k"><b>2</b><span>Burners</span></div>
+    <div class="k opt"><b>64 t</b><span>Zinc in kettle</span></div>
+    <div class="k opt"><b>100 to 120<small style="font-size:12px;color:var(--mute)"> °C</small></b><span>Dryer air</span></div>
   </div>
-
-  <div id="tools">
-    <div class="grp" id="views" role="group" aria-label="Views"></div>
-    <div class="grp" role="group" aria-label="Overlays">
-      <button type="button" id="tSect" aria-pressed="false">Section</button>
-      <button type="button" id="tFlow" aria-pressed="true">Flow</button>
-      <button type="button" id="tLbl" aria-pressed="true">Labels</button>
-      <button type="button" id="tAll">Show all</button>
-    </div>
-    <div class="grp" role="group" aria-label="Moving parts">
-      <button type="button" id="eRoof" aria-pressed="false">Roof: closed</button>
-      <button type="button" id="eDoorW" aria-pressed="false">West door: closed</button>
-      <button type="button" id="eDoorE" aria-pressed="false">East door: closed</button>
-      <button type="button" id="eHide" aria-pressed="false">Hide enclosure</button>
-      <button type="button" id="dDoors" aria-pressed="false">Dryer doors: closed</button>
-    </div>
-  </div>
-  <div id="hint">Drag to orbit · right-drag to pan · scroll to zoom · tap a part to see what it is</div>
-
-  <div id="load" role="status"><div class="ld"><b>SHIVAS</b><h1>HV Furnace 6700</h1><div class="bar"><i id="ldb"></i></div><p id="ldt">Loading the model</p></div></div>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
-<script>
+<aside id="side" class="glass hide" aria-label="Systems and parts"><h2>Systems and parts <button class="btn" id="sideX" style="min-height:44px;min-width:44px;padding:0" aria-label="Close">✕</button></h2>
+  <input class="search" id="q" type="search" placeholder="Find a part or tag, e.g. GAS-02" autocomplete="off" aria-label="Find a part"><div id="tree"></div></aside>
+<section id="card" class="glass" aria-live="polite"><button class="btn x" id="cardX" aria-label="Close" style="min-width:44px">✕</button><div id="pane"></div></section>
+<div id="menu" class="glass" role="dialog" aria-label="Display options">
+  <h3>Section through the walls</h3><div id="spre"></div>
+  <div id="sect" hidden>
+    <div class="srow"><label for="sx">X</label><input id="sx" type="range" min="-13000" max="5000" step="10" value="0"><output id="ox">0</output><input id="ex" type="checkbox" aria-label="Cut along X"></div>
+    <div class="srow"><label for="sy">Y</label><input id="sy" type="range" min="-16000" max="7000" step="10" value="0"><output id="oy">0</output><input id="ey" type="checkbox" aria-label="Cut along Y"></div>
+    <div class="srow"><label for="sz">Z</label><input id="sz" type="range" min="-2800" max="13000" step="10" value="0"><output id="oz">0</output><input id="ez" type="checkbox" aria-label="Cut along Z"></div>
+  </div>
+  <h3>Enclosure and doors</h3><div class="seg" data-opt="encl"><button data-v="on" class="on">Enclosure shown</button><button data-v="off">Hidden</button></div>
+  <div class="tools" style="margin-top:6px"><button type="button" id="eRoof" aria-pressed="false">Roof: closed</button><button type="button" id="eDoorW" aria-pressed="false">West door: closed</button><button type="button" id="eDoorE" aria-pressed="false">East door: closed</button><button type="button" id="dDoors" aria-pressed="false">Dryer doors: closed</button><button type="button" id="tSect" aria-pressed="false">Section sliders</button><button type="button" id="tAll">Show all parts</button></div>
+  <h3>Labels and effects</h3><div class="seg" data-opt="lbl"><button data-v="timers">Timers</button><button data-v="few" class="on">Main</button><button data-v="all">All</button><button data-v="off">None</button></div>
+  <div class="seg" data-opt="fx" style="margin-top:6px"><button data-v="on" class="on">Flames and flows on</button><button data-v="off">Off</button></div>
+  <h3>Render quality</h3><div class="seg" data-opt="q"><button data-v="eco">Eco</button><button data-v="high">High</button><button data-v="ultra" class="on">Ultra 8K</button></div>
+  <h3>Lighting</h3><div class="seg" data-opt="sky"><button data-v="day" class="on">Day</button><button data-v="dusk">Dusk</button><button data-v="night">Night shift</button></div>
+  <div hidden><button id="tFlow" aria-pressed="true"></button><button id="tLbl" aria-pressed="true"></button><button id="eHide" aria-pressed="false"></button><button id="bSys"></button><button id="bInfo"></button><div id="left"></div><div id="right"></div><div id="hint"></div></div>
+</div>
+<div id="bottom" class="glass">
+  <button class="btn" id="play" aria-label="Play the tour"><svg viewBox="0 0 24 24" fill="currentColor"><path id="playIco" d="M8 5v14l11-7z"/></svg></button>
+  <div class="seg" id="speed" aria-label="Speed"><button data-s="1" class="on">1×</button><button data-s="2">2×</button><button data-s="5">5×</button><button data-s="10">10×</button></div>
+  <div id="views"></div>
+  <button class="btn" id="homeBtn" aria-label="Overview (H)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg></button>
+  <button class="btn" id="stBtn" aria-label="Systems and parts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="hidem">Stations</span></button>
+  <button class="btn" id="optBtn" aria-label="Display options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
+  <button class="btn" id="fsBtn" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="btn hidem" id="helpBtn" aria-label="Help">?</button>
+</div>
+<div id="cyc"><s></s></div>
+<div id="help"><div class="glass"><h4>How to move around</h4><ul>
+<li>Drag to turn the view. Right-drag or two fingers to pan. Scroll or pinch to zoom.</li>
+<li>Double-click or double-tap anything to fly to it. Tap a burner, duct, wall layer or door to see what it is.</li>
+<li>W A S D or the arrow keys slide the view. Q and E go down and up. H goes home.</li>
+<li>Space pauses the flames and flows. F goes full screen. Keys 1 to 9 jump to the views in the bottom bar.</li>
+<li>Press Play for a camera tour of the plant: furnace, burner pit, flue, dryer loop, blower and enclosure. Drag to take over; tap to bring the controls back.</li>
+</ul><button class="btn" id="helpX" style="margin-top:8px">Got it</button></div></div>
+<div id="load"><h2>HV furnace 3D</h2><p id="ldt">Loading the model</p><div class="pb"><s id="ldb"></s></div></div>
+<script>/* SHIVAS surface detail: procedural, world-space textures for every opaque standard material.
+   No UVs needed, the same texel size on every part, no stretching on long members.
+   paint  - orange-peel and soft mottling on painted steel, PP and FRP
+   metal  - brushed streaks on stainless, galvanized and machined parts
+   rough  - pores and blotches on concrete, refractory, brick and floors
+   The fine grain fades with distance, so it never sparkles or shimmers. */
 (function () {
-'use strict';
+  'use strict';
+  var NOISE = [
+    'varying vec3 vSurfW;',
+    'uniform float uSurfUnit; uniform vec3 uSurfK;',
+    'float sH(vec3 p){p=fract(p*0.3183099+0.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}',
+    'float sV(vec3 x){vec3 i=floor(x);vec3 f=fract(x);f=f*f*(3.0-2.0*f);',
+    ' return mix(mix(mix(sH(i),sH(i+vec3(1,0,0)),f.x),mix(sH(i+vec3(0,1,0)),sH(i+vec3(1,1,0)),f.x),f.y),',
+    '  mix(mix(sH(i+vec3(0,0,1)),sH(i+vec3(1,0,1)),f.x),mix(sH(i+vec3(0,1,1)),sH(i+vec3(1,1,1)),f.x),f.y),f.z);}',
+    'vec2 surfN(){ vec3 p=vSurfW*uSurfUnit; float d=length(cameraPosition*uSurfUnit-p); float near=clamp(1.0-d/18.0,0.0,1.0), mid=clamp(1.0-d/70.0,0.0,1.0);',
+    ' float k=uSurfK.z; float n; float r;',
+    ' if(k<0.5){ n=0.62*sV(p*0.9)+0.38*mix(0.5,sV(p*9.0),near); r=sV(p*2.3+7.1); }',
+    ' else if(k<1.5){ vec3 q=vec3(p.x*1.6,p.y*38.0,p.z*1.6); n=0.55*mix(0.5,sV(q),mid)+0.45*sV(p*1.2); r=mix(0.5,sV(q*0.5+3.3),mid); }',
+    ' else { n=0.5*sV(p*0.55)+0.3*sV(p*3.1)+0.2*mix(0.5,sV(p*17.0),near); r=sV(p*4.0+1.7); }',
+    ' return vec2(n,r); }'
+  ].join('\n');
+
+  function kindOf(m) {
+    if (!m.color) return -1;
+    var hsl = {}; m.color.getHSL(hsl);
+    if (m.metalness >= 0.6) return 1;
+    if (hsl.s < 0.12 && m.roughness >= 0.7 && m.metalness < 0.2) return 2;
+    return 0;
+  }
+  var K = [[0.16, 0.16], [0.2, 0.18], [0.32, 0.2]];
+
+  window.__SURF = function (THREE, root, unit) {
+    unit = unit || 1;
+    root.traverse(function (o) {
+      if (o.isDirectionalLight && o.castShadow && o.shadow && !o.userData.surfShadow) { o.userData.surfShadow = 1; o.shadow.normalBias = Math.max(o.shadow.normalBias || 0, 0.02 / unit); }   // no shadow acne crawling over faces
+      if (!o.isMesh || o.isPoints || o.isLine) return;
+      var mats = Array.isArray(o.material) ? o.material : [o.material];
+      for (var i = 0; i < mats.length; i++) {
+        var m = mats[i];
+        if (!m || m.userData.surf !== undefined) continue;
+        if (!(m.isMeshStandardMaterial || m.isMeshPhongMaterial || m.isMeshLambertMaterial)) { m.userData.surf = -1; continue; }
+        if (m.transparent && m.opacity < 0.9) { m.userData.surf = -1; continue; }
+        if (m.emissive && m.emissiveIntensity > 0.45 && (m.emissive.r + m.emissive.g + m.emissive.b) > 0.3) { m.userData.surf = -1; continue; }
+        if (m.userData.liquid) { m.userData.surf = -1; continue; }
+        var k = kindOf(m); m.userData.surf = k; if (k < 0) continue;
+        var amp = K[k][0] * (m.map ? 0.6 : 1), ramp = m.isMeshStandardMaterial ? K[k][1] : 0;
+        (function (m, k, amp, ramp) {
+          var prev = m.onBeforeCompile;
+          m.onBeforeCompile = function (sh, r) {
+            if (prev) prev.call(this, sh, r);
+            sh.uniforms.uSurfUnit = { value: unit };
+            sh.uniforms.uSurfK = { value: new THREE.Vector3(amp, ramp, k) };
+            sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSurfW;')
+              .replace('#include <project_vertex>', '#include <project_vertex>\nvSurfW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+            sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + NOISE)
+              .replace('#include <map_fragment>', '#include <map_fragment>\nvec2 sN = surfN(); diffuseColor.rgb *= 1.0 + uSurfK.x * (sN.x - 0.5) * 2.0;');
+            if (sh.fragmentShader.indexOf('#include <roughnessmap_fragment>') >= 0)
+              sh.fragmentShader = sh.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + uSurfK.y * (sN.y - 0.5) * 2.0, 0.04, 1.0);');
+          };
+          var pk = m.customProgramCacheKey;
+          m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|surf' + k; };
+          m.needsUpdate = true;
+        })(m, k, amp, ramp);
+      }
+    });
+  };
+})();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';
+
+
+// SHIVAS 3D viewer standard: HV pulse-fired furnace, kettle 6.7 m, four-position dryer and heat-recovery loop.
+// colour grade (Ultra): richer saturation, firmer contrast, deeper mid-tones and a soft vignette; highlights are not pushed, so nothing glares
+const GRADE_SHADER = { uniforms: { tDiffuse: { value: null }, sat: { value: 1.38 }, con: { value: 1.17 }, vig: { value: .4 }, gam: { value: 1.12 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+  fragmentShader: 'uniform sampler2D tDiffuse; uniform float sat, con, vig, gam; varying vec2 vUv;\n' +
+    'void main(){ vec3 c=texture2D(tDiffuse,vUv).rgb; float l=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(l),c,sat);\n' +
+    ' c=(c-.5)*con+.5; c=pow(max(c,0.0),vec3(gam)); float r=length((vUv-.5)*vec2(1.0,.85))*1.35; c*=1.0-vig*smoothstep(.35,1.0,r);\n' +
+    ' gl_FragColor=vec4(clamp(c,0.0,1.0),1.0); }' };
+THREE.ColorManagement.enabled = false;   // the model's colours were tuned in three r147 legacy mode
+
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PHONE = () => matchMedia('(max-width: 900px)').matches;
@@ -230,17 +309,17 @@ const sanitize = n => n.replace(/\s/g, '_').replace(/[\[\]\.:\/]/g, '');
 /* ---------------- renderer, scene ---------------- */
 const cv = $('#cv');
 const renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true, powerPreference: 'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-renderer.outputEncoding = THREE.sRGBEncoding;
+
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer._useLegacyLights = true;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.82;
 renderer.localClippingEnabled = true;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#0A1120');
 const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 600);
-const controls = new THREE.OrbitControls(camera, cv);
+const controls = new OrbitControls(camera, cv);
 controls.enableDamping = true; controls.dampingFactor = 0.085; controls.screenSpacePanning = true;
 controls.maxDistance = 140; controls.minDistance = 0.5;
 scene.add(new THREE.HemisphereLight(0xdbe6ff, 0x2a2420, 0.32));
@@ -264,6 +343,33 @@ function perfTexture() {
   for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { x.beginPath(); x.arc(i * 32 + (j % 2 ? 16 : 0) + 8, j * 32 + 16, 7, 0, 7); x.fill(); }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(190, 27); t.encoding = THREE.sRGBEncoding; return t;
 }
+
+/* zinc enclosure: a real colour scheme, so frame, sheeting, doors, hoists and covers read apart (as Kingfield, CIC and KVK build theirs: steel frame,
+   panel walls, safety-yellow lifting doors on electric hoists, motorised roof covers, lit inside) */
+function ribTexture(base, rib, n) {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 8; const x = c.getContext('2d');
+  x.fillStyle = base; x.fillRect(0, 0, 64, 8); x.fillStyle = rib; x.fillRect(40, 0, 14, 8); x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(40, 0, 2, 8); x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(52, 0, 2, 8);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(n, 1); return t;
+}
+const ZEN_STYLE = [
+  ['ZEN-07bG', {c: '#9FD2E6', r: .08, m: .1, o: .35}], ['ZEN-07aG', {c: '#FFB36B', r: .1, m: .1, o: .5, e: '#ff8a3d', ei: .25}], ['ZEN-07aI', {c: '#E9E1C8', r: .9, m: 0}],
+  ['ZEN-07aS', {c: '#121418', r: .9, m: 0}], ['ZEN-07aR', {c: '#5C6F84', r: .5, m: .4}], ['ZEN-07a', {c: '#C6CCD2', r: .3, m: .85, off: true}], ['ZEN-07b', {c: '#F2B33D', r: .45, m: .25, off: true}],
+  ['ZEN-08aC', {c: '#3A3F45', r: .4, m: .7}], ['ZEN-08bC', {c: '#3A3F45', r: .4, m: .7}], ['ZEN-08', {c: '#FF6A13', r: .45, m: .3}],
+  ['ZEN-09aM', {c: '#2D6A4F', r: .5, m: .3}], ['ZEN-09bM', {c: '#2D6A4F', r: .5, m: .3}], ['ZEN-09', {c: '#0E8C96', r: .45, m: .3, rib: ['#0E8C96', '#0A6C74', 40]}],
+  ['ZEN-10a', {c: '#FFF3C4', r: .1, m: 0, e: '#ffe9a8', ei: .9}], ['ZEN-10', {c: '#2B3138', r: .5, m: .5}],
+  ['ZEN-01b', {c: '#2B3138', r: .4, m: .6}], ['ZEN-01', {c: '#1F5FA8', r: .42, m: .45}], ['ZEN-02', {c: '#1F5FA8', r: .42, m: .45}], ['ZEN-03', {c: '#1F5FA8', r: .42, m: .45}],
+  ['ZEN-04a', {c: '#4F6278', r: .45, m: .45}], ['ZEN-04', {c: '#B4C2CF', r: .5, m: .35, rib: ['#B4C2CF', '#8FA1B3', 60]}],
+  ['ZEN-05a', {c: '#D81E1E', r: .4, m: .2}], ['ZEN-05c', {c: '#0E7C86', r: .45, m: .35}], ['ZEN-05w', {c: '#2B3138', r: .45, m: .55}], ['ZEN-05', {c: '#2B3138', r: .45, m: .55}], ['ZEN-06', {c: '#2B3138', r: .45, m: .55}],
+  ['ZEN-11', {c: '#7C8B98', r: .45, m: .55}], ['ZEN-12', {c: '#7C8B98', r: .45, m: .55}], ['ZEN-13a', {c: '#1F5FA8', r: .42, m: .45}], ['ZEN-13b', {c: '#D81E1E', r: .4, m: .3}], ['ZEN-13', {c: '#7C8B98', r: .42, m: .55}],
+  ['ZEN-14a', {c: '#9AA4AD', r: .5, m: .6}], ['ZEN-14', {c: '#D8DDE2', r: .5, m: .2}]];
+function zenStyle(m, tag) {
+  const hit = ZEN_STYLE.find(([p]) => tag === p || tag.startsWith(p + ' ') || tag.startsWith(p)); if (!hit) return;
+  const s = hit[1]; m.color.set(s.c).convertSRGBToLinear(); m.roughness = s.r; m.metalness = s.m;
+  if (s.o) { m.transparent = true; m.opacity = s.o; m.depthWrite = false; }
+  if (s.e) { m.emissive = new THREE.Color(s.e).convertSRGBToLinear(); m.emissiveIntensity = s.ei; }
+  if (s.rib) { m.map = ribTexture(s.rib[0], s.rib[1], s.rib[2]); m.color.set('#ffffff'); }
+  if (s.off) { m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -4; }   // the doors win over the wall they slide against: no flicker
+}
 function makeMat(meta) {
   const [rough, metal] = SYSMAT[meta.system] || [0.6, 0.2];
   const col = new THREE.Color().setRGB(...meta.color).convertSRGBToLinear();
@@ -273,6 +379,7 @@ function makeMat(meta) {
   if (flow) { m.emissive = col.clone(); m.emissiveIntensity = 0.55; m.roughness = 1; m.metalness = 0; }
   if (meta.tag === 'PRC-01') { m.metalness = 0.95; m.roughness = 0.18; m.emissive = new THREE.Color('#ff6a1a'); m.emissiveIntensity = 0.08; }
   if (meta.layer === 'perf') { m.map = perfTexture(); m.color.set('#ffffff'); }
+  if (meta.system === 'enclosure' || /^ZEN/.test(meta.tag || '')) zenStyle(m, meta.tag || '');
   m.userData.e0 = m.emissive.clone(); m.userData.ei0 = m.emissiveIntensity;
   return m;
 }
@@ -297,7 +404,7 @@ async function fetchProgress(url, label) {
   if (!r.body || !total) return r;
   const rd = r.body.getReader(); const parts = []; let got = 0;
   for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length;
-    ldb.style.width = Math.min(100, 100 * got / total).toFixed(0) + '%'; ldt.textContent = `${label} · ${(got / 1e6).toFixed(1)} MB`; }
+    ldb.style.width = Math.min(100, 100 * got / total).toFixed(0) + '%'; ldt.textContent = `${label}, ${(got / 1e6).toFixed(1)} MB`; }
   return new Response(new Blob(parts));
 }
 async function loadModel() {
@@ -315,7 +422,7 @@ Promise.all([fetch('hv-furnace/parts.json').then(r => r.json()), fetch('hv-furna
 .then(([parts, flows, data]) => {
   META = parts.parts; SYSN = parts.systems; FLOWS = flows; DATA = data;
   const byS = {}; for (const k in META) byS[sanitize(k)] = k;
-  loadModel().then(buf => new Promise((res, rej) => new THREE.GLTFLoader().parse(buf, '', res, rej))).then((gltf) => {
+  loadModel().then(buf => new Promise((res, rej) => new GLTFLoader().parse(buf, '', res, rej))).then((gltf) => {
     const root = gltf.scene; root.scale.setScalar(0.001);
     const backs = [];
     root.traverse(o => {
@@ -335,7 +442,7 @@ Promise.all([fetch('hv-furnace/parts.json').then(r => r.json()), fetch('hv-furna
     for (const k in PART) PART[k].on = !META[k].hidden;
     initEnc();
     const nP = Object.keys(META).filter(k => META[k].layer !== 'flow').length;
-    $('#metaline').textContent = `Indicative 3D model of a SHIVAS design · ${nP} parts`;
+    $('#metaline').textContent = `Indicative 3D model of a SHIVAS design, ${nP} parts`;
     buildTree(); buildFlows(); buildLevels(); buildLabels(); applyVis(); renderPane(); go('iso', true);
     ldt.textContent = 'Ready'; $('#load').classList.add('done');
   }).catch(err => { ldt.textContent = 'The model did not load: ' + (err && err.message || err); });
@@ -400,7 +507,7 @@ function select(k, fly) {
   $$('.pr').forEach(b => b.setAttribute('aria-current', b.dataset.k === k ? 'true' : 'false'));
   tab = 'part'; syncTabs(); renderPane();
   if (k && fly) flyToBox(PART[k].box);
-  if (PHONE()) { $('#right').hidden = false; $('#left').hidden = true; }
+  if (k) openCard(); else closeCard();
 }
 function extents(b) {
   const a = T2C(b.min), c = T2C(b.max);
@@ -426,7 +533,7 @@ function renderPane() {
     P.innerHTML = `<div class="card"><div class="tagrow"><span class="tag">${esc(m.tag)}</span></div>
       <h3>${esc(m.title)}</h3>
       <dl class="kv"><dt>Specification</dt><dd>${esc(m.spec)}</dd>${m.material ? `<dt>Material</dt><dd>${esc(m.material)}</dd>` : ''}<dt>Quantity</dt><dd>${esc(m.qty)}</dd><dt>System</dt><dd>${esc(SYSN[m.system])}</dd></dl>
-      <div class="row-btns"><button class="sb" type="button" id="pFly">Fly to</button><button class="sb" type="button" id="pIso">Show only this</button><button class="sb" type="button" id="pHide">Hide</button><button class="sb" type="button" id="pClr">Clear</button></div></div>`;
+      <div class="row-btns"><button class="sb" type="button" id="pFly">Focus</button><button class="sb" type="button" id="pIso">Isolate</button><button class="sb" type="button" id="pHide">Hide</button><button class="sb" type="button" id="pClr">Clear</button></div></div>`;
     $('#pFly').onclick = () => flyToBox(PART[selected].box);
     $('#pIso').onclick = () => { for (const k in PART) PART[k].on = k === selected; for (const s in SYSVIS) SYSVIS[s] = true; $$('.sysh input').forEach(c => c.checked = true); applyVis(); flyToBox(PART[selected].box); };
     $('#pHide').onclick = () => { PART[selected].on = false; applyVis(); };
@@ -480,7 +587,7 @@ function measure(hit) {
     const a = T2C(mpts[0]), b = T2C(mpts[1]);
     const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
     if (!mlabel) { mlabel = document.createElement('div'); mlabel.className = 'ms'; lblBox.appendChild(mlabel); }
-    mlabel.textContent = `${Math.round(Math.hypot(...d)).toLocaleString('en-IN')} mm · ΔX ${Math.round(d[0])} ΔY ${Math.round(d[1])} ΔZ ${Math.round(d[2])}`;
+    mlabel.textContent = `${Math.round(Math.hypot(...d)).toLocaleString('en-IN')} mm, ΔX ${Math.round(d[0])} ΔY ${Math.round(d[1])} ΔZ ${Math.round(d[2])}`;
     mlabel.hidden = false;
   }
 }
@@ -490,12 +597,13 @@ function measure(hit) {
 let flowGroup = null; const streams = []; const flames = [];
 function buildFlows() {
   flowGroup = new THREE.Group(); scene.add(flowGroup);
-  const sg = new THREE.SphereGeometry(0.045, 8, 6);
+  // direction arrows (a slim cone with a short tail), not dots: they show which way the gas moves without pulling the eye
+  const sg = (() => { const c = new THREE.ConeGeometry(0.055, 0.16, 12); c.translate(0, 0.05, 0); const t = new THREE.CylinderGeometry(0.016, 0.016, 0.12, 8); t.translate(0, -0.08, 0); return BufferGeometryUtils.mergeGeometries([c.toNonIndexed(), t.toNonIndexed()]); })();
   FLOWS.paths.forEach(p => {
     const v = p.pts.map(C2T); const seg = []; let L = 0;
     for (let i = 1; i < v.length; i++) { const l = v[i].distanceTo(v[i - 1]); seg.push(l); L += l; }
-    const n = Math.max(4, Math.round(L / 0.32));
-    const im = new THREE.InstancedMesh(sg, new THREE.MeshBasicMaterial({color: p.c, clippingPlanes: planes, transparent: true, opacity: .95}), n);
+    const n = Math.max(2, Math.round(L / 0.85));
+    const im = new THREE.InstancedMesh(sg, new THREE.MeshBasicMaterial({color: p.c, clippingPlanes: planes, transparent: true, opacity: .85}), n);
     flowGroup.add(im); streams.push({v, seg, L, n, im, sp: p.speed * 0.5});
   });
   const tmp = new THREE.Object3D();
@@ -512,11 +620,12 @@ function buildFlows() {
     g.userData.phase = i * Math.PI; scene.add(g); flames.push(g);
   });
 }
+const _up = new THREE.Vector3(0, 1, 0), _sd = new THREE.Vector3();
 function setStream(s, t, tmp) {
   for (let k = 0; k < s.n; k++) {
     let d = ((t * s.sp) + k * s.L / s.n) % s.L, i = 0;
     while (i < s.seg.length - 1 && d > s.seg[i]) { d -= s.seg[i]; i++; }
-    tmp.position.copy(s.v[i]).lerp(s.v[i + 1], Math.min(1, d / s.seg[i])); tmp.updateMatrix(); s.im.setMatrixAt(k, tmp.matrix);
+    tmp.position.copy(s.v[i]).lerp(s.v[i + 1], Math.min(1, d / s.seg[i])); _sd.copy(s.v[i + 1]).sub(s.v[i]).normalize(); tmp.quaternion.setFromUnitVectors(_up, _sd); tmp.updateMatrix(); s.im.setMatrixAt(k, tmp.matrix);
   }
   s.im.instanceMatrix.needsUpdate = true;
 }
@@ -699,7 +808,7 @@ $('#eHide').onclick = () => { SYSVIS.enclosure = !SYSVIS.enclosure; $('#eHide').
   const cb = $('.sys[data-s="enclosure"] .sysh input'); if (cb) cb.checked = SYSVIS.enclosure; applyVis(); };
 
 /* ---------------- phone panels ---------------- */
-function phoneInit() { if (PHONE()) { $('#left').hidden = true; $('#right').hidden = true; } else { $('#left').hidden = false; $('#right').hidden = false; } }
+function phoneInit() {}
 $('#bSys').onclick = () => { const h = $('#left').hidden; $('#left').hidden = !h; if (h) $('#right').hidden = true; };
 $('#bInfo').onclick = () => { const h = $('#right').hidden; $('#right').hidden = !h; if (h) $('#left').hidden = true; };
 $$('[data-close]').forEach(b => b.onclick = () => { $('#' + b.dataset.close).hidden = true; });
@@ -708,23 +817,189 @@ phoneInit(); matchMedia('(max-width: 900px)').addEventListener('change', phoneIn
 /* ---------------- loop ---------------- */
 function resize() { const w = cv.clientWidth, h = cv.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix(); }
 new ResizeObserver(resize).observe(cv); resize();
-const tmp = new THREE.Object3D(); const clock = new THREE.Clock(); let tPrev = 0;
-function frame(now) {
-  const t = clock.getElapsedTime(); stepEnc(Math.min(0.1, t - tPrev)); tPrev = t;
-  if (anim) { let k = Math.min(1, (now - anim.s) / 750); k = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-    camera.position.lerpVectors(anim.p0, anim.p1, k); controls.target.lerpVectors(anim.t0, anim.t1, k); if (k >= 1) anim = null; }
-  if (showFlow && !RM) streams.forEach(s => setStream(s, t, tmp));
-  flames.forEach((g, i) => { const hi = RM ? 1 : (Math.sin(t * Math.PI / 2.4 + g.userData.phase) > 0 ? 1 : 0.55); const fl = RM ? 1 : 1 + .05 * Math.sin(t * 17 + i * 2);
-    g.scale.set(fl * (0.85 + .15 * hi), 0.55 + .45 * hi, fl * (0.85 + .15 * hi)); });
-  glowL.intensity = showFlow ? 0.6 : 0;
-  controls.update(); renderer.render(scene, camera); placeLabels();
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
-})();
-</script>
+/* frame loop moved to the shell below */
 
-</body></html>
-<script defer src="shivas-bar.js" data-name="High-velocity furnace and four-position dryer" data-item="furnace" data-d="top:80px;right:384px" data-p="top:64px;right:12px" data-hint="0"></script>
+/* =====================================================================
+   Shell: bottom bar, stations panel, info card, options, follow the gas, quality, light, film hook
+   ===================================================================== */
+controls.zoomToCursor = true;
+const STD = { tier: 'ultra', sky: 'day', lbl: 'off', speed: 1, playing: false, follow: null, composer: null, mt: 0 };
+const COARSE = matchMedia('(pointer: coarse)').matches;
+const sky = (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 256; return c; })();
+function skyTex(top, mid, bot) { const g = sky.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, top); gr.addColorStop(.55, mid); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(sky); t.needsUpdate = true; return t; }
+const hemi = scene.children.find(o => o.isHemisphereLight);
+const envTex = scene.environment;
+// floor at FFL round the furnace footprint (the pits stay open)
+let floor = null;
+function buildFloor(root) {
+  const b = new THREE.Box3().setFromObject(root), m = 1.2;
+  const sh = new THREE.Shape(); sh.moveTo(-60, -60); sh.lineTo(60, -60); sh.lineTo(60, 60); sh.lineTo(-60, 60); sh.lineTo(-60, -60);
+  const hole = new THREE.Path(); hole.moveTo(b.min.x - .02, -b.max.z - .02); hole.lineTo(b.max.x + .02, -b.max.z - .02); hole.lineTo(b.max.x + .02, -b.min.z + .02); hole.lineTo(b.min.x - .02, -b.min.z + .02); hole.lineTo(b.min.x - .02, -b.max.z - .02); sh.holes.push(hole);
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#8f8a83'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 5000; i++) { const v = 110 + Math.random() * 70 | 0; g.fillStyle = `rgba(${v},${v - 6},${v - 12},.35)`; g.fillRect(Math.random() * 256, Math.random() * 256, 2, 2); }
+  g.strokeStyle = 'rgba(60,60,60,.5)'; g.lineWidth = 2; g.strokeRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(30, 30);
+  floor = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshStandardMaterial({ map: t, color: '#7d7872', roughness: .95, metalness: 0, clippingPlanes: planes }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -.004; floor.receiveShadow = true; scene.add(floor);
+  for (const [x0, z0, x1, z1] of [[b.min.x - m, b.min.z - m, b.max.x + m, b.min.z - m + .1], [b.min.x - m, b.max.z + m - .1, b.max.x + m, b.max.z + m]]) {
+    const s = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, .01, z1 - z0), new THREE.MeshStandardMaterial({ color: '#FFC400', roughness: .7 })); s.position.set((x0 + x1) / 2, .002, (z0 + z1) / 2); scene.add(s); }
+  grid.visible = false;
+}
+// sun shadows on the model
+sun.castShadow = true; Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 90 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+function setSky(m) {
+  STD.sky = m; const night = m === 'night', dusk = m === 'dusk';
+  scene.background = night ? new THREE.Color('#0A1120') : dusk ? skyTex('#2a3f6e', '#c9866a', '#f3c08c') : skyTex('#5d9bd3', '#bcd7ee', '#e6eef4');
+  scene.fog = night ? null : new THREE.Fog(dusk ? '#c99d86' : '#dfe8f0', 60, 200);
+  hemi.intensity = night ? .32 : dusk ? .4 : .5; hemi.color.set(dusk ? '#ffd9b8' : '#dbe6ff');
+  sun.intensity = night ? .55 : dusk ? .95 : 1.12; sun.color.set(night ? '#a9c0ff' : dusk ? '#ffb57a' : '#fff2e0');
+  fill.intensity = night ? .3 : .35; renderer.toneMappingExposure = night ? .8 : dusk ? .83 : .84; scene.environment = envTex;
+  glowL.distance = night ? 14 : 9; if (floor) floor.material.color.set(night ? '#2c2e33' : dusk ? '#6d6660' : '#7d7872');
+  segOn('sky', m);
+}
+function makeComposer() { const w = cv.clientWidth, h = cv.clientHeight, c = new EffectComposer(renderer); c.addPass(new RenderPass(scene, camera));
+  try { const ao = new GTAOPass(scene, camera, w, h); ao.blendIntensity = .75; ao.updateGtaoMaterial({ samples: 16, radius: .35 }); ao.updatePdMaterial({ samples: 16, rings: 4, radius: 6 }); c.addPass(ao); } catch (e) { console.warn('AO not available', e); }
+  c.addPass(new UnrealBloomPass(new THREE.Vector2(w, h), .2, .42, 1.12)); c.addPass(new OutputPass()); c.addPass(new ShaderPass(GRADE_SHADER)); return c; }
+function setTier(t) {
+  STD.tier = t; const dpr = devicePixelRatio || 1, maxT = renderer.capabilities.maxTextureSize || 4096;
+  renderer.setPixelRatio(t === 'eco' ? Math.min(dpr, 1) : t === 'high' ? Math.min(dpr, 2) : Math.min(dpr * 1.5, 3));
+  renderer.shadowMap.enabled = t !== 'eco'; sun.castShadow = t !== 'eco';
+  const n = Math.min(maxT, t === 'ultra' ? (PHONE() ? 4096 : 8192) : t === 'high' ? 4096 : 1024);
+  if (sun.shadow.mapSize.x !== n) { sun.shadow.mapSize.set(n, n); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
+  scene.traverse(o => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.needsUpdate = true); });
+  if (t === 'ultra' && !STD.composer) STD.composer = makeComposer();
+  resize2(); segOn('q', t);
+}
+function segOn(opt, v) { $$(`#menu [data-opt="${opt}"] button`).forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
+
+/* label modes: Timers shows the followed stream, Main the key parts, All adds levels, None nothing */
+function setLbl(v) { STD.lbl = v; showLbl = v === 'few' || v === 'all'; showLev = v === 'all'; if (levels.grp) levels.grp.visible = showLev; segOn('lbl', v); }
+
+/* info card */
+function openCard() { $('#card').classList.add('open'); if (PHONE()) hideSide(); }
+function closeCard() { $('#card').classList.remove('open'); }
+$('#cardX').onclick = () => select(null);
+
+/* stations panel (systems and parts), options menu */
+function hideSide() { $('#side').classList.add('hide'); $('#stBtn').classList.remove('on'); }
+$('#stBtn').onclick = () => { const s = $('#side'); const h = !s.classList.contains('hide'); s.classList.toggle('hide', h); $('#stBtn').classList.toggle('on', !h); if (!h && PHONE()) closeCard(); };
+$('#sideX').onclick = hideSide;
+function declutter() { $('#menu').classList.remove('open'); $('#optBtn').classList.remove('on'); hideSide(); }
+$('#optBtn').onclick = () => { const m = $('#menu'); m.classList.toggle('open'); $('#optBtn').classList.toggle('on', m.classList.contains('open')); };
+document.addEventListener('pointerdown', e => { const m = $('#menu'); if (m.classList.contains('open') && !m.contains(e.target) && !$('#optBtn').contains(e.target)) { m.classList.remove('open'); $('#optBtn').classList.remove('on'); } });
+const soon = () => { clearTimeout(STD.mt); STD.mt = setTimeout(declutter, 900); };
+$$('#menu [data-opt] button').forEach(b => b.onclick = () => { const o = b.parentNode.dataset.opt, v = b.dataset.v;
+  if (o === 'q') setTier(v); else if (o === 'sky') setSky(v); else if (o === 'lbl') setLbl(v);
+  else if (o === 'fx') { showFlow = v === 'on'; $('#tFlow').setAttribute('aria-pressed', showFlow); applyVis(); segOn('fx', v); }
+  else if (o === 'encl') { SYSVIS.enclosure = v !== 'off'; const cb = $('.sys[data-s="enclosure"] .sysh input'); if (cb) cb.checked = SYSVIS.enclosure; applyVis(); segOn('encl', v); }
+  soon(); });
+$$('#menu .tools button, #menu #spre button').forEach(b => b.addEventListener('click', soon));
+$('#views').addEventListener('click', () => { $('#menu').classList.remove('open'); $('#optBtn').classList.remove('on'); if (STD.follow) setFollow(null); });
+['side', 'card', 'menu'].forEach(id => $('#' + id).addEventListener('wheel', e => e.stopPropagation(), { passive: true }));
+
+/* play, speed */
+function syncPlay() { $('#playIco').setAttribute('d', STD.playing ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5v14l11-7z'); $('#play').classList.toggle('on', STD.playing); $('#play').setAttribute('aria-label', STD.playing ? 'Pause' : 'Play'); }
+$('#play').onclick = () => setFollow(STD.follow ? null : 'tour');
+$$('#speed button').forEach(b => b.onclick = () => { STD.speed = +b.dataset.s; $$('#speed button').forEach(x => x.classList.toggle('on', x === b)); });
+
+/* play: a camera tour of the plant. The gas and air cannot be ridden, so Play shows the plant: it moves from view to view with a slow orbit at each */
+const TOUR = { order: ['iso', 'furnace', 'pit', 'flue', 'loop', 'dryer', 'blower', 'enc'], i: 0, t: 0, hold: 7 };
+const FOL = { pts: null };
+function setFollow(k) {
+  STD.follow = k ? 'tour' : null; STD.playing = !!k; document.body.classList.toggle('following', !!k); syncPlay();
+  if (!k) return;
+  declutter(); closeCard(); if (!showFlow) { showFlow = true; applyVis(); }
+  TOUR.i = 0; TOUR.t = 0; go(TOUR.order[0]);
+}
+const _fp = new THREE.Vector3(), _fa = new THREE.Vector3();
+function along(d, out) { let i = 0; d = ((d % FOL.L) + FOL.L) % FOL.L; while (i < FOL.seg.length - 1 && d > FOL.seg[i]) { d -= FOL.seg[i]; i++; } return out.copy(FOL.pts[i]).lerp(FOL.pts[i + 1], Math.min(1, d / FOL.seg[i])); }
+const OCC2 = { t: 0, ray: new THREE.Raycaster(), faded: new Map(), clones: new Map() };
+function occFade(m) { let c = OCC2.clones.get(m); if (!c) { c = m.clone(); c.transparent = true; c.opacity = Math.min(m.opacity, .14); c.depthWrite = false; OCC2.clones.set(m, c); } return c; }
+function occRestore() { OCC2.faded.forEach((f, mesh) => mesh.material = f.orig); OCC2.faded.clear(); }
+function occTick2(dt) {
+  if (true) { if (OCC2.faded.size) occRestore(); return; }
+  OCC2.t += dt; if (OCC2.t < .15) return; OCC2.t = 0;
+  const now = performance.now(), from = camera.position, subj = controls.target, dir = subj.clone().sub(from), d = dir.length(); dir.normalize();
+  OCC2.ray.set(from, dir); OCC2.ray.near = .05; OCC2.ray.far = Math.max(.05, d - .4);
+  const hits = OCC2.ray.intersectObjects(pickables.filter(o => o.visible), false);
+  for (const h of hits) { const m = h.object; const f = OCC2.faded.get(m); if (f) f.last = now; else { OCC2.faded.set(m, { orig: m.material, last: now }); m.material = occFade(m.material); } }
+  OCC2.faded.forEach((f, m) => { if (now - f.last > 700) { m.material = f.orig; OCC2.faded.delete(m); } });
+}
+const _orb = new THREE.Vector3();
+function followTick(dt) {
+  occTick2(dt);
+  if (STD.follow !== 'tour') return;
+  TOUR.t += dt * Math.min(STD.speed, 3);
+  if (!anim) { _orb.copy(camera.position).sub(controls.target).applyAxisAngle(new THREE.Vector3(0, 1, 0), dt * .05 * Math.min(STD.speed, 3)); camera.position.copy(controls.target).add(_orb); }
+  if (TOUR.t > TOUR.hold) { TOUR.t = 0; TOUR.i = (TOUR.i + 1) % TOUR.order.length; go(TOUR.order[TOUR.i]); }
+}
+// a tap brings the controls back for a few seconds; only a real drag stops following
+const DRAG = { on: false, moved: false, x: 0, y: 0 }; let PEEK_T = 0;
+function peek() { if (!document.body.classList.contains('following')) return; document.body.classList.add('peek'); clearTimeout(PEEK_T); PEEK_T = setTimeout(() => document.body.classList.remove('peek'), 4000); }
+cv.addEventListener('pointerdown', e => { DRAG.on = true; DRAG.moved = false; DRAG.x = e.clientX; DRAG.y = e.clientY; peek(); });
+addEventListener('pointermove', e => { if (DRAG.on && !DRAG.moved && Math.hypot(e.clientX - DRAG.x, e.clientY - DRAG.y) > 8) { DRAG.moved = true; anim = null; if (STD.follow) setFollow(null); } });
+addEventListener('pointerup', () => { DRAG.on = false; });
+cv.addEventListener('wheel', () => { anim = null; if (STD.follow) setFollow(null); }, { passive: true });
+
+/* keys */
+const toggleFs = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
+$('#fsBtn').onclick = toggleFs; $('#homeBtn').onclick = () => { setFollow(null); go('iso'); };
+$('#helpBtn').onclick = () => $('#help').classList.add('open'); $('#helpX').onclick = () => $('#help').classList.remove('open');
+try { if (localStorage.getItem('shv3d.help') !== '1') { $('#help').classList.add('open'); localStorage.setItem('shv3d.help', '1'); } } catch (e) {}
+const kv = new THREE.Vector3(), kr = new THREE.Vector3(), UPV = new THREE.Vector3(0, 1, 0);
+addEventListener('keydown', e => { if (e.target.closest('input,select,textarea')) return; const k = e.key;
+  if (k === 'Escape') { if ($('#help').classList.contains('open')) $('#help').classList.remove('open'); else if ($('#card').classList.contains('open')) select(null); else if (STD.follow) setFollow(null); else declutter(); return; }
+  if (k === 'f' || k === 'F') return toggleFs(); if (k === 'h' || k === 'H') { setFollow(null); return go('iso'); }
+  if (k === ' ') { e.preventDefault(); return setFollow(STD.follow ? null : 'tour'); }
+  if (/^[1-9]$/.test(k)) { const b = $$('#views button')[+k - 1]; if (b) b.click(); return; }
+  const mv = { w: [0, 1, 0], s: [0, -1, 0], a: [-1, 0, 0], d: [1, 0, 0], ArrowUp: [0, 1, 0], ArrowDown: [0, -1, 0], ArrowLeft: [-1, 0, 0], ArrowRight: [1, 0, 0], q: [0, 0, -1], e: [0, 0, 1] }[k.length === 1 ? k.toLowerCase() : k];
+  if (!mv) return; e.preventDefault(); anim = null; if (STD.follow) setFollow(null);
+  const d = camera.position.distanceTo(controls.target), s = Math.max(.1, d * .05); kv.subVectors(controls.target, camera.position).setY(0).normalize(); kr.crossVectors(kv, UPV).normalize();
+  const m = new THREE.Vector3().addScaledVector(kr, mv[0] * s).addScaledVector(kv, mv[1] * s); m.y = mv[2] * s; camera.position.add(m); controls.target.add(m); });
+function setBB() { document.documentElement.style.setProperty('--bb', ($('#bottom').offsetHeight + 20) + 'px'); }
+const _resize = resize;
+function resize2() { _resize(); if (STD.composer) { STD.composer.setPixelRatio(renderer.getPixelRatio()); STD.composer.setSize(cv.clientWidth, cv.clientHeight); } setBB(); }
+addEventListener('resize', resize2);
+
+/* loop */
+const tmp = new THREE.Object3D(); let T = 0, last = performance.now();
+function stepAll(dt) {
+  T += dt * STD.speed;   // the gas and air always move; Play runs the tour
+  stepEnc(dt);
+  if (anim) { let k = Math.min(1, (performance.now() - anim.s) / 750); k = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    camera.position.lerpVectors(anim.p0, anim.p1, k); controls.target.lerpVectors(anim.t0, anim.t1, k); if (k >= 1) anim = null; }
+  followTick(dt);
+  if (showFlow) streams.forEach(s => setStream(s, T, tmp));
+  flames.forEach((g, i) => { const hi = Math.sin(T * Math.PI / 2.4 + g.userData.phase) > 0 ? 1 : 0.55, fl = 1 + .05 * Math.sin(T * 17 + i * 2);
+    g.scale.set(fl * (0.85 + .15 * hi), 0.55 + .45 * hi, fl * (0.85 + .15 * hi)); });
+  glowL.intensity = showFlow ? (STD.sky === 'night' ? 1.1 : 0.6) : 0;
+  controls.update();
+}
+function render() { if (STD.composer && STD.tier === 'ultra') STD.composer.render(); else renderer.render(scene, camera); placeLabels(); }
+function loop(now) { requestAnimationFrame(loop); if (window.__filmMode) return; const dt = Math.min(.05, (now - last) / 1000); last = now; stepAll(dt); render(); }
+window.__film = { step(t, dt = 1 / 30) { const n = Math.max(1, Math.round(t / dt)); for (let i = 0; i < n; i++) stepAll(dt); },
+  shot(p, t, fov) { anim = null; setFollow(null); camera.position.set(...p); controls.target.set(...t); if (fov) { camera.fov = fov; camera.updateProjectionMatrix(); } controls.update(); },
+  frame(q) { if (q && q !== STD.tier) setTier(q); render(); return cv.toDataURL('image/jpeg', .92); } };
+window.__std = { setTier, setSky, setLbl, setFollow, go, select, STD, PART };
+// the model is ready when its parts are in; then start the standard defaults
+const _wait = setInterval(() => { if (!Object.keys(PART).length) return; clearInterval(_wait);
+  const root = PART[Object.keys(PART)[0]].meshes[0]; let r = root; while (r.parent && r.parent !== scene) r = r.parent; buildFloor(r);
+  for (const k in PART) PART[k].meshes.forEach(m => { m.castShadow = true; m.receiveShadow = true; });
+  setTier('ultra'); setSky('day'); setSky(STD.sky); setLbl('off'); antiGlare(scene); if (window.__SURF) { window.__SURF(THREE, scene, 1); setInterval(() => window.__SURF(THREE, scene, 1), 4000); } syncPlay(); setBB(); }, 100);
+requestAnimationFrame(t => { last = t; loop(t); });
+
+
+// look: richer, deeper colours with the reflections kept; only razor-sharp sun highlights are softened, so nothing blinds
+function antiGlare(root) { const seen = new Set(); root.traverse(o => { if (!o.isMesh) return; for (const m of [].concat(o.material)) { if (!m || !m.isMeshStandardMaterial || seen.has(m)) continue; seen.add(m);
+  if (m.userData && (m.userData.liquid || m.userData.keepShine)) continue;
+  if (m.metalness < .5 && m.roughness < .3) m.roughness = .3; if (m.metalness >= .5 && m.roughness < .22) m.roughness = .22;
+  m.envMapIntensity = Math.min(m.envMapIntensity ?? 1, m.metalness >= .5 ? .8 : .5);
+  if (!m.transparent && m.color) { const h = {}; m.color.getHSL(h); if (h.s > .08) m.color.setHSL(h.h, Math.min(1, h.s * 1.22 + .04), h.l * .9); else m.color.setHSL(h.h, h.s, h.l * .93); } } }); }
+
+
+</script>
+<script defer src="shivas-bar.js" data-name="High-velocity furnace and four-position dryer" data-item="furnace" data-d="top:118px;right:12px" data-p="top:146px;right:8px" data-hint="0"></script>
 </body>
 </html>

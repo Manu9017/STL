@@ -1,8 +1,8 @@
-SHIVAS website: notes for the developer (13 Dec 2026)
+SHIVAS website: notes for the developer (15 Dec 2026)
 
 THE FILE
-SHIVAS-website-final-2026-12-13-v30.zip is the complete new website for www.shivastechnology.com.
-- It replaces every earlier zip (v5 to v29). If one of those is already online, upload this whole zip over it,
+SHIVAS-website-final-2026-12-15-v31.zip is the complete new website for www.shivastechnology.com.
+- It replaces every earlier zip (v5 to v30). If one of those is already online, upload this whole zip over it,
   then delete the file calculators/wire-weight.html from the server: that calculator was removed and its
   page is no longer linked from anywhere.
 - Static files only: HTML, CSS, JavaScript and images. No PHP, no database, no build step.
@@ -100,6 +100,12 @@ CHECKS AFTER UPLOAD
   and nothing to tap.
 - The flux regeneration (Galvanizing page animation, /items/flux.html, the plant calculator's chemical table
   and the galvanizing plant 3D model) names ammonium hydroxide (NH4OH) for the pH step, not NH3.
+- Twelve 3D models in /v/ are new versions (everything except the pickling house): richer surfaces, and the
+  galvanizing plant, spin galvanizing, acid room and high-velocity furnace models have a Stations panel and
+  start at the highest quality. If only those changed since v30, uploading the twelve v/*.html files is enough
+  (leave v/hv-furnace/, v/img/, v/pickling-house* and v/shivas-bar.js as they are). Four of them load three.js
+  from cdn.jsdelivr.net, like the pickling house model, so a Content-Security-Policy on the host must allow it.
+  Check: https://www.shivastechnology.com/v/hdg-plant.html shows the plant within a few seconds.
 - The look is plainer than before: no shadows, no coloured pills or icons above the section headings, and
   the cards no longer fade in as the page scrolls. On the Reinplast page the eleven pickling house stations
   are a numbered list (number, name and one line) like the other numbered lists.
