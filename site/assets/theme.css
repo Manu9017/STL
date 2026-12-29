@@ -84,23 +84,23 @@ header.top .gl{display:none}
   .dsw b{font-size:13px}
   :is(header.top,header.nav) :is(.ib:not(.v42-mb),.srch-btn,.thm){width:40px}
   body:not([data-pt="home"]) header.top .v42-mb{width:40px;padding:0;gap:0;justify-content:center;font-size:0}
-  body:not([data-pt="home"]) header.top .btn{margin-left:4px;padding:0 13px;font-size:0}
+  body:not([data-pt="home"]) header.top .btn{margin-left:4px;padding:0 13px;gap:0;font-size:0}
   body:not([data-pt="home"]) header.top .btn::after{content:"Quote";font-size:15px}
 }
 @media (max-width:359px){.dsw>*{padding-left:3px;padding-right:3px}.dsw b{font-size:12px}.dsw small{font-size:10.5px}:is(header.top,header.nav) :is(.ib:not(.v42-mb),.srch-btn,.thm){width:36px}}
-@media print{header.top,header.nav,.dock,.to-top,.totop,.menu{display:none!important}}
+@media print{header.top,header.nav,.dock,.to-top,.totop,.menu,.sv-bar{display:none!important}}
 
 /* ==================== BUTTONS ====================
    One family. Amber is the one main action on a page, the rest are outlined. */
-.btn,.v31-btn,.pill-cta,.ghost,.c39-btn,.wa:not(.ib):not(.dock .wa){
+.btn,.v31-btn,.pill-cta,.ghost,.wa:not(.ib):not(.dock .wa){
   display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;
   border:1px solid var(--line2);background:var(--bg);color:var(--fg);
   font:600 16px/1.25 var(--f-body);text-align:center;text-decoration:none;cursor:pointer;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color .12s,transform .12s;
 }
-.btn svg,.c39-btn svg{flex:0 0 auto}
-:is(.btn,.v31-btn,.pill-cta,.ghost,.c39-btn,.wa:not(.ib)):hover{background:var(--soft)}
-:is(.btn,.v31-btn,.pill-cta,.ghost,.c39-btn,.wa:not(.ib)):active{transform:scale(.96)}
+.btn svg{flex:0 0 auto}
+:is(.btn,.v31-btn,.pill-cta,.ghost,.wa:not(.ib)):hover{background:var(--soft)}
+:is(.btn,.v31-btn,.pill-cta,.ghost,.wa:not(.ib)):active{transform:scale(.96)}
 :is(.btn.amber,.btn.pri,.v31-btn.pri,.pill-cta){background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
 :is(.btn.amber,.btn.pri,.v31-btn.pri,.pill-cta):hover{background:#d6930c;border-color:#d6930c}
 :is(.btn,.wa,.ghost).sm{min-height:40px;padding:0 15px;font-size:15px}
@@ -113,7 +113,7 @@ header.top .gl{display:none}
 :is(.tlink,.card-btn,.xp-more,.flow-more,.spot-w,.range-more a,.rel-more a,.more a,.go):hover{text-decoration-thickness:2px}
 .rel-more{margin:22px 0 0}
 /* the one corner on the site: 2 px on things you press or type in */
-:root:not(#_) :is(.btn,.v31-btn,.pill-cta,.ghost,.c39-btn,.wa:not(.ib),.xp-ctl .ib,.v55-play,input:not([type=range]):not([type=checkbox]),select,textarea){border-radius:2px!important}
+:root:not(#_) :is(.btn,.v31-btn,.pill-cta,.ghost,.wa:not(.ib),.xp-ctl .ib,.v55-play,input:not([type=range]):not([type=checkbox]),select,textarea){border-radius:2px!important}
 
 /* ==================== FORMS ==================== */
 form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;align-content:start}
@@ -128,11 +128,24 @@ form.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;
 .q .qnote{display:block;margin:0;font-size:14px;color:var(--muted)}
 .q .qnote a{color:inherit}
 .q .qbtn{grid-column:1/-1;justify-self:start}
+.q .qacts{display:flex;flex-wrap:wrap;gap:10px}
 .q .qout{display:grid;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
 .q .qout[hidden]{display:none}
 .q .qout p{margin:0}
 .q .qout :is(.r,.row){display:flex;flex-wrap:wrap;gap:10px}
-@media (max-width:640px){form.q{grid-template-columns:minmax(0,1fr)}.q .qbtn{justify-self:stretch}}
+@media (max-width:640px){form.q{grid-template-columns:minmax(0,1fr)}.q .qbtn{justify-self:stretch}.q .qacts .btn{flex:1 1 auto}}
+
+/* ==================== CONTACT LINES ==================== */
+.cline{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;padding:11px 0 12px;border-top:1px solid var(--line2)}
+.cline:last-child{border-bottom:1px solid var(--line2)}
+.cline>span{color:var(--muted)}
+.cline .v{display:grid;gap:5px;min-width:0;overflow-wrap:anywhere}
+.cline .v>:is(p,span){display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;margin:0}
+.cline .v>b{font-weight:600}
+.cline a{color:var(--fg);text-underline-offset:3px}
+.cline a.tel{font-weight:600;text-decoration:none}
+@media (max-width:760px){.cline a{padding:5px 0}}
+@media (max-width:480px){.cline{grid-template-columns:minmax(0,1fr);gap:2px}}
 
 /* sliders: a line and a square handle; scripts set --fill where the part before the handle is coloured */
 input[type=range]{--r:var(--acc,var(--navy));-webkit-appearance:none;appearance:none;display:block;width:100%;height:32px;margin:0;background:none;cursor:pointer}
@@ -206,5 +219,18 @@ footer.foot,footer.v31-foot{margin:0;padding:52px 0 34px;border:0;background:var
 :is(.to-top,.totop):is(.on,.show){opacity:1;pointer-events:auto}
 :is(.to-top,.totop):hover{background:var(--soft)}
 @media (max-width:760px){:is(body[data-pt="home"],body[data-pt="app"]) :is(.to-top,.totop){right:12px;bottom:calc(68px + env(safe-area-inset-bottom,0px))}}
+/* the one-time question about visit records (assets/track.js): a strip across the foot of the screen */
+.sv-bar{position:fixed;left:0;right:0;bottom:0;z-index:57;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px max(20px,calc((100vw - 1240px)/2)) calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg);color:var(--fg);border-top:1px solid var(--line2);font-size:15px;line-height:1.5}
+.sv-bar p{flex:1 1 420px;max-width:92ch;margin:0}
+.sv-bar a{color:var(--fg);text-underline-offset:3px}
+.sv-b{display:flex;gap:10px}
+@media (max-width:760px){
+  .sv-bar{padding-left:16px;padding-right:16px}
+  .sv-bar p{flex-basis:100%}
+  .sv-b{flex:1 1 100%}
+  .sv-b .btn{flex:1 1 0}
+  /* the preview card stands clear of the phone bar */
+  body:is([data-pt="home"],[data-pt="app"]){--spv-bottom:64px}
+}
 .skip{position:absolute;left:12px;top:-80px;z-index:200;padding:12px 16px;background:var(--amber);color:var(--on-amber);font:600 16px/1.2 var(--f-body);text-decoration:none}
 .skip:focus{top:12px}

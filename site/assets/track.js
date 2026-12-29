@@ -117,15 +117,9 @@
 
   /* ---------- the one-time question ---------- */
   function ask() {
-    var st = document.createElement('style');
-    st.textContent = '.sv-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--spv-bottom,0px) + 12px + env(safe-area-inset-bottom,0px));z-index:9999;width:min(680px,calc(100% - 24px));display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 14px;border-radius:12px;background:#0b1622;color:#e7edf3;border:1px solid #2d4860;box-shadow:0 12px 40px rgba(0,0,0,.35);font:14px/1.45 "Archivo","Helvetica Neue",Arial,sans-serif}' +
-      '.sv-bar p{margin:0;flex:1 1 300px}.sv-bar a{color:#ffc35a}.sv-bar .sv-b{display:flex;gap:8px;margin-left:auto}' +
-      '.sv-bar button{font:600 13px/1 inherit;font-family:inherit;min-height:38px;padding:0 16px;border-radius:999px;cursor:pointer;border:1px solid #2d4860;background:transparent;color:#e7edf3}' +
-      '.sv-bar button.y{background:#e8a317;border-color:#e8a317;color:#111}';
-    document.head.appendChild(st);
     var bar = document.createElement('div'); bar.className = 'sv-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Visit records');
-    bar.innerHTML = '<p>SHIVAS records which pages are visited, from what device, country and company network, so we can follow up enquiries. <a href="' + ROOT + 'privacy.html">Privacy</a></p><div class="sv-b"><button type="button" class="n">No thanks</button><button type="button" class="y">OK</button></div>';
-    bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; choose(b.className === 'y' ? 'yes' : 'no'); bar.remove(); });
+    bar.innerHTML = '<p>SHIVAS records which pages are visited, from what device, country and company network, so we can follow up enquiries. <a href="' + ROOT + 'privacy.html">Privacy</a></p><div class="sv-b"><button type="button" class="btn n">No thanks</button><button type="button" class="btn amber y">OK</button></div>';
+    bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; choose(b.classList.contains('y') ? 'yes' : 'no'); bar.remove(); });
     (document.body || document.documentElement).appendChild(bar);
   }
   function choose(v) {
