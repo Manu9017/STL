@@ -12,8 +12,8 @@
  "r-wirepick-model-own-house": {
   "type": "model",
   "tag": "3D model",
-  "alt": "3D model: Automatic wire rod pickling and phosphating house: the whole line in its PP tunnel, from the load end",
-  "config": "Automatic wire rod pickling and phosphating house: the whole line in its PP tunnel, from the load end",
+  "alt": "3D model: Automatic wire rod pickling and phosphating house from the load end: raw coils, bay crane, the process tunnel and the transporters above it",
+  "config": "Automatic wire rod pickling and phosphating house from the load end: raw coils, bay crane, the process tunnel and the transporters above it",
   "verified": true,
   "preview": "assets/own/r-wirepick-model-own-house_PREVIEW.webp",
   "preview_w": 400,
@@ -28,8 +28,8 @@
  "r-wirepick-model-own-load": {
   "type": "model",
   "tag": "3D model",
-  "alt": "3D model: Load end: a twin frame with two coils on the stand, beside the tunnel door",
-  "config": "Load end: a twin frame with two coils on the stand, beside the tunnel door",
+  "alt": "3D model: Load end: the hanger stand, the spare twin hangers and the doors of the process tunnel",
+  "config": "Load end: the hanger stand, the spare twin hangers and the doors of the process tunnel",
   "verified": true,
   "preview": "assets/own/r-wirepick-model-own-load_PREVIEW.webp",
   "preview_w": 400,

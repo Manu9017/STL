@@ -28,7 +28,7 @@
     apply();
   }
   // ---- section bar (division pages)
-  var SECS = [['dip', 'How it works'], ['kettle', 'Kettles'], ['hdg-machines', 'Equipment'], ['wire', 'The line'], ['wire-machines', 'Machines'],
+  var SECS = [['wire-3d', '3D model'], ['dip', 'How it works'], ['kettle', 'Kettles'], ['hdg-machines', 'Equipment'], ['wire', 'The line'], ['wire-machines', 'Machines'],
     ['rein-house', 'Pickling house'], ['rein-loop', 'Environment'], ['rein-machines', 'Pickling'], ['rein-lines', 'Wire lines'], ['plants', 'Complete plant'], ['rein-plants', 'Complete plants'],
     ['hall', '3D models'], ['rein-3d', '3D models'], ['range', 'Products'], ['rein-range', 'Products'], ['tools', 'Calculators'], ['standards', 'Standards'], ['enquire', 'Get a quote']];
   var links = [];

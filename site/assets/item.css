@@ -40,8 +40,13 @@ h3{font-size:19px}
 @media (min-width:1000px){
  /* one line: where you are on the left, the parts of the page on the right */
  main.wrap>.crumbs:has(+.onpage){float:left;min-height:44px;margin-right:32px}
- .onpage{flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap}
+ .onpage{justify-content:flex-end;white-space:nowrap}
  .onpage~*{clear:both}
+}
+@media (min-width:1000px) and (max-width:1199px){
+ /* narrow desktop: the two rows go below each other */
+ main.wrap>.crumbs:has(+.onpage){float:none}
+ .onpage{justify-content:flex-start}
 }
 
 /* ---------- top of the page ---------- */
@@ -387,6 +392,7 @@ details.cs[open]>summary::after{transform:rotate(180deg)}
 .cx-nav a.d-wire{--c:#9a5a00}.cx-nav a.d-rein{--c:#0a6e78}.cx-nav a.d-frp{--c:#b81818}
 .cx-nav a:hover{background:var(--soft)}
 .cx-nav small{font-size:13px;color:var(--c)}
+.cx-app .cx-nav small{display:none}
 .cx-nav b{font-size:16px;line-height:1.35;font-weight:600}
 .cx-nav span{font-size:14px;line-height:1.45;color:var(--muted)}
 .cx-nav a[aria-current="true"]{background:var(--c);border-color:var(--c);color:#fff}
@@ -529,9 +535,12 @@ details.cs[open]>summary::after{transform:rotate(180deg)}
  .c-mini i{font-style:normal;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
  body[data-calc] .foot{padding-bottom:90px}
 }
-@media (max-width:900px){
+@media (max-width:1000px){.hero{gap:30px}}
+@media (max-width:719px){
  .hero{grid-template-columns:minmax(0,1fr);gap:24px}
  .hero .shot,.hero .drawing{order:-1}
+}
+@media (max-width:900px){
  .how-g,.ask-in,.ts,.pu-ak,.pu-steps{grid-template-columns:minmax(0,1fr)}
  .how-g{gap:26px}
  .ts-d{position:relative;top:0!important;max-width:520px;width:100%}

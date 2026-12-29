@@ -90,7 +90,7 @@ def pick(s, arts, k, div):
 def items_html(arts, pre):
     return "".join('<li><a href="%s%s"><b>%s</b><span>%s%s</span></a></li>' % (
         pre, a["rel"], html.escape(a["title"], quote=False), html.escape(a["topic"], quote=False),
-        (" · %s min read" % a["mins"]) if a["mins"] else "") for a in arts)
+        (", %s min read" % a["mins"]) if a["mins"] else "") for a in arts)
 
 
 def block(rel, s, arts):
@@ -110,7 +110,7 @@ def block(rel, s, arts):
             chosen += [a for a in sorted(fam, key=lambda a: a["date"], reverse=True) if a not in chosen][:6 - len(chosen)]
             lists.append('<ul class="rdl %s">%s</ul>' % (cls, items_html(chosen, pre)))
         return ('<!--rel:start--><section class="sheet rel-arts" id="read" aria-labelledby="read-h"><div class="wrap">'
-                '<span class="eyebrow">Read more</span><h2 id="read-h">From our engineers</h2>'
+                '<h2 id="read-h">From our engineers</h2>'
                 '<p class="lede">Practical notes on the plants and machines on this page, written by the engineers who build them.</p>'
                 + "".join(lists) + more + "</div></section><!--rel:end-->")
     k = 6 if pt in ("hub", "page") else 4

@@ -202,19 +202,19 @@
     // per-row facts
     o.rows.forEach(function (ro, k) { var el = mix.children[k] && mix.children[k].querySelector('.mx-o'); if (!el) return;
       el.innerHTML = section(ro.r.f, F[ro.r.f].list[ro.r.i]) + '<dl><div><dt>Weight</dt><dd>' + fmt(ro.kgm, 2) + ' kg/m</dd></div><div><dt>Surface</dt><dd>' + fmt(ro.m2m, 3) + ' m²/m</dd></div>' +
-        '<div><dt>Surface per tonne</dt><dd><b>' + fmt(ro.a, 1) + ' m²/t</b></dd></div><div><dt>Coating</dt><dd>' + ro.cmin + ' µm min · ≈ ' + fmt(ro.um) + ' µm</dd></div></dl><p class="use">' + F[ro.r.f].use + '</p>'; });
+        '<div><dt>Surface per tonne</dt><dd><b>' + fmt(ro.a, 1) + ' m²/t</b></dd></div><div><dt>Coating</dt><dd>' + ro.cmin + ' µm min, ≈ ' + fmt(ro.um) + ' µm</dd></div></dl><p class="use">' + F[ro.r.f].use + '</p>'; });
     var tot = st.rows.reduce(function (a, r) { return a + (+r.s || 0); }, 0); $('#cShare').textContent = tot === 100 ? '' : 'Shares add up to ' + tot + ' %; the calculator scales them to 100 %.';
     var fu = FUEL[st.fuel], c = o.cost;
     $('#oHead').innerHTML = '<div class="kbig"><span>Running cost</span><b>' + rs(o.perT) + '</b><i>per tonne of black steel</i></div><div class="kbig"><span>Per month</span><b>' + lakh(o.sum) + '</b><i>at ' + fmt(st.t) + ' t a month</i></div>' +
       '<div class="kbig"><span>Zinc</span><b>' + fmt(o.zTot, 1) + ' kg</b><i>per tonne, before dross and ash credit</i></div>';
-    $('#cMini').innerHTML = '<b>' + rs(o.perT) + ' / t</b><span>' + (st.mode === 'spin' ? 'spin kettle ' : 'kettle ') + o.Lk + ' × ' + o.Wk + ' × ' + o.Dk + ' m · ' + fmt(o.zTot, 1) + ' kg zinc/t</span><i>See the results</i>';
+    $('#cMini').innerHTML = '<b>' + rs(o.perT) + ' / t</b><span>' + (st.mode === 'spin' ? 'spin kettle ' : 'kettle ') + o.Lk + ' × ' + o.Wk + ' × ' + o.Dk + ' m, ' + fmt(o.zTot, 1) + ' kg zinc/t</span><i>See the results</i>';
     $('#oBar').innerHTML = Object.keys(c).map(function (k) { return '<i style="flex:' + Math.max(c[k], 0) + ';background:' + COL[k] + '" title="' + LABEL[k] + '"></i>'; }).join('');
     $('#oCost').innerHTML = '<tr><th>Cost head</th><th>₹ / t</th><th>₹ / month</th><th>Share</th></tr>' + Object.keys(c).map(function (k) { return '<tr><td><i class="sw" style="background:' + COL[k] + '"></i>' + LABEL[k] + '</td><td>' + fmt(c[k] / st.t) + '</td><td>' + fmt(c[k]) + '</td><td>' + fmt(c[k] / o.sum * 100, 1) + ' %</td></tr>'; }).join('') +
       '<tr class="tot"><td>Total running cost</td><td>' + fmt(o.perT) + '</td><td>' + fmt(o.sum) + '</td><td>100 %</td></tr>';
     var artTxt = fmt(o.aL, 2) + ' × ' + fmt(o.aW, 2) + ' × ' + fmt(o.aH, 2) + ' m';
     var kettleTxt = st.mode === 'spin' ? 'Spin kettle ' + o.Lk + ' × ' + o.Wk + ' × ' + o.Dk + ' m with ' + o.spinUnits + ' spinner' + (o.spinUnits > 1 ? 's' : '') : fmt(o.Lk, 2) + ' × ' + fmt(o.Wk, 2) + ' × ' + fmt(o.Dk, 2) + ' m (inside, L × W × D), as you entered';
     var ao = $('#cArtOut'); if (ao) ao.innerHTML = o.aL > 0 && o.aW > 0 && o.aH > 0 ? 'Largest article this kettle takes: <b>' + artTxt + '</b> (L × B × H as dipped)' : 'This kettle is too small for any article: make it at least 0.2 m long and wide and 0.3 m deep.';
-    var fh = st.fuel === 'el' ? 0 : o.kwFurnace * 3.6 / fu.cv, fuelH = st.fuel === 'el' ? '' : ' · about ' + fmt(fh, 0) + ' ' + fu.u + '/h of ' + ({ ng: 'natural gas', lpg: 'LPG', ldo: 'LDO', fo: 'furnace oil' })[st.fuel] + ' at full firing' + (fu.u !== 'kg' && fu.kg ? ' (≈ ' + fmt(fh * fu.kg, 0) + ' kg/h)' : '');
+    var fh = st.fuel === 'el' ? 0 : o.kwFurnace * 3.6 / fu.cv, fuelH = st.fuel === 'el' ? '' : ', about ' + fmt(fh, 0) + ' ' + fu.u + '/h of ' + ({ ng: 'natural gas', lpg: 'LPG', ldo: 'LDO', fo: 'furnace oil' })[st.fuel] + ' at full firing' + (fu.u !== 'kg' && fu.kg ? ' (≈ ' + fmt(fh * fu.kg, 0) + ' kg/h)' : '');
     $('#oSize').innerHTML = [
       ['Throughput needed', fmt(o.tph, 2) + ' t/h over ' + fmt(o.hoursProd) + ' production hours a month' + (o.tph > 5 && st.mode !== 'spin' ? '; above about 5 t/h most plants run two lines or a third shift' : '')],
       ['Zinc kettle', kettleTxt],
@@ -233,9 +233,9 @@
       ['Zinc in the coating', fmt(o.coatKg, 1) + ' kg/t'],
       ['Dross formed', fmt(o.drossKg, 1) + ' kg/t'],
       ['Zinc ash formed', fmt(o.ashKg, 1) + ' kg/t'],
-      ['Total zinc bought', fmt(o.zTot, 1) + ' kg/t · ' + fmt(o.zTot * st.t / 1000, 1) + ' t a month'],
-      ['Fuel', fmt(o.fuelPerT, 1) + ' ' + fu.u + '/t' + (fu.kg && fu.u !== 'kg' ? ' (≈ ' + fmt(o.fuelPerT * fu.kg, 1) + ' kg/t)' : '') + ' · ' + fmt(o.fuelUnits) + ' ' + fu.u + ' a month' + (fu.kg && fu.u !== 'kg' ? ' (≈ ' + fmt(o.fuelUnits * fu.kg / 1000, 1) + ' t)' : '')],
-      ['Additional HCl (33 %)', fmt(x.hclkg, 1) + ' kg/t · ' + fmt(x.hclkg * st.t / 1000, 1) + ' t a month'],
+      ['Total zinc bought', fmt(o.zTot, 1) + ' kg/t, ' + fmt(o.zTot * st.t / 1000, 1) + ' t a month'],
+      ['Fuel', fmt(o.fuelPerT, 1) + ' ' + fu.u + '/t' + (fu.kg && fu.u !== 'kg' ? ' (≈ ' + fmt(o.fuelPerT * fu.kg, 1) + ' kg/t)' : '') + ', ' + fmt(o.fuelUnits) + ' ' + fu.u + ' a month' + (fu.kg && fu.u !== 'kg' ? ' (≈ ' + fmt(o.fuelUnits * fu.kg / 1000, 1) + ' t)' : '')],
+      ['Additional HCl (33 %)', fmt(x.hclkg, 1) + ' kg/t, ' + fmt(x.hclkg * st.t / 1000, 1) + ' t a month'],
       ['Degreaser, acid, flux and dichromate', rs(st.r.chem) + ' / t'],
       ['Electricity', fmt(x.kwh) + ' kWh/t' + (st.fuel === 'el' ? ' + furnace ' + fmt(o.fuelPerT) + ' kWh/t' : '')]
     ].map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');

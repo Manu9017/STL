@@ -38,10 +38,8 @@ html body .night,.dip{background:#12304d!important}
 
 /* ==================== HEADER BEHAVIOUR ====================
    Always solid. It goes away while you read down and comes back on the first scroll up (v39.js sets --hd, --hd-h, --sb). */
-header.top{position:sticky!important;top:0!important;z-index:50;transition:transform .2s ease!important}
-header.top.tuck{transform:translateY(-100%)!important}
-#app #nav,header#nav{position:fixed!important;top:0!important;transition:transform .2s ease!important}
-#nav.nav-hide{transform:translateY(-110%)!important}
+:is(header.top,header.nav){position:sticky!important;top:0!important;z-index:50;transition:transform .2s ease!important}
+header.top.tuck,header.nav.nav-hide{transform:translateY(-100%)!important}
 html{scroll-padding-top:calc(var(--hd-h,64px) + var(--sb,0px) + 12px)!important}
 #app section{scroll-margin-top:0!important}
 .gflt{top:var(--hd,0px)!important;transition:top .2s ease}

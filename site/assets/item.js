@@ -21,7 +21,7 @@
  function gallery(sec,kind){
   if(!sec)return;
   var list=it.gallery.map(function(k){var a=LIB.assets[k];return a&&a.type===kind&&{id:k,thumb:'../'+a.thumb,full:'../'+a.full,prev:'../'+a.preview,alt:a.alt,tag:kind==='photo'?'Photo':'3D model',cap:a.config,tw:a.thumb_w,fw:a.full_w}}).filter(Boolean);
-  if(!list.length)return;
+  if(!list.length||!sec.querySelector('.gal-th'))return; /* a section with one fixed picture (the straight line machine's 3D model) keeps it */
   var cur=0,main=sec.querySelector('.gal-img img'),th=sec.querySelector('.gal-th'),cnt=sec.querySelector('.gal-count'),cap=sec.querySelector('.gal-cap'),gi=sec.querySelector('.gal-img');
   if(kind==='model'&&list.length>1)sec.querySelector('h2').textContent='3D models';
   function show(i){cur=(i+list.length)%list.length;var x=list[cur];

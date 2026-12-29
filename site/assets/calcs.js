@@ -54,7 +54,7 @@
         var sm = (utsIn + utsOut) / 2, sd = sm * ((1 + v.mu / a) * e + (2 / 3) * a), F = sd * Aout / 1000;   // kN (MPa × mm² = N)
         var vel = vf * Af / Aout, P = F * vel / (v.eff / 100), ratio = sd / utsOut; maxRatio = Math.max(maxRatio, ratio); sumKW += P;
         var mt = motor(P);
-        rows.push([i, fx(dOut, 2), fx((1 - Aout / Ain) * 100, 1) + ' %', fx(vel, 2), fx(utsOut), fx(F, 2), fx(P, 1), mt.kw + ' kW · ' + mt.hp + ' HP', fx(ratio * 100) + ' %']);
+        rows.push([i, fx(dOut, 2), fx((1 - Aout / Ain) * 100, 1) + ' %', fx(vel, 2), fx(utsOut), fx(F, 2), fx(P, 1), mt.kw + ' kW (' + mt.hp + ' HP)', fx(ratio * 100) + ' %']);
         d = dOut;
       }
       if (maxRatio > 0.65) warn.push('Drawing stress reaches ' + fx(maxRatio * 100) + ' % of the wire strength in at least one die. Above about 60–65 % breaks become likely: lower the reduction per die or the die angle, or improve lubrication.');
@@ -81,7 +81,7 @@
       { k: 'g', l: 'Zinc coating', u: 'g/m²', v: 30, step: 1, min: 5, hint: '1 µm of zinc ≈ 7.14 g/m²' },
       /* V93 (owner, 3 Dec 2026: "update the rectifier calculator with the IGBT as well"): the owner's figures, as on the
          electro-galvanizing line: thyristor rectifiers for light coats of about 40 g/m², IGBT rectifiers up to about 160 g/m² */
-      { k: 'rt', l: 'Rectifiers', type: 'sel', opts: [['igbt', 'IGBT · heavy coats, up to ≈ 160 g/m²'], ['scr', 'Thyristor · light coats, up to ≈ 40 g/m²']], v: 'igbt' },
+      { k: 'rt', l: 'Rectifiers', type: 'sel', opts: [['igbt', 'IGBT: heavy coats, up to ≈ 160 g/m²'], ['scr', 'Thyristor: light coats, up to ≈ 40 g/m²']], v: 'igbt' },
       { k: 'eff', adv: 1, l: 'Current efficiency', u: '%', v: 95, step: 1, min: 50, max: 100 },
       { k: 'L', adv: 1, l: 'Plating length (wire in the solution)', u: 'm', v: 30, step: 1, min: 1 },
       { k: 'cells', adv: 1, l: 'Plating cells', u: 'no.', v: 4, step: 1, min: 1 },
@@ -143,8 +143,8 @@
       if (flux > 20) warn.push('Wall heat flux ' + fx(flux, 1) + ' kW/m² is above the usual 18–20 kW/m² limit for a steel kettle: a longer or deeper kettle, or lower throughput, protects the kettle.');
       if (zinc < v.tph * 10) warn.push('The zinc mass (' + fx(zinc, 0) + ' t) is less than ten times the hourly throughput; the bath will drop in temperature on heavy dips.');
       return {
-        key: [['Firing rate', fx(fire) + ' kW', 'at full production'], ['Burners', nb + ' × ' + bk + ' kW', 'high-velocity' + mgT()], ['Wall heat flux', fx(flux, 1) + ' kW/m²', 'limit ≈ 18–20'], ['Fuel', fx(fire * 3.6 / F[1], 0) + ' ' + F[2], F[0] + ', full production' + (F[2].indexOf('kg') ? ' · ≈ ' + fx(fire * 3.6 / F[1] * F[3], 0) + ' kg/h' : '')]],
-        rows: [['Kettle, inside (L × W × D)', fx(v.L, 2) + ' × ' + fx(v.W, 2) + ' × ' + fx(v.D, 2) + ' m' + (v.kL > 0 || v.kW > 0 || v.kD > 0 ? '' : ' (article + 100 / 100 / 200 mm)')], ['Heat into the steel', fx(qSteel) + ' kW'], ['Heat into new zinc', fx(qZn) + ' kW'], ['Bath surface loss', fx(qSurf) + ' kW'], ['Furnace casing loss', fx(qCase) + ' kW'], ['Net heat into the kettle', fx(net) + ' kW'], ['Holding (covered, idle) firing', fx(hold) + ' kW · ' + fx(hold * 3.6 / F[1], 1) + ' ' + F[2]], ['Zinc in the kettle', fx(zinc, 1) + ' t'], ['First melt with all burners', '≈ ' + fx(melt, 0) + ' h'], ['Fuel per tonne', fx(fire * 3.6 / F[1] / v.tph, 1) + ' ' + F[2].split('/')[0] + ' / t' + (F[2].indexOf('kg') ? ' (≈ ' + fx(fire * 3.6 / F[1] / v.tph * F[3], 1) + ' kg / t)' : '')]],
+        key: [['Firing rate', fx(fire) + ' kW', 'at full production'], ['Burners', nb + ' × ' + bk + ' kW', 'high-velocity' + mgT()], ['Wall heat flux', fx(flux, 1) + ' kW/m²', 'limit ≈ 18–20'], ['Fuel', fx(fire * 3.6 / F[1], 0) + ' ' + F[2], F[0] + ', full production' + (F[2].indexOf('kg') ? ', ≈ ' + fx(fire * 3.6 / F[1] * F[3], 0) + ' kg/h' : '')]],
+        rows: [['Kettle, inside (L × W × D)', fx(v.L, 2) + ' × ' + fx(v.W, 2) + ' × ' + fx(v.D, 2) + ' m' + (v.kL > 0 || v.kW > 0 || v.kD > 0 ? '' : ' (article + 100 / 100 / 200 mm)')], ['Heat into the steel', fx(qSteel) + ' kW'], ['Heat into new zinc', fx(qZn) + ' kW'], ['Bath surface loss', fx(qSurf) + ' kW'], ['Furnace casing loss', fx(qCase) + ' kW'], ['Net heat into the kettle', fx(net) + ' kW'], ['Holding (covered, idle) firing', fx(hold) + ' kW, ' + fx(hold * 3.6 / F[1], 1) + ' ' + F[2]], ['Zinc in the kettle', fx(zinc, 1) + ' t'], ['First melt with all burners', '≈ ' + fx(melt, 0) + ' h'], ['Fuel per tonne', fx(fire * 3.6 / F[1] / v.tph, 1) + ' ' + F[2].split('/')[0] + ' / t' + (F[2].indexOf('kg') ? ' (≈ ' + fx(fire * 3.6 / F[1] / v.tph * F[3], 1) + ' kg / t)' : '')]],
         warn: warn,
         note: 'Steel cp 0.49 kJ/kg·K; zinc heated from ingot and melted (112 kJ/kg). Furnace casing loss ≈ 0.45 kW/m². Available heat depends on excess air and flue temperature; a recuperator raises it. SHIVAS sets burner positions and firing so the wall is heated evenly.'
       };
@@ -185,7 +185,7 @@
       var dd = round(Math.sqrt(4 * Q / (Math.PI * 12)), 0.05), hcl = v.gas === 'hcl' ? v.nt * v.tl * v.tw * 0.05 : 0;
       var warn = []; if (D > 3.2) warn.push('A tower over 3.2 m across: two scrubbers in parallel are easier to make, ship and maintain.');
       return {
-        key: [['Air flow', fx(Qh) + ' m³/h', fx(Q, 2) + ' m³/s'], ['Tower', 'Ø ' + fx(D * 1000) + ' mm', fx(H, 2) + ' m packing · ' + fx(vAct, 2) + ' m/s'], ['Blower motor', m.kw + ' kW · ' + m.hp + ' HP', fx(kwShaft, 1) + ' kW at the shaft'], ['Recirculation', fx(Lr, 1) + ' m³/h', 'pump ' + pm.kw + ' kW']],
+        key: [['Air flow', fx(Qh) + ' m³/h', fx(Q, 2) + ' m³/s'], ['Tower', 'Ø ' + fx(D * 1000) + ' mm', fx(H, 2) + ' m packing, ' + fx(vAct, 2) + ' m/s'], ['Blower motor', m.kw + ' kW (' + m.hp + ' HP)', fx(kwShaft, 1) + ' kW at the shaft'], ['Recirculation', fx(Lr, 1) + ' m³/h', 'pump ' + pm.kw + ' kW']],
         rows: [['System pressure drop', fx(dp) + ' Pa (packing ' + fx(dpPack) + ', demister, hoods, ' + v.duct + ' m duct, stack)'], ['Transfer units needed', fx(ntu, 2) + ' NTU for ' + v.eff + ' %'], ['Main duct at 12 m/s', 'Ø ' + fx(dd * 1000) + ' mm'], ['Scrubbing liquid', G.med], ['Recommended blower', 'FRP centrifugal, ' + m.kw + ' kW (' + m.hp + ' HP) motor, VFD']].concat(hcl ? [['HCl evaporated (≈ 50 g/m²·h)', fx(hcl, 2) + ' kg/h → NaOH ' + fx(hcl * 40 / 36.46, 2) + ' kg/h if neutralised']] : []),
         warn: warn,
         note: 'Capture air from tank surface area × capture rate; packing height = transfer units × height of a transfer unit for random PP packing. Pressure drop scales with the square of tower velocity. SHIVAS Reinplast builds the hoods, ducts, scrubber, FRP blower and stack in PP / FRP.'
@@ -219,7 +219,7 @@
       var warn = []; if (can > 1.5) warn.push('Can velocity ' + fx(can, 2) + ' m/s is high; dust re-entrains after pulsing. Use longer bags or a larger housing.');
       if (v.dust === 'zn') warn.push('Flux fume (NH₄Cl / ZnCl₂) is sticky and absorbs water: lime pre-coat, PTFE membrane bags and heated hoppers in humid weather.');
       return {
-        key: [['Bags', fx(nb) + ' × Ø' + v.bd + ' × ' + v.bl + ' m', v.comp + ' compartments'], ['Cloth area', fx(nb * ab, 0) + ' m²', 'air-to-cloth ' + fx(acA, 2) + ' m/min'], ['Fan motor', m.kw + ' kW · ' + m.hp + ' HP', fx(kw, 1) + ' kW at the shaft'], ['Can velocity', fx(can, 2) + ' m/s', 'keep below ≈ 1.5']],
+        key: [['Bags', fx(nb) + ' × Ø' + v.bd + ' × ' + v.bl + ' m', v.comp + ' compartments'], ['Cloth area', fx(nb * ab, 0) + ' m²', 'air-to-cloth ' + fx(acA, 2) + ' m/min'], ['Fan motor', m.kw + ' kW (' + m.hp + ' HP)', fx(kw, 1) + ' kW at the shaft'], ['Can velocity', fx(can, 2) + ' m/s', 'keep below ≈ 1.5']],
         rows: [['Air-to-cloth, one compartment cleaning', fx(acC, 2) + ' m/min'], ['Housing (approx.)', fx(hw, 1) + ' × ' + fx(hl, 1) + ' m in plan'], ['Bag material for ' + v.T + ' °C', mat], ['Compressed air', '≈ ' + fx(air, 0) + ' Nm³/h dry, 5–6 bar'], ['Dust collected', fx(dust, 1) + ' kg/h'], ['Pulse valves', fx(cols) + ' rows of ' + perRow + ' bags']],
         warn: warn,
         note: 'Bags in rows of eight, one diaphragm valve per row. Housing size is a first estimate for layout. SHIVAS builds zinc fume extraction (ZFE) with the hoods, ducting, spark arrestor, filter, fan and stack.'
@@ -699,10 +699,10 @@
         var ca = nav.querySelector('[aria-current="true"]'); if (ca && nav.scrollWidth > nav.clientWidth + 4) { if (push) nav.scrollTo({ left: ca.offsetLeft - 16, behavior: 'smooth' }); else nav.scrollLeft = ca.offsetLeft - 16; }   // no smooth scroll on page load: it would end the browser's largest-paint measurement
       }
       if (opt.hub) document.documentElement.setAttribute('data-brand', c.div === 'rein' ? 'rein' : 'tech');
-      pane.innerHTML = rel((H ? '<div class="cx-h"><span class="k">' + DIVN[div] + ' · calculator</span><h' + H + '>' + c.t + '</h' + H + '><p>' + c.lead + '</p>' +
+      pane.innerHTML = rel((H ? '<div class="cx-h"><span class="k">' + DIVN[div] + ' calculator</span><h' + H + '>' + c.t + '</h' + H + '><p>' + c.lead + '</p>' +
           '<p class="cx-own"><a href="' + pageOf(c.id) + '">' + (opt.hub ? 'This calculator on its own page' : 'Open it on its own page') + '</a></p></div>' : '') +
         '<div class="cx-grid"><form class="cx-in" onsubmit="return false">' + (c.mg ? '<div class="cx-mg" role="group" aria-label="Extra margin on the selected size"><span class="cx-mg-l" title="Added to the calculated need before the next standard size is chosen. None gives the exact need.">Extra margin</span><div class="seg">' + [0, 10, 20, 30].map(function (m) { return '<button type="button" data-mg="' + m + '" aria-pressed="' + (m === MG) + '">' + (m ? '+' + m + ' %' : 'None') + '</button>'; }).join('') + '</div></div>' : '') + c.inputs.filter(function (f) { return !f.adv; }).map(function (f) { return field(c, f); }).join('') +
-        (nAdv ? '<button type="button" class="cx-adv-t" aria-expanded="' + !!st[c.id]._adv + '" aria-controls="' + adv + '"><span><b>Advanced</b> · ' + nAdv + ' more inputs for a closer answer</span></button>' +
+        (nAdv ? '<button type="button" class="cx-adv-t" aria-expanded="' + !!st[c.id]._adv + '" aria-controls="' + adv + '"><span><b>Advanced:</b> ' + nAdv + ' more inputs for a closer answer</span></button>' +
           '<p class="cx-assume"' + (st[c.id]._adv ? ' hidden' : '') + '></p>' +
           '<div class="cx-adv" id="' + adv + '"' + (st[c.id]._adv ? '' : ' hidden') + '>' + c.inputs.filter(function (f) { return f.adv; }).map(function (f) { return field(c, f); }).join('') + '</div>' : '') +
         '<button type="button" class="btn line sm cx-reset">Reset to typical values</button></form>' +

@@ -214,7 +214,7 @@ def build_page(c, D, tpl):
             + "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
             + f'<link id="theme26" rel="stylesheet" href="../assets/theme.css"></head><body data-item="" data-calcs="1" data-pt="calc" data-div="{c["div"]}">\n')
     main = (f'<main id="main" class="wrap cxpg"><nav class="crumbs" aria-label="You are here"><a href="../">SHIVAS</a><span aria-hidden="true">/</span><a href="../calculators.html">Engineering calculators</a><span aria-hidden="true">/</span><b>{esc(h1)}</b></nav>\n'
-            f'<section class="hero hero-s"><div class="hero-t"><span class="k">{COMPANY[c["div"]]} · calculator</span><h1>{esc(h1)}</h1>\n<p class="d">{esc(c["lead"])}</p></div></section>\n'
+            f'<section class="hero hero-s"><div class="hero-t"><span class="k">{COMPANY[c["div"]]} calculator</span><h1>{esc(h1)}</h1>\n<p class="d">{esc(c["lead"])}</p></div></section>\n'
             f'<div class="cx-one" data-calc="{c["id"]}" data-h="0" data-div="{c["div"]}"><noscript><p class="sub">This calculator works in your browser and needs JavaScript. Call or WhatsApp +91 98109 20468 and our engineers will work it out with you.</p></noscript></div>\n'
             f'<section class="sec" aria-labelledby="in-h"><h2 id="in-h">What you enter</h2>{entered(c)}</section>\n'
             f'<section class="sec" aria-labelledby="out-h"><h2 id="out-h">What it works out</h2><ul class="cxin">{"".join(results)}</ul></section>\n'

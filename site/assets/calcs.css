@@ -22,6 +22,7 @@
 .cx-nav a.d-frp{--c:#b81818}
 .cx-nav a:hover{background:var(--soft)}
 .cx-nav small{font-size:13px;color:var(--c)}
+.cx-app .cx-nav small{display:none}
 .cx-nav b{font-size:16px;line-height:1.35;font-weight:600}
 .cx-nav span{font-size:14px;line-height:1.45;color:var(--muted)}
 .cx-nav a[aria-current="true"]{background:var(--c);border-color:var(--c);color:#fff}
