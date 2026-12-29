@@ -17,6 +17,8 @@ h1:not(#v39a):not(#v39b):not(#v61),h2:not(#v39a):not(#v39b):not(#v61),h3:not(#v3
 h1:not(#v39a):not(#v39b):not(#v61){font-size:var(--h1)!important;line-height:1.12!important;letter-spacing:-.018em!important}
 h2:not(#v39a):not(#v39b):not(#v61){font-size:var(--h2)!important;line-height:1.2!important;letter-spacing:-.012em!important}
 h3:not(#v39a):not(#v39b):not(#v61){line-height:1.3!important;letter-spacing:-.003em!important}
+h1,h2,h3{text-wrap:balance}
+p,li,dd,figcaption,small,a span{text-wrap:pretty}
 :is(h1,h2,h3) :is(em,i),.hero h1 span,h2 span.accent{font-style:normal!important;color:inherit!important;background:none!important;-webkit-text-fill-color:currentColor!important}
 .eyebrow,[class*="eyebrow"],.k,.kick,.v31-k{font-size:15px!important;font-weight:600!important;line-height:1.4!important}
 

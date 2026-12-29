@@ -315,7 +315,7 @@ def main():
             "photos": int((re.findall(r'data-div="" aria-pressed="true">All <i>(\d+)</i>', parsed["gallery.html"].src) or [0])[0]) if "gallery.html" in parsed else None,
         }
         for label, n in actual.items():
-            for m in re.finditer(r'<b>(\d+)</b><span>' + re.escape(label) + r'</span>', home):
+            for m in re.finditer(r'<b>(\d+)</b>\s*<span>' + re.escape(label) + r'</span>', home):
                 if n is not None and int(m.group(1)) != n:
                     warnings.append(f"index.html: proof strip says {m.group(1)} {label}, the site has {n}")
         for pat, label in [(r'All (\d+) articles', "articles"), (r'See all (\d+) photos', "photos"), (r'All (\d+) 3D models', "3D models")]:
