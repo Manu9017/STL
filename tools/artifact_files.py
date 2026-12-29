@@ -101,6 +101,12 @@ def changed_files():
     return sorted(p for p in rels if p.split("/")[0] not in EXCLUDE_TOP and p != "index.html" and not p.startswith(EXCLUDE_PREFIX))
 
 
+SEARCH_META = ('<meta name="claude:search" content="The website of the SHIVAS group in Ghaziabad, India: hot-dip galvanizing plants, '
+               'wire drawing machines, acid-proof tanks, fume scrubbers, effluent plants and FRP profiles. Visitors browse the products, '
+               'open 3D machine models, run engineering calculators, look through photos and read technical articles. A plain white '
+               'engineering catalogue with a banner of machines on top; also a company website or industrial product catalogue.">')
+
+
 def artifact_source(rel):
     """Path to publish for rel: the file itself, or a rewritten copy (no visitor log, no assets/resp/, no left-out thumbnails)."""
     src = os.path.join(SITE, rel)
@@ -118,6 +124,8 @@ def artifact_source(rel):
         text = re.sub(r'((?:\.\./)*)assets/resp/v-([a-z0-9-]+)\.webp', r'\1v/img/\2.jpg', text)
     if "_THUMB.webp" in text:
         text = swap_thumbs(text)
+    if rel == "index.html":  # the summary claude.ai asks for; preview copy only
+        text = text.replace("</title>", "</title>\n" + SEARCH_META, 1)
     if text == orig:
         return src
     out = os.path.join(BUILD, rel)
