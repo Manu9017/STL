@@ -205,7 +205,7 @@ def build_page(c, D, tpl):
             {"@type": "ListItem", "position": 3, "name": h1, "item": url}]},
     ]
     head = (f'<!DOCTYPE html>\n<html lang="en" data-brand="{brand}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-            f'<meta name="theme-color" content="#1f4e79"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="../apple-touch-icon.png">\n'
+            f'<meta name="theme-color" content="#1f4e79"><link rel="icon" href="../favicon.ico?v=2" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" href="../icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">\n'
             f'<title>{esc(title)}</title><meta name="description" content="{html.escape(desc)}">\n'
             f'<link rel="canonical" href="{url}"><meta property="og:type" content="website"><meta property="og:url" content="{url}">'
             f'<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">'
