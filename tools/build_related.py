@@ -98,7 +98,7 @@ def block(rel, s, arts):
     body = re.search(r"<body([^>]*)>", s).group(1)
     pt = (re.search(r'data-pt="(\w+)"', body) or [None, ""])[1]
     div = (re.search(r'data-div="(\w+)"', body) or [None, ""])[1]
-    more = '<p class="rel-more"><a href="%sblog/index.html">All articles from our engineers →</a></p>' % pre
+    more = '<p class="rel-more"><a href="%sblog/index.html">All articles from our engineers</a></p>' % pre
     if pt == "app":
         # one list per company page; the three copies stay identical
         lists = []

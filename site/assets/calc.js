@@ -152,12 +152,13 @@
   var COL = { zinc: '#1f4e79', fuel: '#e8a317', chem: '#0e7c86', waste: '#6b8aa6', power: '#9aa8b5', labour: '#c45c2a', other: '#4f6b3a' };
   function famOptions(sel) { return Object.keys(F).map(function (k) { return '<option value="' + k + '"' + (k === sel ? ' selected' : '') + '>' + F[k].n + '</option>'; }).join(''); }
   function sizeOptions(fk, sel) { return F[fk].list.map(function (d, i) { return '<option value="' + i + '"' + (i === +sel ? ' selected' : '') + '>' + sizeLabel(fk, i) + '</option>'; }).join(''); }
+  /*ic:start close*/var IC={close:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'};/*ic:end*/
   function rowsHTML() {
     return st.rows.map(function (r, k) {
       return '<div class="mx" data-k="' + k + '"><label><span>Profile</span><select data-f>' + famOptions(r.f) + '</select></label>' +
         '<label><span>Size <i>' + F[r.f].unit + '</i></span><select data-i>' + sizeOptions(r.f, r.i) + '</select></label>' +
         '<label class="sh"><span>Share of tonnage</span><span class="u"><input type="number" min="0" max="100" step="5" value="' + r.s + '" data-s>%</span></label>' +
-        (st.rows.length > 1 ? '<button type="button" class="mx-x" aria-label="Remove this profile">✕</button>' : '') + '<div class="mx-o"></div></div>';
+        (st.rows.length > 1 ? '<button type="button" class="mx-x" aria-label="Remove this profile">' + IC.close + '</button>' : '') + '<div class="mx-o"></div></div>';
     }).join('');
   }
   var mix = $('#cMix');
@@ -206,7 +207,7 @@
     var fu = FUEL[st.fuel], c = o.cost;
     $('#oHead').innerHTML = '<div class="kbig"><span>Running cost</span><b>' + rs(o.perT) + '</b><i>per tonne of black steel</i></div><div class="kbig"><span>Per month</span><b>' + lakh(o.sum) + '</b><i>at ' + fmt(st.t) + ' t a month</i></div>' +
       '<div class="kbig"><span>Zinc</span><b>' + fmt(o.zTot, 1) + ' kg</b><i>per tonne, before dross and ash credit</i></div>';
-    $('#cMini').innerHTML = '<b>' + rs(o.perT) + ' / t</b><span>' + (st.mode === 'spin' ? 'spin kettle ' : 'kettle ') + o.Lk + ' × ' + o.Wk + ' × ' + o.Dk + ' m · ' + fmt(o.zTot, 1) + ' kg zinc/t</span><i>Results ↓</i>';
+    $('#cMini').innerHTML = '<b>' + rs(o.perT) + ' / t</b><span>' + (st.mode === 'spin' ? 'spin kettle ' : 'kettle ') + o.Lk + ' × ' + o.Wk + ' × ' + o.Dk + ' m · ' + fmt(o.zTot, 1) + ' kg zinc/t</span><i>See the results</i>';
     $('#oBar').innerHTML = Object.keys(c).map(function (k) { return '<i style="flex:' + Math.max(c[k], 0) + ';background:' + COL[k] + '" title="' + LABEL[k] + '"></i>'; }).join('');
     $('#oCost').innerHTML = '<tr><th>Cost head</th><th>₹ / t</th><th>₹ / month</th><th>Share</th></tr>' + Object.keys(c).map(function (k) { return '<tr><td><i class="sw" style="background:' + COL[k] + '"></i>' + LABEL[k] + '</td><td>' + fmt(c[k] / st.t) + '</td><td>' + fmt(c[k]) + '</td><td>' + fmt(c[k] / o.sum * 100, 1) + ' %</td></tr>'; }).join('') +
       '<tr class="tot"><td>Total running cost</td><td>' + fmt(o.perT) + '</td><td>' + fmt(o.sum) + '</td><td>100 %</td></tr>';

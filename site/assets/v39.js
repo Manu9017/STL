@@ -106,6 +106,7 @@
 
 /* V46: email buttons open the mail app; if this browser or preview cannot open one, offer Gmail / Outlook compose links with every SHIVAS address filled in */
 (function () {
+  /*ic:start close*/var IC={close:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'};/*ic:end*/
   var sheet = null, tm = 0;
   function parse(h) {
     var q = h.slice(7).split('?'), o = { to: decodeURIComponent(q[0] || ''), cc: '', subject: '', body: '' };
@@ -118,7 +119,7 @@
     var gm = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + E(m.to) + '&cc=' + E(m.cc) + '&su=' + E(m.subject) + '&body=' + E(m.body);
     var ol = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + E(m.to) + '&cc=' + E(m.cc) + '&subject=' + E(m.subject) + '&body=' + E(m.body);
     if (!sheet) { sheet = document.createElement('div'); sheet.className = 'v46-ms'; document.body.appendChild(sheet); }
-    sheet.innerHTML = '<p>Send the email with</p><div><a class="v46-g" target="_blank" rel="noopener">Gmail</a><a class="v46-o" target="_blank" rel="noopener">Outlook</a><a class="v46-m" target="_blank" rel="noopener">Mail app</a><button type="button" aria-label="Close">✕</button></div>';
+    sheet.innerHTML = '<p>Send the email with</p><div><a class="v46-g" target="_blank" rel="noopener">Gmail</a><a class="v46-o" target="_blank" rel="noopener">Outlook</a><a class="v46-m" target="_blank" rel="noopener">Mail app</a><button type="button" aria-label="Close">' + IC.close + '</button></div>';
     sheet.querySelector('.v46-g').href = gm; sheet.querySelector('.v46-o').href = ol; sheet.querySelector('.v46-m').href = h;
     sheet.querySelector('button').onclick = function () { sheet.classList.remove('on'); };
     sheet.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setTimeout(function () { sheet.classList.remove('on'); }, 300); }); });

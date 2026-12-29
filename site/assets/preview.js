@@ -20,13 +20,14 @@
   var card, fig, img, tag, nm, cf, ds, lk, b2, xb;
   var tShow = 0, tHide = 0, curEl = null, curSeg = null, mode = '', lastType = 'mouse', onSecondary = null, onHide = null;
 
+  /*ic:start close*/var IC={close:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'};/*ic:end*/
   function build() {
     card = document.createElement('div');
     card.className = 'spv'; card.id = 'spv'; card.hidden = true;
-    card.innerHTML = '<button type="button" class="spv-x" aria-label="Close preview">✕</button>' +
+    card.innerHTML = '<button type="button" class="spv-x" aria-label="Close preview">' + IC.close + '</button>' +
       '<figure class="spv-fig"><img alt="" decoding="async"><span class="spv-tag"></span></figure>' +
       '<div class="spv-body"><b class="spv-n" id="spvN"></b><span class="spv-c"></span><p class="spv-d" id="spvD"></p>' +
-      '<div class="spv-acts"><a class="spv-a" href="#">Details and photos →</a><button type="button" class="spv-2" hidden></button></div></div>';
+      '<div class="spv-acts"><a class="spv-a" href="#">Details and photos</a><button type="button" class="spv-2" hidden></button></div></div>';
     document.body.appendChild(card);
     fig = card.querySelector('.spv-fig'); img = fig.querySelector('img'); tag = card.querySelector('.spv-tag');
     nm = card.querySelector('.spv-n'); cf = card.querySelector('.spv-c'); ds = card.querySelector('.spv-d');

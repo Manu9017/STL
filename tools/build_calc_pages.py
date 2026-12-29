@@ -210,10 +210,10 @@ def build_page(c, D, tpl):
             f'<link rel="canonical" href="{url}"><meta property="og:type" content="website"><meta property="og:url" content="{url}">'
             f'<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">'
             f'<meta property="og:image" content="{BASE_URL}assets/og/{OG[c["div"]]}"><meta name="twitter:card" content="summary_large_image">\n'
-            + tpl["theme"] + "\n" + up(tpl["css"]) + tpl["v36"] + up(tpl["v39"]) + up(tpl["fonts"]) + up(tpl["v52f"]).replace("url(assets/", "url(../assets/") + "\n"
+            + tpl["theme"] + "\n" + up(tpl["css"]) + up(tpl["v39"]) + up(tpl["fonts"]) + up(tpl["v52f"]).replace("url(assets/", "url(../assets/") + "\n"
             + "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
             + f'<link id="theme26" rel="stylesheet" href="../assets/theme.css"></head><body data-item="" data-calcs="1" data-pt="calc" data-div="{c["div"]}">\n')
-    main = (f'<main id="main" class="wrap cxpg"><nav class="crumbs" aria-label="You are here"><a href="../">SHIVAS</a><span>›</span><a href="../calculators.html">Engineering calculators</a><span>›</span><b>{esc(h1)}</b></nav>\n'
+    main = (f'<main id="main" class="wrap cxpg"><nav class="crumbs" aria-label="You are here"><a href="../">SHIVAS</a><span aria-hidden="true">/</span><a href="../calculators.html">Engineering calculators</a><span aria-hidden="true">/</span><b>{esc(h1)}</b></nav>\n'
             f'<section class="hero hero-s"><div class="hero-t"><span class="k">{COMPANY[c["div"]]} · calculator</span><h1>{esc(h1)}</h1>\n<p class="d">{esc(c["lead"])}</p></div></section>\n'
             f'<div class="cx-one" data-calc="{c["id"]}" data-h="0" data-div="{c["div"]}"><noscript><p class="sub">This calculator works in your browser and needs JavaScript. Call or WhatsApp +91 98109 20468 and our engineers will work it out with you.</p></noscript></div>\n'
             f'<section class="sec" aria-labelledby="in-h"><h2 id="in-h">What you enter</h2>{entered(c)}</section>\n'
@@ -221,7 +221,7 @@ def build_page(c, D, tpl):
             f'<section class="sec" aria-labelledby="hw-h"><h2 id="hw-h">How it works</h2>{how}</section>\n'
             f'<section class="sec" aria-labelledby="pr-h"><h2 id="pr-h">The equipment it sizes</h2><p class="sub">The same calculator is on each of these pages.</p><ul class="cxl">{"".join(plinks)}</ul></section>\n'
             f'<section class="sec" aria-labelledby="ar-h"><h2 id="ar-h">From our engineers</h2><ul class="cxl">{"".join(alinks)}</ul></section>\n'
-            f'<section class="sec" aria-labelledby="oc-h"><h2 id="oc-h">Other calculators</h2><ul class="cxl">{"".join(others)}</ul><p class="sub"><a href="../calculators.html">All calculators on one page →</a></p></section>\n'
+            f'<section class="sec" aria-labelledby="oc-h"><h2 id="oc-h">Other calculators</h2><ul class="cxl">{"".join(others)}</ul><p class="sub"><a href="../calculators.html">All calculators on one page</a></p></section>\n'
             '</main>\n')
     body = up(tpl["skip"]) + "\n" + up(tpl["header"]) + up(tpl["menu"]) + "\n" + main + up(tpl["footer"]) + "\n" + \
         '<script src="../assets/item.js" defer></script><script src="../assets/calcs.js" defer></script>\n</body></html>\n'
@@ -233,7 +233,6 @@ def template():
     t = {
         "theme": first(r"<script>\(function\(\)\{var t=null;.*?</script>", s, "theme script"),
         "css": first(r'<link rel="stylesheet" href="assets/item\.css"><script defer src="assets/site\.js"></script>', s, "item.css and site.js"),
-        "v36": first(r'<style id="v36">.*?</style>', s, "v36 style"),
         "v39": first(r'<link id="v39c"[^>]*><script id="v39j"[^>]*></script>', s, "v39 links"),
         "fonts": "".join(re.findall(r'<link rel="preload"[^>]*>', s)),
         "v52f": first(r'<style id="v52f">.*?</style>', s, "font faces"),

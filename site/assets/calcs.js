@@ -466,7 +466,7 @@
     var sw = function (q) { return (1.6 + 4.6 * Math.sqrt(cl01(q))).toFixed(1); };
     var pipe = function (d, c, q) { var w = sw(q); return '<path class="ar ' + (c || 'e') + '" style="stroke-width:' + w + 'px" d="' + d + '"/><path class="fl ' + (c || 'e') + '" style="stroke-width:' + (w * .62).toFixed(1) + 'px" d="' + d + '"/>'; };
     var box = function (x, y, b) {
-      return '<g class="' + (b.c || '') + '"><rect x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" rx="9"/><rect class="ac ac-' + (b.k || 't') + '" x="' + x + '" y="' + (y + 8) + '" width="4" height="' + (H - 16) + '" rx="2"/>' +
+      return '<g class="' + (b.c || '') + '"><rect x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '"/>' +
         '<text x="' + (x + 12) + '" y="' + (y + 22) + '" class="t">' + b.t + '</text>' +
         '<text x="' + (x + 12) + '" y="' + (y + 41) + '" class="v">' + b.s + '</text>' + (b.s2 ? '<text x="' + (x + 12) + '" y="' + (y + 57) + '" class="v">' + b.s2 + '</text>' : '') + '</g>' +
         (b.o ? pipe('M' + (x + W / 2) + ' ' + (y + H) + 'v20', b.oc, b.oq == null ? .3 : b.oq) + '<text x="' + (x + W / 2) + '" y="' + (y + H + 34) + '" class="o ' + (b.oc || '') + '" text-anchor="middle">' + b.o + '</text>' : '') +
@@ -681,7 +681,7 @@
     }
     root.classList.add('cx-on');
     if (nav) {
-      nav.innerHTML = rel((opt.ext ? '<a href="calculator.html" class="d-hdg ext"><small>Galvanizing</small><b>Plant size and running cost</b><span>Full plant planner, cost per tonne ↗</span></a>' : '') +
+      nav.innerHTML = rel((opt.ext ? '<a href="calculator.html" class="d-hdg ext"><small>Galvanizing</small><b>Plant size and running cost</b><span>Full plant planner, cost per tonne</span></a>' : '') +
         list.map(function (c) { return '<a href="' + (opt.hub ? '#' + c.id : pageOf(c.id)) + '" data-id="' + c.id + '" class="d-' + (DCL[c.div] || c.div) + '"><small>' + DIVN[c.div] + '</small><b>' + c.t + '</b><span>' + c.s + '</span></a>'; }).join(''));
       nav.addEventListener('click', function (e) { var a = e.target.closest('a[data-id]'); if (!a) return; e.preventDefault(); open(a.getAttribute('data-id'), true); if (innerWidth < 900) pane.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     }
@@ -700,9 +700,9 @@
       }
       if (opt.hub) document.documentElement.setAttribute('data-brand', c.div === 'rein' ? 'rein' : 'tech');
       pane.innerHTML = rel((H ? '<div class="cx-h"><span class="k">' + DIVN[div] + ' · calculator</span><h' + H + '>' + c.t + '</h' + H + '><p>' + c.lead + '</p>' +
-          '<p class="cx-own"><a href="' + pageOf(c.id) + '">' + (opt.hub ? 'This calculator on its own page' : 'Open it on its own page') + ' →</a></p></div>' : '') +
+          '<p class="cx-own"><a href="' + pageOf(c.id) + '">' + (opt.hub ? 'This calculator on its own page' : 'Open it on its own page') + '</a></p></div>' : '') +
         '<div class="cx-grid"><form class="cx-in" onsubmit="return false">' + (c.mg ? '<div class="cx-mg" role="group" aria-label="Extra margin on the selected size"><span class="cx-mg-l" title="Added to the calculated need before the next standard size is chosen. None gives the exact need.">Extra margin</span><div class="seg">' + [0, 10, 20, 30].map(function (m) { return '<button type="button" data-mg="' + m + '" aria-pressed="' + (m === MG) + '">' + (m ? '+' + m + ' %' : 'None') + '</button>'; }).join('') + '</div></div>' : '') + c.inputs.filter(function (f) { return !f.adv; }).map(function (f) { return field(c, f); }).join('') +
-        (nAdv ? '<button type="button" class="cx-adv-t" aria-expanded="' + !!st[c.id]._adv + '" aria-controls="' + adv + '"><span><b>Advanced</b> · ' + nAdv + ' more inputs for a closer answer</span><em aria-hidden="true">↓</em></button>' +
+        (nAdv ? '<button type="button" class="cx-adv-t" aria-expanded="' + !!st[c.id]._adv + '" aria-controls="' + adv + '"><span><b>Advanced</b> · ' + nAdv + ' more inputs for a closer answer</span></button>' +
           '<p class="cx-assume"' + (st[c.id]._adv ? ' hidden' : '') + '></p>' +
           '<div class="cx-adv" id="' + adv + '"' + (st[c.id]._adv ? '' : ' hidden') + '>' + c.inputs.filter(function (f) { return f.adv; }).map(function (f) { return field(c, f); }).join('') + '</div>' : '') +
         '<button type="button" class="btn line sm cx-reset">Reset to typical values</button></form>' +

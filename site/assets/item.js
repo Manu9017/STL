@@ -3,10 +3,9 @@
  var r=document.documentElement;
  // ---- theme ----
  var tb=document.getElementById('thm');
- var SUN='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
- var MOON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+ /*ic:start sun,moon,close*/var IC={sun:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',moon:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></svg>',close:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'};/*ic:end*/
  function dark(){return r.getAttribute('data-theme')==='dark'}
- function sync(){if(!tb)return;var d=dark();tb.innerHTML=d?SUN:MOON;tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}
+ function sync(){if(!tb)return;var d=dark();tb.innerHTML=d?IC.sun:IC.moon;tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}
  if(tb){tb.addEventListener('click',function(){var nd=!dark();r.setAttribute('data-theme',nd?'dark':'light');try{sessionStorage.setItem('shivas.mode',nd?'dark':'light')}catch(e){}sync()});sync()}
 
  // ---- pictures: listed in the image library manifest (assets/library.js), never guessed from file names ----
@@ -41,7 +40,7 @@
   gm.addEventListener('pointerup',function(e){var d=e.clientX-sx;if(Math.abs(d)>50&&list.length>1){show(cur+(d<0?1:-1));sx=-1e9}});
   // full screen view: the full-size file is loaded only here
   var lb=document.createElement('div');lb.className='lb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-label',kind==='photo'?'Photo, full screen':'3D model, full screen');
-  lb.innerHTML='<img alt=""><button type="button" class="x" aria-label="Close">✕</button>';document.body.appendChild(lb);
+  lb.innerHTML='<img alt=""><button type="button" class="x" aria-label="Close">'+IC.close+'</button>';document.body.appendChild(lb);
   var lbi=lb.querySelector('img');
   gi.addEventListener('click',function(){if(Math.abs(sx)>1e8)return;lbi.src=list[cur].full;lbi.alt=list[cur].alt;lb.hidden=false;lb.querySelector('.x').focus()});
   lb.addEventListener('click',function(){lb.hidden=true;gi.focus()});

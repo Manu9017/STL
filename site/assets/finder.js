@@ -71,7 +71,7 @@
     function caps() { var c = CAP[MAKE[mk.value].cap]; cp.innerHTML = c.map(function (x, i) { return '<option value="' + x[0] + '"' + (i === 1 ? ' selected' : '') + '>' + x[1] + '</option>'; }).join(''); }
     function run() {
       var m = MAKE[mk.value], ids = (MAP[m.g][nd.value] || []).filter(function (id) { return L.items[id]; }), capRow = CAP[m.cap].filter(function (x) { return x[0] === cp.value; })[0] || CAP[m.cap][1];
-      var calc = (m.g === 'galv' || m.g === 'spin') ? '<a class="pill-cta" href="calculator.html?fam=' + m.fam + '&t=' + capRow[2] + (m.g === 'spin' ? '&mode=spin' : '') + '">Size it and see the cost per tonne →</a>' : '';
+      var calc = (m.g === 'galv' || m.g === 'spin') ? '<a class="pill-cta" href="calculator.html?fam=' + m.fam + '&t=' + capRow[2] + (m.g === 'spin' ? '&mode=spin' : '') + '">Size it and see the cost per tonne</a>' : '';
       var ask = '<a class="ghost" href="#enquire" data-fd-ask="' + esc(m.n + ' · ' + NEED[nd.value] + ' · ' + capRow[1]) + '">Ask SHIVAS about this</a>';
       out.innerHTML = '<div class="fd-h"><p><b>' + ids.length + ' SHIVAS products fit.</b> ' + esc(NOTE[m.g]) + '</p><div class="fd-a">' + calc + ask + '</div></div>' +
         '<div class="fd-g' + (ids.length > 8 ? ' fd-more' : '') + '">' + ids.map(function (id, k) { var it = L.items[id], a = L.assets[it.fallbackImage] || {};

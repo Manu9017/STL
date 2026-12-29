@@ -38,7 +38,8 @@
 
   // back to top on sub-pages (the main pages have their own)
   if (!MAIN) {
-    var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'to-top'; bt.setAttribute('aria-label', 'Back to top'); bt.textContent = '↑';
+    /*ic:start up*/var IC={up:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4.5 15.5L12 8l7.5 7.5"/></svg>'};/*ic:end*/
+    var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'to-top'; bt.setAttribute('aria-label', 'Back to top'); bt.innerHTML = IC.up;
     bt.addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
     document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(bt); });
     var on = false; addEventListener('scroll', function () { var s = scrollY > 900; if (s !== on) { on = s; bt.classList.toggle('on', s); } }, { passive: true });
