@@ -1,707 +1,346 @@
-<!doctype html><html><head>
-<script>(function(){var t=null;try{t=sessionStorage.getItem('shivas.mode')}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})()</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link id="v52f" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap"></head><body><div id="shv-load" role="status"><style>#shv-load{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;background:#0b1622;color:#e7edf3;font:500 15px/1.4 "Noto Sans","Segoe UI",Arial,sans-serif;animation:shvL .4s ease 25s forwards}#shv-load .b{display:grid;justify-items:center;gap:12px;text-align:center;padding:24px;max-width:420px}#shv-load i{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.18);border-top-color:#e8a317;animation:shvS .9s linear infinite}#shv-load b{font-size:17px}#shv-load small{color:#a3b5c7;font-size:14px}@keyframes shvS{to{transform:rotate(360deg)}}@keyframes shvL{to{opacity:0;visibility:hidden}}@media (prefers-reduced-motion:reduce){#shv-load i{animation:none}}</style><div class="b"><i aria-hidden="true"></i><b>Loading the 3D model</b><small>Pneumatic dross grab · SH-DG-400</small><small>SHIVAS · indicative 3D model</small></div></div>
-<title>Pneumatic dross grab · SH-DG-400 · 3D model | SHIVAS</title>
-<meta name="description" content="Crane-suspended clamshell for bottom dross removal from the kettle: 400 kg bite, kettles 1.4–3.2 m deep. Animated cycle and jaw control, step by step.">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4e79">
+<title>Pneumatic dross grab, 3D model | SHIVAS</title>
+<meta name="description" content="3D model of the SHIVAS pneumatic dross grab, which lifts bottom dross out of the galvanizing kettle: a bite of 400 kg, for kettles 1.4 to 3.2 m deep. Run a cycle and see what each part does.">
 <link rel="canonical" href="https://www.shivastechnology.com/v/dross-grab.html">
-<meta property="og:type" content="website"><meta property="og:site_name" content="SHIVAS"><meta property="og:title" content="Pneumatic dross grab · SH-DG-400 · 3D model | SHIVAS"><meta property="og:description" content="Crane-suspended clamshell for bottom dross removal from the kettle: 400 kg bite, kettles 1.4–3.2 m deep. Animated cycle and jaw control, step by step."><meta property="og:url" content="https://www.shivastechnology.com/v/dross-grab.html"><meta property="og:image" content="https://www.shivastechnology.com/v/img/dross-grab.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SHIVAS">
+<meta property="og:title" content="Pneumatic dross grab, 3D model | SHIVAS">
+<meta property="og:description" content="The SHIVAS pneumatic dross grab in 3D: run a cycle from the kettle to the mould, and tap any part to see what it does.">
+<meta property="og:url" content="https://www.shivastechnology.com/v/dross-grab.html">
+<meta property="og:image" content="https://www.shivastechnology.com/v/img/dross-grab.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.ico?v=2" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" href="../icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t=null;try{t=sessionStorage.getItem('shivas.mode')}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})()</script>
 <style>
-/* Layout: engineering datasheet - 3D model first, then numbered data sections in one column; tables scroll in their own frames */
-:root{
-  --bg:#eef2f6; --surface:#ffffff; --ink:#10212f; --muted:#526476; --line:#d3dce5;
-  --blue:#1F4E79; --teal:#0E7C86; --amber:#D9970F; --amber-soft:#fbf1dc;
-  --ok:#1d7a46; --chip:#e4ebf2;
-  --view1:#dfe7ef; --view2:#bccbd9;
-  --f-disp:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
-  --f-body:"Barlow","Segoe UI",Arial,sans-serif;
-  --f-mono:"Noto Sans",ui-monospace,Consolas,monospace;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0b131b; --surface:#111d28; --ink:#e4ecf3; --muted:#91a3b4; --line:#223649;
-  --blue:#6aa6dc; --teal:#36b9c3; --amber:#f0b440; --amber-soft:#3a2d12;
-  --ok:#4cc483; --chip:#1a2a39; --view1:#14212e; --view2:#0a1219; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0b131b; --surface:#111d28; --ink:#e4ecf3; --muted:#91a3b4; --line:#223649;
-  --blue:#6aa6dc; --teal:#36b9c3; --amber:#f0b440; --amber-soft:#3a2d12;
-  --ok:#4cc483; --chip:#1a2a39; --view1:#14212e; --view2:#0a1219; color-scheme:dark}
+/*look:start*/
+@font-face{font-family:Archivo;font-weight:600 800;font-display:swap;src:url(../assets/fonts/archivo-latin.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans";font-weight:400 700;font-display:swap;src:url(../assets/fonts/noto-sans-latin.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#fff;--soft:#f3f5f7;--fg:#13202c;--muted:#4f6275;--line:#d5dce4;--line2:#7f91a3;--mark:#1f4e79}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1721;--soft:#16283a;--fg:#e9eff5;--muted:#a9bbcc;--line:#2b4056;--line2:#6b859e;--mark:#8ec1ef}
+:root[data-div="rein"]{--mark:#0e7c86}
+:root[data-div="rein"][data-theme="dark"]{--mark:#6fd8df}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--f-body);
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
-.wrap{max-width:1100px;margin:0 auto}
-header{padding-block:18px 10px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--blue)}
-.brand{font:600 13px/1 var(--f-disp);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
-h1{font:700 clamp(28px,6vw,44px)/1 var(--f-disp);margin:6px 0 4px;letter-spacing:.01em;text-wrap:balance}
-.sub{color:var(--muted);margin:0;max-width:62ch}
-.docref{font:500 12px/1.5 var(--f-mono);color:var(--muted);text-align:right}
-.docref b{color:var(--ink);font-weight:500}
-nav.toc{display:flex;gap:6px;overflow-x:auto;padding-block:12px;scrollbar-width:none}
-nav.toc a{flex:none;font:600 13px/1 var(--f-disp);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);text-decoration:none;background:var(--chip);padding:8px 11px;border-radius:3px}
-nav.toc a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-/* viewer */
-.viewer{position:relative;height:min(70vh,640px);min-height:380px;background:linear-gradient(180deg,var(--view1),var(--view2));border:1px solid var(--line);overflow:hidden;border-radius:4px 4px 0 0}
-#c3d{display:block;width:100%;height:100%;touch-action:none}
-.lbl{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:600 11px/1 var(--f-mono);background:var(--amber);color:#1b1404;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;pointer-events:none;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
-.vtag{position:absolute;left:10px;top:10px;font:600 12px/1.3 var(--f-mono);color:var(--ink);background:color-mix(in srgb,var(--surface) 82%,transparent);padding:6px 8px;border-radius:3px;max-width:calc(100% - 20px)}
-.vtag span{color:var(--teal)}
-.vhint{position:absolute;right:10px;bottom:8px;font:400 11px/1 var(--f-mono);color:var(--muted)}
-.ctrl{background:var(--surface);border:1px solid var(--line);border-top:0;padding:12px;display:grid;gap:12px;border-radius:0 0 4px 4px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-button,select{font:600 13px/1 var(--f-disp);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:9px 12px;border-radius:3px;cursor:pointer}
-button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
-button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
-select{text-transform:none;letter-spacing:0;font:500 14px/1 var(--f-body);padding:8px 10px}
-label.sl{display:flex;align-items:center;gap:10px;flex:1 1 260px;font:600 13px/1 var(--f-disp);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-label.sl input{flex:1;accent-color:var(--amber);min-width:0}
-.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.read div{background:var(--surface);padding:8px 10px}
-.read small{display:block;font:600 11px/1.2 var(--f-disp);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.read b{font:500 16px/1.3 var(--f-mono);font-variant-numeric:tabular-nums}
-.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 16px;font-size:13px;margin:0;padding:0;list-style:none}
-.legend li{display:flex;gap:8px;align-items:baseline}
-.legend i{font:600 11px/20px var(--f-mono);font-style:normal;background:var(--amber);color:#1b1404;border-radius:50%;width:20px;height:20px;text-align:center;flex:none}
-/* data */
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px}
-.tile{background:var(--surface);border:1px solid var(--line);padding:12px;border-radius:3px}
-.tile small{font:600 12px/1.2 var(--f-disp);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.tile b{display:block;font:600 26px/1.15 var(--f-disp);margin-top:4px;color:var(--blue)}
-.tile span{font-size:12.5px;color:var(--muted)}
-section{margin-top:38px;scroll-margin-top:12px}
-h2{font:700 24px/1.1 var(--f-disp);letter-spacing:.02em;margin:0 0 4px;display:flex;gap:10px;align-items:baseline;text-wrap:balance}
-h2 em{font:500 13px/1 var(--f-mono);font-style:normal;color:var(--amber)}
-.lead{color:var(--muted);margin:0 0 14px;max-width:72ch}
-h3{font:600 16px/1.2 var(--f-disp);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:20px 0 8px}
-.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;font-size:13.5px}
-th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font:600 12px/1.2 var(--f-disp);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--chip);white-space:nowrap}
-td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-td.k{font-weight:600;white-space:nowrap}
-tr.grp td{background:var(--amber-soft);font:600 12px/1.2 var(--f-disp);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
-tr.sel td{background:color-mix(in srgb,var(--teal) 14%,var(--surface))}
-tr.tot td{font-weight:600;border-top:2px solid var(--blue)}
-.ok{color:var(--ok);font-weight:600}
-.chart{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:8px;overflow-x:auto}
-.chart svg{display:block;width:100%;min-width:320px;height:auto}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start}
-.two>*{min-width:0}
-ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px}
-ol.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;background:var(--surface);border:1px solid var(--line);padding:10px;border-radius:3px}
-ol.steps li::before{content:counter(s);font:700 18px/30px var(--f-disp);text-align:center;background:var(--blue);color:#fff;border-radius:3px;height:30px}
-ol.steps b{font-weight:600}
-ul.rules{margin:0;padding-left:18px;display:grid;gap:6px;max-width:80ch}
-.note{font-size:13px;color:var(--muted);margin-top:8px}
-.warn{border-left:4px solid var(--amber);background:var(--amber-soft);padding:10px 12px;border-radius:0 3px 3px 0;margin-top:12px;font-size:14px}
-
-.logo,.vbadge{display:flex;align-items:center;gap:9px;border-left:4px solid var(--teal);padding-left:9px}
-.lw{font:700 30px/0.9 var(--f-disp);letter-spacing:.07em;color:var(--blue)}
-.lt{font:600 10.5px/1.15 var(--f-disp);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.vbadge{position:absolute;left:10px;top:10px;background:color-mix(in srgb,var(--surface) 88%,transparent);padding:7px 11px 7px 9px;border-radius:0 3px 3px 0}
-.vbadge .lw{font-size:22px}.vbadge .lt{font-size:9.5px}
-.fsbtn{position:absolute;right:10px;top:10px;display:flex;gap:6px;align-items:center;background:color-mix(in srgb,var(--surface) 88%,transparent);padding:9px 11px}
-.cap.inside{position:absolute;left:10px;right:10px;bottom:10px;}
-.cap{max-width:470px;background:color-mix(in srgb,var(--surface) 90%,transparent);padding:8px 12px;border-radius:3px;pointer-events:none;border-left:4px solid var(--amber)}
-.capn{font:500 11px/1.3 var(--f-mono);color:var(--teal)}
-#phase{display:block;font:700 20px/1.15 var(--f-disp);letter-spacing:.02em}
-#capD{margin:2px 0 0;font-size:13px;line-height:1.38;color:var(--muted)}
-.lbl{display:flex;align-items:center;gap:6px;width:auto!important;height:22px!important;padding:0;border-radius:11px!important;transform:none}
-.lbl i{font-style:normal;width:22px;height:22px;display:grid;place-items:center;flex:none}
-.lbl span{display:none;font:600 11.5px/1 var(--f-body);padding-right:9px;white-space:nowrap}
-#labels.names .lbl span{display:inline}
-.transport{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.transport .ic{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%}
-.transport .play{width:56px;height:56px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--blue);border-color:var(--blue);color:#fff}
-.tl{flex:1 1 220px;display:flex;gap:3px;min-width:0}
-.seg{flex:1;position:relative;height:34px;padding:0;overflow:hidden;background:var(--chip);border-radius:3px;min-width:0}
-.seg .fb{position:absolute;inset:0 auto 0 0;width:0;background:color-mix(in srgb,var(--teal) 40%,transparent)}
-.seg.done .fb{width:100%;background:color-mix(in srgb,var(--teal) 22%,transparent)}
-.seg.on .fb{width:calc(var(--p,0)*100%);background:var(--teal)}
-.seg.on{outline:2px solid var(--teal);outline-offset:-2px}
-.seg em{position:relative;font:600 12px/34px var(--f-mono);font-style:normal}
-.seg.on em{color:#fff}
-#jawv{font:500 14px var(--f-mono);min-width:44px;color:var(--ink)}
-.vlbl{font:600 12px/1 var(--f-disp);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:4px}
-.hint{margin:0;font-size:12.5px;color:var(--muted)}
-.stage.fs{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
-.stage.fs .viewer{flex:1 1 auto;height:auto;min-height:0;border:0;border-radius:0}
-.stage.fs .ctrl{border-radius:0;border-left:0;border-right:0;max-height:44vh;overflow-y:auto;gap:10px}
-.stage.fs .legend,.stage.fs .hint{display:none}
-@media (max-width:700px){.stage.fs .opts,.stage.fs .read{display:none}.cap{max-width:none}#capD{font-size:12.5px}.vbadge .lt{display:none}.fsbtn span{display:none}}
-svg text{font-family:var(--f-body)}
-.s-ink{fill:var(--ink)} .s-mut{fill:var(--muted)} .st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)}
-.st-blue{stroke:var(--blue)} .st-teal{stroke:var(--teal)} .st-amber{stroke:var(--amber)} .f-surf{fill:var(--surface)} .f-chip{fill:var(--chip)}
-.f-blue{fill:var(--blue)} .f-teal{fill:var(--teal)} .f-amber{fill:var(--amber)}
-footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--line);font:400 12px/1.6 var(--f-mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between}
-@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);overflow:hidden;background:var(--bg);color:var(--fg);font:15px/1.5 "Noto Sans",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button,input,select{margin:0;font:inherit;color:inherit}
+button{cursor:pointer}
+:is(a,button,input,select,summary,canvas):focus-visible{outline:3px solid #2f7fd0;outline-offset:2px}
+canvas:focus-visible{outline-offset:-3px}
+h1,h2,h3{font-family:Archivo,Arial,sans-serif}
+.head{display:flex;align-items:center;gap:20px;padding:8px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));border-bottom:1px solid var(--line);background:var(--bg)}
+.head img{display:block;width:101px;height:44px}
+.head h1{flex:1;min-width:0;margin:0;font-size:20px;font-weight:700;line-height:1.25}
+.btn{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:2px;background:var(--bg);font-weight:600;white-space:nowrap;text-decoration:none}
+.btn:hover{border-color:var(--fg)}
+.btn:active{transform:scale(.96)}
+.btn.on,.btn[aria-pressed="true"]{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:default}
+.play{min-width:108px}
+.ix{display:grid;flex:none;place-items:center;width:44px;height:44px;padding:0;border:0;background:none}
+.ix:hover{background:var(--soft)}
+.seg{display:flex}
+.seg button{flex:1 1 auto;min-height:44px;padding:0 10px;border:1px solid var(--line2);border-radius:0;background:var(--bg);font-size:14px;font-weight:600;white-space:nowrap}
+.seg button+button{border-left:0}
+.seg button:hover{background:var(--soft)}
+.seg button:is(.on,[aria-pressed="true"]){border-color:var(--fg);background:var(--fg);color:var(--bg)}
+.sel{width:100%;min-height:44px;padding:0 10px;border:1px solid var(--line2);border-radius:2px;background:var(--bg)}
+.tick{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.tick input,.side input[type=checkbox]{flex:none;width:20px;height:20px;accent-color:var(--mark)}
+input[type=range]{accent-color:var(--mark)}
+main{position:relative;min-height:0;overflow:hidden;background:#cfe0ee}
+.cv{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}
+.lbls{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lbl{position:absolute;left:0;top:0;padding:1px 7px 2px;background:#fff;color:#13202c;font-size:13px;font-weight:600;line-height:1.5;white-space:nowrap}
+.card{position:absolute;z-index:3;left:20px;bottom:20px;width:min(380px,calc(100% - 40px));max-height:calc(100% - 40px);overflow:auto;overscroll-behavior:contain;padding:16px 18px 18px;border:1px solid var(--line);background:var(--bg)}
+.card h2{margin:0 38px 4px 0;font-size:18px;font-weight:700;line-height:1.3}
+.card p{margin:0;color:var(--muted)}
+.card .x{position:absolute;right:4px;top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:10px 0 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.cap{position:absolute;z-index:2;left:50%;bottom:20px;width:min(560px,calc(100% - 40px));padding:12px 16px;border:1px solid var(--line);background:var(--bg);transform:translateX(-50%)}
+.cap p{margin:0}
+.cap .top{display:flex;align-items:center;gap:12px;margin:0 -8px 2px 0}
+.cap h2{flex:1;margin:0;font-size:17px;font-weight:700;line-height:1.3}
+.cap .n{color:var(--muted);font-size:14px;white-space:nowrap}
+.cap .ctl{display:flex}
+.cap .top:has(h2[hidden]){display:none}
+.card:not([hidden])~.cap{left:auto;right:96px;width:min(560px,calc(100% - 520px));transform:none}
+.side{position:absolute;z-index:3;left:0;top:0;bottom:0;display:flex;flex-direction:column;width:320px;border-right:1px solid var(--line);background:var(--bg)}
+.side.hide{display:none}
+.side>h2{display:flex;flex:none;align-items:center;justify-content:space-between;margin:0;padding:4px 4px 4px 20px;border-bottom:1px solid var(--line);font-size:17px;font-weight:700}
+.side .in{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:4px 20px 20px}
+.side:not(.hide)~.card{left:340px;width:min(380px,calc(100% - 360px))}
+.side h3,.opts h3{margin:18px 0 6px;font:600 14px/1.4 "Noto Sans",Arial,sans-serif;color:var(--muted)}
+.opts h3:first-child{margin-top:0}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+.row:hover{text-decoration:underline;text-underline-offset:3px}
+.row.off{color:var(--muted);text-decoration:line-through}
+.row i{flex:none;width:12px;height:12px}
+.row span{flex:1}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps .row{counter-increment:s}
+.steps .row::before{content:counter(s);flex:none;width:24px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sys{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line)}
+.gname{min-height:44px;padding:0;border:0;background:none;text-align:left}
+.plist{grid-column:1/-1;padding:0 0 10px 12px}
+.tick~.plist{padding-left:30px}
+.plist .row{min-height:40px;border:0;font-size:14px}
+.row[aria-current]{font-weight:700}
+.side .sel{margin:4px 0 6px}
+.facts{margin:0 0 16px}
+.w{margin-top:8px!important}
+.ticks{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.opts output{color:var(--fg);font-variant-numeric:tabular-nums}
+.opts input[type=range]{width:100%;height:32px}
+.opts{position:absolute;z-index:4;right:96px;bottom:0;width:min(380px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;padding:18px 20px 20px;border:1px solid var(--line);border-bottom:0;background:var(--bg)}
+.foot{display:flex;align-items:center;gap:8px;min-width:0;padding:0 max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left));border-top:1px solid var(--line);background:var(--bg)}
+.tabs{display:flex;flex:1;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:48px;padding:3px 12px 0;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-weight:600;white-space:nowrap}
+.tabs button:hover{color:var(--fg)}
+.tabs button:is(.on,[aria-current],[aria-pressed="true"]){border-color:var(--mark);color:var(--fg)}
+.foot .btn{min-height:40px;margin:5px 0}
+.load{position:absolute;z-index:6;inset:0;display:grid;place-content:center;gap:12px;padding:20px;background:var(--bg);text-align:center}
+.load p{margin:0}
+.load a{color:inherit}
+.bar{width:220px;height:3px;margin:auto;background:var(--line)}
+.bar i{display:block;width:4%;height:100%;background:var(--mark)}
+.shv-hint{bottom:calc(env(safe-area-inset-bottom,0px) + 70px)!important}
+@media (max-width:760px){
+.wide{display:none}
+.head{gap:12px;padding-block:6px}
+.head img{width:83px;height:36px}
+.head h1{font-size:15px}
+.play{min-width:96px;padding:0 10px}
+.card,.side:not(.hide)~.card{left:0;right:0;bottom:0;width:auto;max-height:46%;padding:12px 16px 14px;border-width:1px 0 0}
+.card h2{font-size:17px}
+.side{top:auto;right:0;width:auto;height:52%;border:0;border-top:1px solid var(--line)}
+.side .in{padding-inline:16px}
+.opts{right:0;width:100%;max-height:62%;padding:14px 16px 16px;border-width:1px 0 0}
+.cap,.card:not([hidden])~.cap{left:0;right:auto;bottom:0;width:100%;padding:10px 16px 12px;border-width:1px 0 0;transform:none}
+.foot{flex-wrap:wrap;gap:0 8px;padding-inline:8px}
+.foot .tabs{order:2;flex:1 0 100%}
+.foot .btn{flex:1 1 auto;padding:0 8px}
+.shv-hint{bottom:calc(env(safe-area-inset-bottom,0px) + 120px)!important}
+}
+/*look:end*/
 </style>
+</head>
+<body>
+<header class="head">
+<a href="../" aria-label="SHIVAS home page"><img src="../assets/logo-tech.jpg" alt="SHIVAS Technology" width="101" height="44"></a>
+<h1>Pneumatic dross grab</h1>
+<button type="button" disabled class="btn play" id="play"><svg data-i="play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13.5-8z"/></svg><span>Run a cycle</span></button>
+</header>
+<main id="main">
+<canvas id="cv" class="cv" aria-label="3D model of a pneumatic dross grab over a zinc kettle. Drag to turn it, scroll or pinch to zoom, tap a part for its name."></canvas>
+<div class="load" id="load"><p id="loadMsg">Loading the 3D model</p><div class="bar"><i id="loadBar"></i></div><noscript><p>This model needs JavaScript. <a href="../items/dross.html">See the dross grab page</a></p></noscript></div>
+</main>
+<div class="foot" id="foot"></div>
+<script src="viewer-ui.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import { THREE, makeStage } from './viewer-stage.js';
 
-<div class="wrap"><p style="margin:12px 0 0;font:600 14px var(--f-body)"><a href="../3d-models.html" style="color:var(--blue)">← All SHIVAS 3D models</a> · <a href="../galvanizing.html" style="color:var(--blue)">Galvanizing</a> · <a href="../items/dross.html" style="color:var(--blue)">Dross removal</a></p>
-<header>
-  <div>
-    <div class="logo"><span class="lw">SHIVAS</span><span class="lt">Technology Limited<br>Ghaziabad · since 1991</span></div>
-    <h1>SH-DG-400 Pneumatic Dross Grab</h1>
-    <p class="sub">Crane-suspended clamshell for bottom dross removal from hot-dip galvanizing kettles. Kettle width ≥ 1,000 mm, depth 1,400–3,200 mm.</p>
-  </div>
-  </header>
+/* Pneumatic dross grab. The grab is drawn in millimetres round the main shaft, the kettle in metres. */
+const DEG = Math.PI / 180, G = { R: 350, Ri: 338, re: 330, phi0: -10 * DEG, l: 560, open: 65 * DEG, W: 1400, L: 4000 };
+const kin = th => { const a = G.phi0 + th, x = G.re * Math.cos(a), y = G.re * Math.sin(a); return { x, y, yc: y + Math.sqrt(G.l * G.l - x * x) }; };
+let D = 2600;                                         // depth of the kettle
 
-<nav class="toc" aria-label="Sections">
-  <a href="#model">3D model</a><a href="#mech">How it works</a><a href="#op">Operation</a>
-</nav>
+const S = makeStage({ canvas: document.getElementById('cv'), span: 7.4, centre: [.5, 2.9, .4], floor: D / 1000 - .9, near: .7, far: 17, sun: [-.55, 1, .75], looks: { links: [30, 6], shaft: [62, 10], xh: [60, 14], lips: [20, -4], hang: [70, 10] } }), { V, scene } = S;
 
-<section id="model" style="margin-top:6px">
- <div class="stage" id="stage">
-  <div class="viewer" id="viewer" tabindex="0" aria-label="3D model of the dross grab. Space plays or pauses, F toggles full screen, arrow keys step through the cycle.">
-    <canvas id="c3d"></canvas>
-    <div id="labels"></div>
-    <div class="vbadge" aria-hidden="true"><span class="lw">SHIVAS</span><span class="lt">Technology<br>Limited</span></div>
-    <button class="fsbtn" id="bFs" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Full screen</span></button>
-    <div class="cap inside" id="cap" aria-live="polite"><div class="capn" id="capN">Step 1 of 10</div><b id="phase">Loading model…</b><p id="capD"></p></div>
-  </div>
-  <div class="ctrl">
-    <div class="transport">
-      <button class="ic" id="bPrev" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 5h2.5v14H6zM19 5v14L9 12z" fill="currentColor"/></svg></button>
-      <button class="play" id="bPlay" type="button" aria-label="Pause cycle"></button>
-      <button class="ic" id="bNext" type="button" aria-label="Next step"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15.5 5H18v14h-2.5zM5 5v14l10-7z" fill="currentColor"/></svg></button>
-      <div class="tl" id="tl" role="group" aria-label="Cycle steps"></div>
-    </div>
-    <div class="row">
-      <select id="speed" aria-label="Animation speed"><option value="0.5">0.5× speed</option><option value="1" selected>1× speed</option><option value="2">2× speed</option></select>
-      <button type="button" id="tFollow" aria-pressed="true">Follow machine</button>
-      <button type="button" id="tLbl">Labels: names</button>
-      <label class="sl" for="jaw">Jaw <input id="jaw" type="range" min="0" max="65" step="0.5" value="0"><b id="jawv">0°</b></label>
-    </div>
-    <div class="row opts">
-      <select id="depth" aria-label="Kettle depth">
-        <option value="1400">Kettle depth 1.4 m</option><option value="2000">Kettle depth 2.0 m</option><option value="2600" selected>Kettle depth 2.6 m</option><option value="3200">Kettle depth 3.2 m</option>
-      </select>
-      <button type="button" id="tZinc" aria-pressed="true">Zinc</button>
-      <button type="button" id="tKettle" aria-pressed="true">Kettle</button>
-      <span class="vlbl">View</span>
-      <button type="button" data-view="iso">Machine</button><button type="button" data-view="front">Front</button><button type="button" data-view="jaws">Jaws</button><button type="button" data-view="head">Cylinder</button>
-    </div>
-    <div class="read">
-      <div><small>Jaw angle / shell</small><b id="rTh">0.0°</b></div>
-      <div><small>Lip span</small><b id="rSpan">0 mm</b></div>
-    </div>
-    <p class="hint">Drag to orbit · pinch or scroll to zoom · Space play/pause · ← → steps · F full screen. While playing, the kettle and furnace turn see-through so the machine stays in view.</p>
-    <ul class="legend" id="legend"></ul>
-  </div>
- </div>
+// ---------- materials ----------
+const M = (color, metalness, roughness, o) => new THREE.MeshStandardMaterial({ color, metalness, roughness, ...o });
+const mSteel = M(0x6f7982, .55, .5), mBare = M(0x858e96, .65, .42), mDark = M(0x454c53, .5, .6), mBlue = M(0x1f4e79, .3, .5), mTeal = M(0x0e7c86, .3, .5), mAmber = M(0xe3a21a, .2, .55), mChrome = M(0xd8dde2, .95, .15), mAlu = M(0xb9c0c7, .7, .35),
+  mBlack = M(0x202427, .1, .8), mSleeve = M(0xc9782b, 0, .85), mDross = M(0x4a443e, .3, .92), mShellIn = {};
+const mKettle = M(0x5a636b, .6, .55), mCase = M(0x1f4e79, .3, .6), mBrick = M(0xb08a6a, 0, .95), mTray = M(0x454c53, .5, .6), mReel = M(0x0e7c86, .3, .5), mZinc = M(0xb7c2cc, 1, .22), mZtop = M(0xd5dde4, 1, .16, { side: THREE.DoubleSide }), mLayer = M(0x3a342f, .2, .95), mEdge = new THREE.LineBasicMaterial({ color: 0x7fa6c8, transparent: true, depthWrite: false });
+// while the grab works, the kettle and the furnace turn clear: opacity at rest, opacity at work
+const CLEAR = [[mKettle, 1, .06], [mCase, 1, .03], [mBrick, 1, .04], [mZinc, 1, .05], [mZtop, 1, .14], [mLayer, 1, .6], [S.floor.material, 1, .25]], front = [];
+CLEAR.forEach(([m]) => { m.transparent = true; m.userData.liquid = true; });
+let clear = 0;
+function setClear(g) { clear = g; CLEAR.forEach(([m, a, b]) => { m.opacity = a + (b - a) * g; m.depthWrite = m.opacity > .92; }); mEdge.opacity = .1 + .4 * g; front.forEach(o => { o.visible = g < .5; }); }
 
-  <div class="tiles">
-    <div class="tile"><small>Rated bite</small><b>400 kg</b><span>dross, 150 mm layer</span></div>
-    <div class="tile"><small>Bowl volume</small><b>114 L</b><span>bowl capacity</span></div>
-    <div class="tile"><small>Jaw opening</small><b>65° · 634 mm</b><span>lip span, open</span></div>
-    <div class="tile"><small>Self weight</small><b id="tW">≈ 526 kg</b><span id="tWs">kettle depth 2.6 m</span></div>
-  </div>
-</section>
+// ---------- shapes ----------
+const put = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; return o; };
+const box = (w, h, d, m, x, y, z) => put(new THREE.BoxGeometry(w, h, d), m, x, y, z);
+const rodY = (r, len, m, x, y, z, seg = 20) => put(new THREE.CylinderGeometry(r, r, len, seg), m, x, y, z);
+const rodZ = (r, len, m, x, y, z, seg) => { const o = rodY(r, len, m, x, y, z, seg); o.rotation.x = Math.PI / 2; return o; };
+const plate = (shape, depth, m, z = 0) => put(new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 28 }), m, 0, 0, z);
+const part = (id, parent, ...objs) => { const g = new THREE.Group(); g.userData.id = id; if (objs.length) g.add(...objs); parent.add(g); return g; };
+function curved(r, a0, a1, z0, z1) {
+  const na = 36, nz = 6, p = [], u = [], n = [], ix = [];
+  for (let i = 0; i <= na; i++) { const a = a0 + (a1 - a0) * i / na, c = Math.cos(a), s = Math.sin(a); for (let j = 0; j <= nz; j++) { p.push(r * c, r * s, z0 + (z1 - z0) * j / nz); n.push(c, s, 0); u.push(i / na, j / nz); } }
+  for (let i = 0; i < na; i++) for (let j = 0; j < nz; j++) { const a = i * (nz + 1) + j, b = a + 1, c = a + nz + 1, d = c + 1; ix.push(a, c, b, b, c, d); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); g.setIndex(ix); return g;
+}
+function holes(arc, len) {
+  const s = 1.5, c = document.createElement('canvas'); c.width = Math.round(arc * s); c.height = Math.round(len * s); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#000'; let row = 0;
+  for (let v = 40; v <= len - 40; v += 26, row++) for (let q = 40 + (row % 2 ? 15 : 0); q <= arc - 40; q += 30) { x.beginPath(); x.arc(q * s, v * s, 6 * s, 0, 7); x.fill(); }
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return t;
+}
+const wedge = (a0, a1, r) => { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(r * Math.cos(a0), r * Math.sin(a0)); s.absarc(0, 0, r, a0, a1, false); s.lineTo(0, 0); return s; };
+const ring = (ro, ri) => { const s = new THREE.Shape(), h = new THREE.Path(); s.absarc(0, 0, ro, 0, 2 * Math.PI, false); h.absarc(0, 0, ri, 0, 2 * Math.PI, true); s.holes.push(h); return s; };
+const rib = (a0, a1, ro, ri) => { const s = new THREE.Shape(); s.moveTo(ro * Math.cos(a0), ro * Math.sin(a0)); s.absarc(0, 0, ro, a0, a1, false); s.lineTo(ri * Math.cos(a1), ri * Math.sin(a1)); s.absarc(0, 0, ri, a1, a0, true); s.closePath(); return s; };
 
-<section id="mech">
-  <h2><em>01</em>How it works</h2>
-  <p class="lead">Two nesting shells hang on one shaft and close like a clamshell. An air cylinder on the mast drives them through links on the shell end plates, so nothing moving passes through the bowl and dross cannot foul the linkage. The grab hangs from the crane, rests on the kettle flanges while it bites, and lifts the dross out with the free zinc draining back through the perforated bowl.</p>
-</section>
+// ---------- the grab ----------
+const grab = new THREE.Group(); grab.scale.setScalar(.001); scene.add(grab);
+function shell(outer) {
+  const g = new THREE.Group(), zh = outer ? 328 : 309, a0 = outer ? -90 * DEG : 180 * DEG, a1 = outer ? 0 : 270 * DEG;
+  const skin = new THREE.MeshStandardMaterial({ color: 0x8f989f, metalness: .6, roughness: .45, alphaMap: holes(Math.PI / 2 * 344, 2 * zh), alphaTest: .5, side: THREE.DoubleSide });
+  g.add(put(curved(G.R, a0, a1, -zh, zh), skin), put(curved(G.Ri, a0, a1, -zh, zh), skin));
+  const end = wedge(a0, a1, G.R), la = outer ? G.phi0 : Math.PI - G.phi0, lx = G.re * Math.cos(la), ly = G.re * Math.sin(la);
+  for (const z of [zh, -zh - 16]) { const e = plate(ring(36, 16), 16, mBare, z); e.position.x = lx; e.position.y = ly; g.add(plate(end, 16, mBare, z), e, plate(ring(70, 36), 20, mBare, outer === z > 0 ? z + (outer ? 16 : -20) : z + (outer ? -20 : 16))); }
+  for (const z of [-155, 145]) g.add(plate(rib(a0, a1, G.Ri, 250), 12, mBare, z));
+  g.add(box(12, 8, 2 * zh, mBare, (G.R - 6) * (outer ? 1 : -1), 0, 0)); part('lips', g, box(80, 20, 2 * zh, mDark, outer ? 41 : -41, -342, 0));
+  const len = outer ? 40 : 46, pz = outer ? 344 : 330; for (const s of [1, -1]) g.add(rodZ(15, len, mDark, lx, ly, s * pz, 16));
+  g.userData.id = outer ? 'outer' : 'inner'; return g;
+}
+const outer = shell(true), inner = shell(false); grab.add(outer, inner);
+part('shaft', grab, rodZ(35, 780, mDark, 0, 0, 0, 28), rodZ(46, 16, mDark, 0, 0, 372, 28), rodZ(46, 16, mDark, 0, 0, -372, 28));
+{ const s = new THREE.Shape(), a = new THREE.Path(), b = new THREE.Path(); s.moveTo(-50, 1200); s.lineTo(-50, 330); s.lineTo(-80, 250); s.lineTo(-80, 0); s.absarc(0, 0, 80, Math.PI, 2 * Math.PI, false); s.lineTo(80, 250); s.lineTo(50, 330); s.lineTo(50, 1200); s.lineTo(-50, 1200);
+  a.absarc(0, 0, 36, 0, 2 * Math.PI, true); b.moveTo(-22, 348); b.lineTo(-22, 800); b.absarc(0, 800, 22, Math.PI, 0, true); b.lineTo(22, 348); b.absarc(0, 348, 22, 0, -Math.PI, true); s.holes.push(a, b); part('hang', grab, plate(s, 20, mSteel, 40), plate(s, 20, mSteel, -60)); }
+const xh = part('xh', grab, rodZ(20, 744, mDark, 0, 0, 0, 18)); for (const s of [1, -1]) xh.add(rodZ(30, 270, mSteel, 0, 0, s * 195, 18), rodZ(28, 8, mDark, 0, 0, s * 366, 18), rodZ(30, 4, mSteel, 0, 0, s * 344, 18));
+const links = [[336, 0], [-336, 0], [352, 1], [-352, 1]].map(([z, o]) => { const m = box(60, G.l + 60, 12, mTeal, 0, 0, z); m.userData.right = o; return m; }); part('links', grab, ...links);
+const bar = box(70, 1, 50, mBare), piston = rodY(20, 1, mChrome); part('bar', grab, bar, piston);
+const lumpShape = new THREE.Shape(), la = Math.asin(140 / 330); lumpShape.moveTo(-Math.sqrt(330 * 330 - 140 * 140), -140); lumpShape.absarc(0, 0, 330, -Math.PI + la, -la, false); lumpShape.closePath();
+const lump = plate(lumpShape, 600, mDross, -300); part('dross', grab, lump); lump.visible = false;
+const falling = new THREE.Mesh(lump.geometry, mDross); falling.scale.setScalar(.001); falling.visible = false; falling.castShadow = true; scene.add(falling);
 
+// the upper part grows with the kettle
+let upper = null, Hm = 0, barLen = 0; const port = [null, null];
+function buildUpper() {
+  if (upper) { grab.remove(upper); upper.traverse(o => o.geometry && o.geometry.dispose()); } upper = new THREE.Group(); grab.add(upper); Hm = D + 625; barLen = Hm - 917; const y0 = 950, mh = Hm - 25 - y0, yRest = D - 375;
+  const mast = part('mast', upper); for (const s of [1, -1]) { mast.add(box(125, mh, 5.3, mSteel, 0, y0 + mh / 2, s * 37.65)); for (const t of [1, -1]) mast.add(box(8.1, mh, 65, mSteel, t * 58.45, y0 + mh / 2, s * 67.5)); } for (let y = y0 + 100; y < Hm - 150; y += 600) for (const t of [1, -1]) mast.add(box(10, 100, 200, mSteel, t * 67.5, y, 0));
+  part('head', upper, box(320, 25, 320, mBlue, 0, Hm - 12.5, 0)); part('shield', upper, box(500, 8, 500, mAlu, 0, Hm - 82, 0), ...[[-200, -200], [200, -200], [-200, 200], [200, 200]].map(([x, z]) => rodY(8, 50, mDark, x, Hm - 53, z, 8)));
+  part('cyl', upper, box(180, 50, 180, mAlu, 0, Hm + 25, 0), rodY(82, 550, mAlu, 0, Hm + 325, 0, 36), box(180, 50, 180, mAlu, 0, Hm + 625, 0), ...[[72, 72], [-72, 72], [72, -72], [-72, -72]].map(([x, z]) => rodY(7, 660, mChrome, x, Hm + 325, z, 10)));
+  part('valves', upper, box(70, 60, 60, mBlack, 125, Hm + 625, 0), box(70, 60, 60, mBlack, 125, Hm + 28, 0)); [625, 28].forEach((y, i) => { port[i] = new THREE.Object3D(); port[i].position.set(165, Hm + y, 0); upper.add(port[i]); });
+  part('yoke', upper, box(120, 900, 20, mBlue, 0, Hm + 450, 130), box(120, 900, 20, mBlue, 0, Hm + 450, -130), box(160, 30, 300, mBlue, 0, Hm + 915, 0));
+  const es = new THREE.Shape(), eh = new THREE.Path(); es.moveTo(-75, 0); es.lineTo(75, 0); es.lineTo(75, 90); es.absarc(0, 90, 75, 0, Math.PI, false); es.lineTo(-75, 0); eh.absarc(0, 90, 12.5, 0, 2 * Math.PI, true); es.holes.push(eh); const eye = plate(es, 25, mBlue, -12.5); eye.position.y = Hm + 930;
+  const py = Hm + 1020, bow = put(new THREE.TorusGeometry(24.5, 11, 12, 24, Math.PI), mAmber, 0, py + 92, 0); bow.rotation.y = Math.PI / 2; part('eye', upper, eye, rodZ(11.2, 78, mAmber, 0, py, 0, 14), rodY(11, 92, mAmber, 0, py + 46, 24.5, 14), rodY(11, 92, mAmber, 0, py + 46, -24.5, 14), bow);
+  const hk = put(new THREE.TorusGeometry(48, 15, 12, 36, Math.PI * 1.45), mDark, 0, py + 175, 0); hk.rotation.z = -Math.PI * .95; part('hook', upper, hk, rodY(16, 200, mDark, 0, py + 290, 0, 14), box(240, 320, 140, mAmber, 0, py + 550, 0)); for (const s of [1, -1]) { const r = rodY(8, 7000, mBlack, s * 70, py + 4050, 0, 8); r.castShadow = false; r.userData.stage = true; upper.add(r); }
+  const len = G.W + 400, rest = part('rest', upper); for (const s of [1, -1]) { const pin = rodY(12, 190, mDark, 0, yRest + 87, s * 70, 12); pin.rotation.z = Math.PI / 2; rest.add(box(len, 75, 40, mAmber, 0, yRest + 49.5, s * 122), box(12, 150, 284, mAmber, s * 78.5, yRest + 87, 0), pin, box(120, 12, 284, mDark, s * (G.W / 2 + 80), yRest + 6, 0)); }
+}
 
+// ---------- kettle, furnace, mould, hose reel ----------
+let ket = null, zinc = null, layer = null, pile = null, reel = V(); const shown = { kettle: true, zinc: true };
+const eBox = (...a) => { const o = box(...a); o.castShadow = false; o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry), mEdge)); return o; };
+function buildKettle() {
+  if (ket) { scene.remove(ket); ket.traverse(o => o.geometry && o.geometry.dispose()); } ket = new THREE.Group(); scene.add(ket); const W = G.W / 1000, L = G.L / 1000, d = D / 1000, t = .05, fl = d - .9, cw = .55, ch = d + .4;
+  const k = part('kettle', ket, eBox(W + 2 * t, t, L + 2 * t, mKettle, 0, -t / 2, 0), eBox(W + 2 * t, d - .03, t, mKettle, 0, (d - .03) / 2, -L / 2 - t / 2), eBox(W + 2 * t, d - .03, t, mKettle, 0, (d - .03) / 2, L / 2 + t / 2)); for (const s of [1, -1]) k.add(eBox(t, d - .03, L, mKettle, s * (W / 2 + t / 2), (d - .03) / 2, 0), eBox(.16, .03, L + 2 * t, mKettle, s * (W / 2 + .07), d - .015, 0));
+  const f = part('furnace', ket, ...[1, -1].flatMap(s => [eBox(W + 2 * t, ch - .03, cw, mCase, 0, (ch - .03) / 2 - .4, s * (L / 2 + t + cw / 2)), box(W + 2 * t, .02, cw - .04, mBrick, 0, d - .02, s * (L / 2 + t + cw / 2)), eBox(cw, ch - .03, L + 2 * t + 2 * cw, mCase, s * (W / 2 + t + cw / 2), (ch - .03) / 2 - .4, 0), box(cw - .04, .02, L + 2 * t + 2 * cw - .04, mBrick, s * (W / 2 + t + cw / 2), d - .02, 0)]));
+  // the floor, open where the furnace pit is
+  const r = 7.4 * 2.4, xo = W / 2 + t + cw, sh = new THREE.Shape(), pit = new THREE.Path(); sh.absarc(0, 0, r, 0, 2 * Math.PI, false); const cx = S.floor.position.x, cz = S.floor.position.z; const zo = L / 2 + t + cw; pit.moveTo(-xo - cx, zo + cz); pit.lineTo(xo - cx, zo + cz); pit.lineTo(xo - cx, -zo + cz); pit.lineTo(-xo - cx, -zo + cz); pit.closePath(); sh.holes.push(pit);
+  const g = new THREE.ShapeGeometry(sh, 64), p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / 2 / r + .5, p.getY(i) / 2 / r + .5); S.floor.geometry.dispose(); S.floor.geometry = g; S.floor.position.y = fl;
+  const top = put(new THREE.PlaneGeometry(W - .004, L - .004), mZtop, 0, d - .1, 0); top.rotation.x = -Math.PI / 2; top.castShadow = false; zinc = part('bath', ket, box(W - .004, d - .25, L - .004, mZinc, 0, .15 + (d - .25) / 2, 0), top); zinc.children[0].castShadow = false; layer = box(W - .004, .15, L - .004, mLayer, 0, .075, 0); layer.castShadow = false; part('layer', ket, layer);
+  const tx = 2.2, tz = 1, tw = 1, td = .8, th = .25; pile = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 10, 0, 2 * Math.PI, 0, Math.PI / 2), mDross); pile.position.set(tx, fl + .02, tz); pile.scale.setScalar(.001);
+  part('mould', ket, box(tw, .02, td, mTray, tx, fl + .01, tz), ...[[tw, .02, 0, td / 2], [tw, .02, 0, -td / 2], [.02, td, tw / 2, 0], [.02, td, -tw / 2, 0]].map(a => box(a[0], th, a[1], mTray, tx + a[2], fl + th / 2, tz + a[3])), box(.08, .02, td, mTray, tx, fl + .12, tz), pile);
+  part('hoses', ket, rodZ(.18, .22, mReel, .9, d + 4.2, tz, 28), box(.06, .5, .06, mReel, .9, d + 4.5, tz)); reel.set(.9, d + 4.05, tz);
+  front.length = 0; for (const g of [k, f]) g.children.forEach(o => { if (o.position.z > L / 2) front.push(o); }); setClear(clear); setShown();
+}
+function setShown() { ket.children.forEach(c => { if (c.userData.id === 'kettle' || c.userData.id === 'furnace') c.visible = shown.kettle; if (c.userData.id === 'bath') c.visible = shown.zinc; }); }
+const hoseG = part('hoses', scene), P0 = V();
+function hoses() {
+  hoseG.children.forEach(o => o.geometry.dispose()); hoseG.clear();
+  for (const p of port) { p.getWorldPosition(P0); const a = P0.clone(), b = a.clone().add(V(.25, .15, 0)), e = reel.clone(), m = V((b.x + e.x) / 2 + .3, (b.y + e.y) / 2, (b.z + e.z) / 2), way = new THREE.CatmullRomCurve3([a, b, m, e]), o = put(new THREE.TubeGeometry(way, 36, .012, 8, false), mBlack), s = put(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([0, .1, .2, .3, .4].map(k => way.getPoint(k))), 18, .017, 10, false), mSleeve); hoseG.add(o, s); }
+}
 
+// ---------- how it moves ----------
+function pose(th) {
+  outer.rotation.z = th; inner.rotation.z = -th; const k = kin(th); xh.position.y = k.yc;
+  links.forEach(m => { const x = m.userData.right ? k.x : -k.x; m.position.x = x / 2; m.position.y = (k.y + k.yc) / 2; m.rotation.z = Math.atan2(k.y - k.yc, x) - Math.PI / 2; });
+  bar.scale.y = barLen + 50; bar.position.y = k.yc - 50 + (barLen + 50) / 2; const rb = k.yc + barLen, rt = Hm + 50; piston.scale.y = rt - rb; piston.position.y = (rb + rt) / 2;
+}
+const smooth = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
+/* the run: name, seconds, what is seen (jaws or the whole grab), what happens */
+const RUN = [
+  ['Drying over the bath', 6, 'jaws', 'The shells hang just above the zinc until they are hot and dry. A wet grab would make the zinc erupt.'],
+  ['Jaws open', 5, 'jaws', 'The cylinder draws the crosshead up, and both shells swing out.'],
+  ['Down to the floor', 8, 'whole', 'The crane lowers the grab slowly through the zinc. The yellow rest lands on both sides of the kettle and stops the lips just above the floor.'],
+  ['The bite', 7, 'jaws', 'The cylinder pushes the crosshead down. The links swing the shells together, and the lips scrape the dross to the middle.'],
+  ['Lifting', 6, 'whole', 'The grab comes up slowly, so that fine dross is not stirred into the bath. Check valves on the cylinder keep the jaws shut.'],
+  ['Draining', 7, 'jaws', 'The full grab waits above the bath, and the free zinc runs back through the holes in the shells.'],
+  ['Over to the mould', 7, 'whole', 'The crane lifts the grab clear of the kettle and moves it to the dross mould.'],
+  ['Down to the mould', 5, 'mould', 'The mould is dry and preheated, because moisture under hot metal is dangerous.'],
+  ['Emptying', 6, 'mould', 'The shells swing out and the dross drops into the mould.'],
+  ['Back for the next bite', 7, 'whole', 'The jaws close on the way back. Working them while they are hot keeps zinc from freezing at the pins.']
+].map(([t, s, see, d]) => ({ t, s, see, d }));
+const R = { on: false, play: false, i: 0, t: 0, speed: 1, follow: true }, FALL = { v: 0, done: false, n: 0 }; let jaw = 0;
+function poseRun(i, k) {
+  const d = D / 1000, up = d + .7, bed = .375, dr = d + .4, low = d - .15, X = 2.2, O = G.open, u = smooth(k); let x = 0, y = up, th = 0, full = false;
+  if (i === 1) th = O * u; else if (i === 2) { th = O; y = mix(up, bed, u); } else if (i === 3) { y = bed; th = O * (1 - u); full = u > .85; } else if (i === 4) { y = mix(bed, dr, u); full = true; } else if (i === 5) { y = dr; full = true; }
+  else if (i === 6) { y = mix(dr, up, smooth(Math.min(1, u / .4))); x = X * smooth(Math.max(0, (u - .3) / .7)); full = true; } else if (i === 7) { x = X; y = mix(up, low, u); full = true; } else if (i === 8) { x = X; y = low; th = O * u; }
+  else if (i === 9) { th = O * (1 - smooth(Math.min(1, u / .5))); x = X * (1 - smooth(Math.max(0, (u - .3) / .7))); y = mix(low, up, smooth(Math.min(1, u / .45))); }
+  grab.position.set(x, y, 1); jaw = th / O; pose(th); lump.visible = full;
+}
+// drops of free zinc
+const drops = Array.from({ length: 14 }, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(.008, 8, 6), mAlu); m.visible = false; m.userData.stage = true; scene.add(m); return { m, v: 0 }; });
+function reset() { falling.visible = false; FALL.done = false; drops.forEach(d => { d.m.visible = false; }); }
 
+// ---------- what is seen ----------
+const GRAB = ['eye', 'yoke', 'cyl', 'valves', 'shield', 'head', 'mast', 'bar', 'rest', 'hang', 'shaft', 'xh', 'links', 'outer', 'inner', 'lips'], JAWS = ['outer', 'inner', 'links', 'lips'];
+const CAM = { whole: () => [S.boxOf(GRAB), 22, 9, 1.16], jaws: () => [S.boxOf(JAWS), 28, 20, 1.75], mould: () => [S.boxOf([...JAWS, 'mould']), 24, 22, 1.45] };
+function aim(k, s = 1.6) { S.see(...CAM[k](), s); if (R.follow) S.setFollow(v => v.copy(grab.position)); }
+function step(i) { R.i = i; R.t = 0; if (i < 8) FALL.done = false; if (i !== 8 && i !== 9) falling.visible = false; if (i !== 5) drops.forEach(d => { d.m.visible = false; }); poseRun(i, 0); ui.step(i); if (R.follow) aim(RUN[i].see); }
+function go(i) { if (!R.on) { R.on = true; S.isolate(null); S.light(null); } R.play = true; ui.markView(-1); ui.playing(true); ui.setFollow(R.follow ? 'grab' : null); step(i); }
+function stop() { R.on = R.play = false; reset(); ui.step(-1); ui.playing(false); ui.setFollow(null); S.setFollow(null); poseRun(0, 0); ui.set('jaw', 0); }
+function toggle(on) { ui.panel(null); if (on) { ui.select(null); if (!R.on) return go(0); R.play = true; } else R.play = false; ui.playing(on, true); }
+const still = () => { if (R.on) stop(); };
 
-<section id="op">
-  <h2><em>02</em>Operating procedure</h2>
-  <ol class="steps">
-    <li><div><b>Plan the session.</b> Remove dross after at least 6 h without dipping (overnight settling), bath at normal working temperature. Do not stir the bath before grabbing.</div></li>
-    <li><div><b>Pre-start checks.</b> 6 bar at FRL; couplings connected; lever CLOSE closes the jaws; pins move freely; lip wear bars intact; hose sleeves in place; rim rest pinned at the set hole on both sides.</div></li>
-    <li><div><b>Dry the grab.</b> Hang with the shells 200–300 mm above zinc for 10 min. Repeat after any washing, rain or condensation. A wet grab causes a zinc eruption.</div></li>
-    <li><div><b>Skim and lower.</b> Skim surface ash at the bite position. Open jaws in air, lower at creep speed until the rim rest lands on both kettle flanges. Slack the hook about 50 mm.</div></li>
-    <li><div><b>Bite.</b> Hold lever at CLOSE until lips meet (≈ 4 s), hold 3 s more, release to centre.</div></li>
-    <li><div><b>Lift and drain.</b> Take up slack, lift at creep for the first 500 mm. Stop with the bowl 100–200 mm above zinc for 30 s so free zinc drains back through the perforations.</div></li>
-    <li><div><b>Dump.</b> Traverse at creep to the pre-heated, dry dross moulds. Lower to 150 mm above the mould, OPEN, cycle the jaws twice to shake out.</div></li>
-    <li><div><b>Next bite.</b> Step 500–600 mm along the kettle per bite, working from one end. Keep cycling the jaws in air between bites while hot, so zinc does not freeze at the pins.</div></li>
-    <li><div><b>Park.</b> Close jaws, park on the stand over a drip tray, isolate and vent air, disconnect couplings and cap them, return hoses to the reel.</div></li>
-  </ol>
-  <div class="warn">Exclusion zone 3 m around the kettle while the grab moves. Operator at the valve stand with face shield, aluminised jacket and gloves. Nobody under the suspended grab. Never let the grab strike kettle walls or floor: kettle damage is the costliest failure in the plant. Do not use the grab to lift anything else.</div>
-</section>
+// ---------- parts ----------
+const LOW = 'Low-silicon steel plate, as used for the kettle itself';
+const PARTS = [
+  ['outer', 'jaw', 'Outer shell', 'One of two shells that hang on the same shaft and close like a clamshell. Free zinc runs out through the holes.', LOW], ['inner', 'jaw', 'Inner shell', 'The other shell. It is a little narrower, so its ends run inside those of the outer shell.', LOW],
+  ['lips', 'jaw', 'Lip wear bars', 'Scrape the dross off the floor of the kettle, and take the wear. They are welded on and can be replaced.', LOW], ['links', 'jaw', 'Links', 'Four links join the crosshead to the ends of the shells. Nothing that moves passes through the bowl, so dross cannot foul them.', 'Steel plate'],
+  ['xh', 'jaw', 'Crosshead pin', 'Slides in the slots of the hanger plates and works all four links at once.', 'Carbon steel'], ['shaft', 'jaw', 'Main shaft', 'Both shells turn on it.', 'Carbon steel'], ['hang', 'jaw', 'Hanger plates', 'Hold the main shaft below the mast and guide the crosshead.', LOW],
+  ['cyl', 'air', 'Air cylinder', 'Opens and closes the jaws. It sits at the top of the grab, clear of the zinc.'], ['valves', 'air', 'Check valves', 'Hold the air in the cylinder, so the jaws stay shut during the lift.'], ['bar', 'air', 'Drawbar', 'Carries the push and pull of the cylinder down the mast to the crosshead.', 'Carbon steel'],
+  ['shield', 'air', 'Heat shield', 'Keeps the heat of the bath away from the cylinder and its valves.', 'Ceramic fibre between steel sheets'], ['hoses', 'air', 'Air hoses and reel', 'Bring compressed air to the cylinder and follow the grab up and down. Sleeves protect them from the heat.'],
+  ['mast', 'lift', 'Mast', 'Long enough to reach the floor of the kettle while the cylinder stays above it. The drawbar runs between its two channels.', 'Two steel channels, joined by plates'], ['rest', 'lift', 'Rim rest', 'Lands on both sides of the kettle and stops the lips just above the floor, so the grab never strikes it. It is pinned to suit the depth of the kettle.', 'Steel channels'],
+  ['head', 'lift', 'Head plate', 'Joins the mast, the cylinder and the yoke.', 'Steel plate'], ['yoke', 'lift', 'Yoke', 'Takes the load past the cylinder, up to the lifting eye.', 'Steel plate'], ['eye', 'lift', 'Lifting eye and shackle', 'The hall crane picks the grab up here.', 'Steel plate, with a bow shackle'], ['hook', 'lift', 'Crane hook', 'The hall crane carries the grab. No crane of its own is needed.'],
+  ['dross', 'place', 'Dross', 'Crystals of zinc and iron, heavier than the bath, that settle on the floor of the kettle.'], ['layer', 'place', 'Bottom dross', 'Crystals of zinc and iron sink and collect here. Taken out regularly, they do not end up as pimples on the coating.'], ['bath', 'place', 'Zinc bath', 'Dross is best taken out after a quiet spell, when it has settled.'],
+  ['kettle', 'place', 'Zinc kettle', 'The grab is made to suit its depth.', 'Low-silicon steel'], ['furnace', 'place', 'Furnace', 'Heats the kettle through its walls.'], ['mould', 'place', 'Dross mould', 'Takes the dross. It is dry and preheated, because moisture under hot metal is dangerous.']
+].map(([id, g, t, d, m]) => ({ id, g, t, d, m }));
 
-
-
-<footer><span>SHIVAS Technology Limited · info@shivastechnology.com · 98109 20468</span><span>Indicative model of a SHIVAS design</span></footer>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>window.__STDCFG={labels:'#labels',keep:'#bPlay,#bPrev,#bNext,#tFollow',labelsOff:function(){var b=document.getElementById('tLbl');for(var i=0;i<3&&b&&!/off/i.test(b.textContent);i++)b.click();}};</script>
-<script>/* SHIVAS surface detail: procedural, world-space textures for every opaque standard material.
-   No UVs needed, the same texel size on every part, no stretching on long members.
-   paint  - orange-peel and soft mottling on painted steel, PP and FRP
-   metal  - brushed streaks on stainless, galvanized and machined parts
-   rough  - pores and blotches on concrete, refractory, brick and floors
-   The fine grain fades with distance, so it never sparkles or shimmers. */
-(function () {
-  'use strict';
-  var NOISE = [
-    'varying vec3 vSurfW;',
-    'uniform float uSurfUnit; uniform vec3 uSurfK;',
-    'float sH(vec3 p){p=fract(p*0.3183099+0.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}',
-    'float sV(vec3 x){vec3 i=floor(x);vec3 f=fract(x);f=f*f*(3.0-2.0*f);',
-    ' return mix(mix(mix(sH(i),sH(i+vec3(1,0,0)),f.x),mix(sH(i+vec3(0,1,0)),sH(i+vec3(1,1,0)),f.x),f.y),',
-    '  mix(mix(sH(i+vec3(0,0,1)),sH(i+vec3(1,0,1)),f.x),mix(sH(i+vec3(0,1,1)),sH(i+vec3(1,1,1)),f.x),f.y),f.z);}',
-    'vec2 surfN(){ vec3 p=vSurfW*uSurfUnit; float d=length(cameraPosition*uSurfUnit-p); float near=clamp(1.0-d/18.0,0.0,1.0), mid=clamp(1.0-d/70.0,0.0,1.0);',
-    ' float k=uSurfK.z; float n; float r;',
-    ' if(k<0.5){ n=0.62*sV(p*0.9)+0.38*mix(0.5,sV(p*9.0),near); r=sV(p*2.3+7.1); }',
-    ' else if(k<1.5){ vec3 q=vec3(p.x*1.6,p.y*38.0,p.z*1.6); n=0.55*mix(0.5,sV(q),mid)+0.45*sV(p*1.2); r=mix(0.5,sV(q*0.5+3.3),mid); }',
-    ' else { n=0.5*sV(p*0.55)+0.3*sV(p*3.1)+0.2*mix(0.5,sV(p*17.0),near); r=sV(p*4.0+1.7); }',
-    ' return vec2(n,r); }'
-  ].join('\n');
-
-  function kindOf(m) {
-    if (!m.color) return -1;
-    var hsl = {}; m.color.getHSL(hsl);
-    if (m.metalness >= 0.6) return 1;
-    if (hsl.s < 0.12 && m.roughness >= 0.7 && m.metalness < 0.2) return 2;
-    return 0;
+// ---------- start ----------
+const flyTo = (k, d) => { still(); S.setFollow(null); aim2(k, d); }, aim2 = (ids, a) => S.see(S.boxOf(ids), ...a);
+function depth(v) { still(); D = +v; buildKettle(); buildUpper(); poseRun(0, 0); S.index(); ui.select(null); S.see(...CAM.whole()); ui.markView(0); }
+buildKettle(); buildUpper(); poseRun(0, 0); setClear(0); S.index();
+const ui = S.ui = SVUI({
+  canvas: S.renderer.domElement, play: 'Run a cycle', toggle, stop, stepsName: 'Steps', steps: RUN, goStep: go,
+  views: [
+    { t: 'Whole grab', go() { flyTo(GRAB, [22, 9, 1.16]); } }, { t: 'Jaws', go() { flyTo(JAWS, [28, 14, 1.5]); } }, { t: 'Cylinder', go() { flyTo(['cyl', 'valves', 'yoke', 'shield', 'head'], [40, 14, 1.25]); } }, { t: 'Rim rest', go() { flyTo(['rest'], [24, 24, 1.35]); } }, { t: 'Kettle', go() { flyTo(['kettle', 'furnace', 'mould'], [30, 34, 1.15]); } }
+  ],
+  follow: [{ k: 'grab', t: 'Follow grab' }], setFollow(k) { R.follow = !!k; ui.setFollow(k); if (k) { if (!R.on) return go(0); aim(RUN[R.i].see); } else S.setFollow(null); },
+  groups: { jaw: 'Jaws', air: 'Cylinder and air', lift: 'Mast and lifting', place: 'Kettle and mould' }, parts: PARTS, facts: [['Bite', '400 kg of dross'], ['Kettles', '1.4 to 3.2 m deep'], ['Self weight', 'about 526 kg for a kettle 2.6 m deep']],
+  acts: p => S.acts(p, ui), showAll: S.showAll, select(id, near) { S.light(id); if (!id && S.only) S.isolate(null); if (near) { still(); S.zoom(id); } }, find: S.find, at: S.at, hands() { S.hands(); }, slide: S.slide, turn: S.turn,
+  names: [['outer', 1], ['inner', 1], ['links', 1], ['mast', 1], ['rest', 1], ['cyl', 1], ['yoke', 2], ['shield', 2], ['valves', 2], ['bar', 2], ['hang', 2], ['shaft', 2], ['xh', 2], ['lips', 2], ['eye', 1], ['mould', 1], ['kettle', 1]].map(([id, l]) => ({ id, l, t: PARTS.find(p => p.id === id).t, far: l > 1 ? 6 : 0 })),
+  options: [
+    { t: 'Kettle depth', k: 'depth', on: D, v: [[1400, '1.4 m'], [2000, '2.0 m'], [2600, '2.6 m'], [3200, '3.2 m']], set: depth },
+    { t: 'Jaws open', k: 'jaw', range: [0, 100, 1], on: 0, say: v => v + ' %', set(v) { still(); jaw = v / 100; pose(jaw * G.open); } },
+    { t: 'Show', ticks: [{ k: 'names', t: 'Names', set: v => ui.setNames(v) }, { k: 'kettle', t: 'Kettle and furnace', on: 1, set(v) { shown.kettle = v; setShown(); } }, { k: 'zinc', t: 'Zinc', on: 1, set(v) { shown.zinc = v; setShown(); } }] },
+    { t: 'Speed of the run', k: 'speed', on: 1, v: [[.5, 'Slow'], [1, 'Normal'], [2, 'Fast']], set: v => { R.speed = +v; } }, S.pictures
+  ]
+});
+S.start(dt => {
+  if (R.play) {
+    const st = RUN[R.i]; R.t += dt * R.speed / st.s; poseRun(R.i, Math.min(1, R.t * 1.18));
+    if (R.i === 8 && R.t > .3 && !FALL.done) { FALL.done = true; lump.updateWorldMatrix(true, false); lump.getWorldPosition(falling.position); falling.visible = true; FALL.v = 0; }
+    if (R.i === 5) for (const d of drops) if (!d.m.visible && Math.random() < .12) { d.m.visible = true; d.v = 0; d.m.position.set(grab.position.x + (Math.random() - .5) * .55, grab.position.y - .3 - Math.random() * .04, 1 + (Math.random() - .5) * .55); }
+    if (R.t >= 1) step((R.i + 1) % RUN.length);
   }
-  var K = [[0.16, 0.16], [0.2, 0.18], [0.32, 0.2]];
-
-  window.__SURF = function (THREE, root, unit) {
-    unit = unit || 1;
-    root.traverse(function (o) {
-      if (o.isDirectionalLight && o.castShadow && o.shadow && !o.userData.surfShadow) { o.userData.surfShadow = 1; o.shadow.normalBias = Math.max(o.shadow.normalBias || 0, 0.02 / unit); }   // no shadow acne crawling over faces
-      if (!o.isMesh || o.isPoints || o.isLine) return;
-      var mats = Array.isArray(o.material) ? o.material : [o.material];
-      for (var i = 0; i < mats.length; i++) {
-        var m = mats[i];
-        if (!m || m.userData.surf !== undefined) continue;
-        if (!(m.isMeshStandardMaterial || m.isMeshPhongMaterial || m.isMeshLambertMaterial)) { m.userData.surf = -1; continue; }
-        if (m.transparent && m.opacity < 0.9) { m.userData.surf = -1; continue; }
-        if (m.emissive && m.emissiveIntensity > 0.45 && (m.emissive.r + m.emissive.g + m.emissive.b) > 0.3) { m.userData.surf = -1; continue; }
-        if (m.userData.liquid) { m.userData.surf = -1; continue; }
-        var k = kindOf(m); m.userData.surf = k; if (k < 0) continue;
-        var amp = K[k][0] * (m.map ? 0.6 : 1), ramp = m.isMeshStandardMaterial ? K[k][1] : 0;
-        (function (m, k, amp, ramp) {
-          var prev = m.onBeforeCompile;
-          m.onBeforeCompile = function (sh, r) {
-            if (prev) prev.call(this, sh, r);
-            sh.uniforms.uSurfUnit = { value: unit };
-            sh.uniforms.uSurfK = { value: new THREE.Vector3(amp, ramp, k) };
-            sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSurfW;')
-              .replace('#include <project_vertex>', '#include <project_vertex>\nvSurfW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-            sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + NOISE)
-              .replace('#include <map_fragment>', '#include <map_fragment>\nvec2 sN = surfN(); diffuseColor.rgb *= 1.0 + uSurfK.x * (sN.x - 0.5) * 2.0;');
-            if (sh.fragmentShader.indexOf('#include <roughnessmap_fragment>') >= 0)
-              sh.fragmentShader = sh.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + uSurfK.y * (sN.y - 0.5) * 2.0, 0.04, 1.0);');
-          };
-          var pk = m.customProgramCacheKey;
-          m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|surf' + k; };
-          m.needsUpdate = true;
-        })(m, k, amp, ramp);
-      }
-    });
-  };
-})();
-
-/* SHIVAS 3D viewer standard kit (for the r128 viewers).
-   Loaded right after three.js, before the viewer's own code. It makes every viewer:
-   - Ultra by default: antialiasing, 1.5x pixel ratio (max 3), 4K/8K soft shadows;
-   - richer and darker: deeper colours, firmer contrast, a soft vignette, no razor-sharp sun glare, a touch less sun;
-   - free of flicker where faces or outlines overlap;
-   - clear while you watch: after 3 s without input the panels fade away, a tap or mouse move brings them back;
-   - labels off when it opens. */
-(function () {
-  'use strict';
-  var CFG = window.__STDCFG || {};
-  if (!window.THREE || !THREE.WebGLRenderer) return;
-  var STD = window.__STD = { renderers: [], scenes: [], seen: new WeakSet(), lights: new WeakSet() };
-  var PHONE = Math.min(screen.width, screen.height) < 600 || matchMedia('(pointer:coarse)').matches;
-
-  /* ---------- renderer: Ultra ---------- */
-  var R0 = THREE.WebGLRenderer;
-  function Wrapped(p) {
-    p = Object.assign({}, p || {}); p.antialias = true; p.powerPreference = 'high-performance';
-    var r = new R0(p); STD.renderers.push(r); hook(r); return r;
-  }
-  Wrapped.prototype = R0.prototype; THREE.WebGLRenderer = Wrapped;
-  function ultraRatio() { return Math.min((window.devicePixelRatio || 1) * 1.5, 3); }
-  function hook(r) {
-    var sp = r.setPixelRatio.bind(r);
-    r.setPixelRatio = function () { sp(ultraRatio()); };
-    r.setPixelRatio();
-    r.shadowMap.type = THREE.PCFSoftShadowMap; r.domElement.classList.add('std-gl');
-    var rd = r.render.bind(r);
-    r.render = function (s, c) {
-      if (s && s.isScene && STD.scenes.indexOf(s) < 0) { STD.scenes.push(s); setTimeout(function () { look(s, r); }, 300); }
-      // depth precision: a far/near ratio above 50,000 makes distant faces fight (shimmer); pull the near plane in line
-      if (c && c.isPerspectiveCamera && c.far / c.near > 50000) { c.near = c.far / 50000; c.updateProjectionMatrix(); }
-      return rd(s, c);
-    };
-  }
-
-  /* ---------- look: deeper colours, no sharp glare, sharper shadows, no z-fighting ---------- */
-  var MAXTEX = 4096;
-  function look(scene, r) {
-    try { MAXTEX = r.capabilities.maxTextureSize || 4096; } catch (e) {}
-    if (scene.userData.surfUnit === undefined) { try { var bb = new THREE.Box3().setFromObject(scene), sz = bb.getSize(new THREE.Vector3()); scene.userData.surfUnit = Math.max(sz.x, sz.y, sz.z) > 400 ? 0.001 : 1; } catch (e) { scene.userData.surfUnit = 1; } }
-    if (window.__SURF) window.__SURF(THREE, scene, scene.userData.surfUnit);
-    var shadowSize = PHONE ? 4096 : (MAXTEX >= 16384 ? 8192 : 4096);
-    scene.traverse(function (o) {
-      if (o.isLight && !STD.lights.has(o)) {
-        STD.lights.add(o);
-        if (o.isDirectionalLight) o.intensity *= 0.93;
-        if (o.castShadow && o.shadow && o.shadow.mapSize && o.shadow.mapSize.x < shadowSize) {
-          o.shadow.mapSize.set(shadowSize, shadowSize); if (o.shadow.map) { o.shadow.map.dispose(); o.shadow.map = null; }
-          if (o.shadow.bias === 0) o.shadow.bias = -0.0004; o.shadow.normalBias = Math.max(o.shadow.normalBias || 0, 0.02);
-        }
-      }
-      if (!o.isMesh) return;
-      var mats = Array.isArray(o.material) ? o.material : [o.material];
-      for (var i = 0; i < mats.length; i++) {
-        var m = mats[i]; if (!m || STD.seen.has(m)) continue; STD.seen.add(m);
-        if (m.transparent && m.opacity < 0.95) continue;
-        if (!m.polygonOffset) { m.polygonOffset = true; m.polygonOffsetFactor = 1; m.polygonOffsetUnits = 1; }
-        if (m.isMeshStandardMaterial) {
-          if (m.metalness < 0.5 && m.roughness < 0.3) m.roughness = 0.3;
-          if (m.metalness >= 0.5 && m.roughness < 0.22) m.roughness = 0.22;
-        }
-        if (m.isMeshPhongMaterial && m.shininess > 60) m.shininess = 60;
-        if (m.color && !m.map && !(m.emissive && m.emissiveIntensity > 0.5)) {
-          var h = {}; m.color.getHSL(h);
-          if (h.s > 0.08) m.color.setHSL(h.h, Math.min(1, h.s * 1.2 + 0.04), h.l * 0.92); else m.color.setHSL(h.h, h.s, h.l * 0.95);
-        }
-        m.needsUpdate = true;
-      }
-    });
-  }
-  // late-loaded parts get the same treatment
-  var sweeps = 0; var sweepT = setInterval(function () { STD.scenes.forEach(function (s, i) { look(s, STD.renderers[0]); }); if (++sweeps > 12) { clearInterval(sweepT); setInterval(function () { STD.scenes.forEach(function (s) { look(s, STD.renderers[0]); }); }, 8000); } }, 1500);
-
-  /* ---------- colour grade on the 3D canvas, vignette, clear-view UI ---------- */
-  var css = document.createElement('style');
-  css.textContent =
-    'canvas.std-gl{filter:saturate(1.32) contrast(1.13) brightness(.95)}' +
-    '#std-vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 55%,rgba(4,10,20,.32) 100%)}' +
-    '.std-hide{transition:opacity .45s ease,visibility 0s linear 0s!important}' +
-    'html.std-idle .std-hide{visibility:hidden!important;pointer-events:none!important;transition:opacity .45s ease,visibility 0s linear .45s!important}' +
-    'html.std-idle .std-keep{visibility:visible!important;pointer-events:auto!important;opacity:.75}' +
-    'html.std-nolbl ' + (CFG.labels || '#labels,#vlabels') + '{display:none!important}' +
-    '#std-lbl{position:fixed;left:12px;bottom:12px;z-index:2147482000;font:600 12px Inter,system-ui,sans-serif;color:#EAF2FF;background:rgba(12,20,36,.78);border:1px solid rgba(140,190,255,.25);border-radius:10px;padding:8px 12px;backdrop-filter:blur(8px);cursor:pointer}' +
-    '#std-lbl[aria-pressed=true]{background:#14E0C8;color:#062026}';
-  document.head.appendChild(css);
-
-  function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
-  ready(function () {
-    var v = document.createElement('div'); v.id = 'std-vig'; document.body.appendChild(v);
-    // labels off when it opens
-    if (CFG.labelsOff) setTimeout(function () { try { CFG.labelsOff(); } catch (e) {} }, CFG.labelsDelay || 1800);
-    else if (CFG.labels !== '') {
-      document.documentElement.classList.add('std-nolbl');
-      var b = document.createElement('button'); b.id = 'std-lbl'; b.type = 'button'; b.textContent = 'Labels'; b.setAttribute('aria-pressed', 'false');
-      b.onclick = function () { var on = document.documentElement.classList.toggle('std-nolbl'); b.setAttribute('aria-pressed', String(!on)); poke(); };
-      document.body.appendChild(b);
-    }
-    // the panels that fade while you watch
-    setTimeout(markPanels, 2500); setTimeout(markPanels, 6000);
-  });
-  function markPanels() {
-    var keep = CFG.keep ? Array.prototype.slice.call(document.querySelectorAll(CFG.keep)) : [];
-    var list = CFG.hide ? Array.prototype.slice.call(document.querySelectorAll(CFG.hide)) : [];
-    if (!CFG.hide) {
-      Array.prototype.slice.call(document.body.querySelectorAll('*')).forEach(function (el) {
-        if (el.id === 'std-vig' || el.closest('.shv,#shv-load,#shvMenu') || el.querySelector('canvas') || el.tagName === 'CANVAS' || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
-        var cs = getComputedStyle(el); if (cs.position !== 'absolute' && cs.position !== 'fixed') return;
-        if (el.parentElement && el.parentElement.closest('.std-hide')) return;
-        if (el.offsetWidth < 24 || el.offsetHeight < 16) return;
-        list.push(el);
-      });
-    }
-    list.forEach(function (el) { el.classList.add('std-hide'); }); keep.forEach(function (k) { k.classList.add('std-keep'); });
-    var lb = document.getElementById('std-lbl'); if (lb) lb.classList.add('std-hide');
-  }
-  var idleT = 0;
-  function poke() { document.documentElement.classList.remove('std-idle'); clearTimeout(idleT); idleT = setTimeout(function () { document.documentElement.classList.add('std-idle'); }, CFG.idle || 3500); }
-  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (e) { addEventListener(e, poke, { passive: true }); });
-  addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') poke(); }, { passive: true });
-  poke();
-})();
+  const sd = dt * (R.play ? R.speed : 1); for (const d of drops) if (d.m.visible) { d.v += 9.8 * sd; d.m.position.y -= d.v * sd; if (d.m.position.y < D / 1000 - .1) d.m.visible = false; }
+  if (falling.visible) { FALL.v += 9.8 * sd; falling.position.y -= FALL.v * sd; if (falling.position.y < D / 1000 - .5) { falling.visible = false; FALL.n = FALL.n % 4 + 1; const s = .18 + FALL.n * .05; pile.scale.set(s * 1.5, .04 + FALL.n * .025, s); } }
+  const g = R.on ? 1 : 0; if (Math.abs(g - clear) > .002) setClear(clear + (g - clear) * (1 - Math.exp(-dt * 3))); hoses();
+});
+S.see(...CAM.whole(), 0); ui.markView(0); ui.ready(); window.__std = { S, ui, R, go, stop, depth, setTier: q => S.picture(q === 'eco' ? 'fast' : q) };
 </script>
-
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script>
-(function(){
-const DEG=Math.PI/180;
-const G={R:350,Ri:338,re:330,phi0:-10*DEG,l:560,thO:65*DEG,ycO:797.4,W:1400,L:4000};
-function kin(th){const a=G.phi0+th,Ex=G.re*Math.cos(a),Ey=G.re*Math.sin(a);return{Ex,Ey,yc:Ey+Math.sqrt(G.l*G.l-Ex*Ex)};}
-/* V92 (owner, 6 Dec 2026): the parts list, kinematics table and closing force chart were taken out of this page and given to SHIVAS.
-   The self weight for each kettle depth stays, as worked out from that parts list. */
-const WT={1400:455,2000:490,2600:526,3200:561};
-function fillTables(D){const w=WT[D];document.getElementById('tW').textContent=w?'≈ '+w+' kg':'';document.getElementById('tWs').textContent='kettle depth '+(D/1000).toFixed(1)+' m';}
-
-/* ---------- 3D ---------- */
-const box=document.getElementById('viewer'),cv=document.getElementById('c3d'),phaseEl=document.getElementById('phase');
-if(typeof THREE==='undefined'){phaseEl.textContent='3D library failed to load. Tables below are complete.';fillTables(2600);return;}
-const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
-const scene=new THREE.Scene();
-const cam=new THREE.PerspectiveCamera(38,1,0.05,80);
-const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=0.08;ctl.maxPolarAngle=Math.PI*0.62;
-scene.add(new THREE.HemisphereLight(0xdfe9f5,0x3a3328,0.75));
-const sun=new THREE.DirectionalLight(0xffffff,0.9);sun.position.set(4,9,6);scene.add(sun);
-const fill=new THREE.DirectionalLight(0x9fc4e8,0.35);fill.position.set(-5,3,-4);scene.add(fill);
-const glow=new THREE.PointLight(0xffb070,0.35,6);scene.add(glow);
-
-const M=(c,m,r,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:m,roughness:r},o||{}));
-const mSteel=M(0x6b747d,0.55,0.5),mBare=M(0x7d858d,0.65,0.42),mDark=M(0x3e454c,0.5,0.6),mBlue=M(0x1F4E79,0.3,0.5),mTeal=M(0x0E7C86,0.3,0.5),
- mAmber=M(0xE3A21A,0.2,0.55),mChrome=M(0xd8dde2,0.95,0.15),mAlu=M(0xb9c0c7,0.7,0.35),mBlack=M(0x1c1f22,0.1,0.8),
- mSleeve=M(0xc9782b,0.0,0.85),mKettle=M(0x4a5157,0.6,0.55),mCase=M(0x2c3b4a,0.35,0.7),mBrick=M(0x8b5a3c,0.0,0.95),
- mFloor=M(0x6c737a,0.0,0.95,{side:THREE.DoubleSide}),mDross=M(0x2f2a26,0.2,0.95),mDrossL=M(0x2f2a26,0.2,0.95,{transparent:true,opacity:0.7,depthWrite:false}),
- mZinc=M(0xb7c2cc,1.0,0.22,{transparent:true,opacity:0.32,depthWrite:false}),mZtop=M(0xd5dde4,1.0,0.12,{transparent:true,opacity:0.45,depthWrite:false,side:THREE.DoubleSide});
-
-function bx(w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x||0,y||0,z||0);return o;}
-function cylZ(r,len,m,x,y,z,seg){const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,seg||20),m);o.rotation.x=Math.PI/2;o.position.set(x||0,y||0,z||0);return o;}
-function cylY(r,len,m,x,y,z,seg){const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,seg||20),m);o.position.set(x||0,y||0,z||0);return o;}
-function ext(shape,depth,m,z){const g=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:false,curveSegments:28});const o=new THREE.Mesh(g,m);o.position.z=z||0;return o;}
-function arcPanel(r,a0,a1,z0,z1){const sa=28,sz=6,p=[],u=[],n=[],ix=[];
- for(let i=0;i<=sa;i++){const a=a0+(a1-a0)*i/sa,c=Math.cos(a),s=Math.sin(a);for(let j=0;j<=sz;j++){p.push(r*c,r*s,z0+(z1-z0)*j/sz);n.push(c,s,0);u.push(i/sa,j/sz);}}
- for(let i=0;i<sa;i++)for(let j=0;j<sz;j++){const a=i*(sz+1)+j,b=a+1,c=a+sz+1,d=c+1;ix.push(a,c,b,b,c,d);}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));g.setIndex(ix);return g;}
-function perfTex(arc,len){const s=1.5,c=document.createElement('canvas');c.width=Math.round(arc*s);c.height=Math.round(len*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';let row=0;
- for(let v=40;v<=len-40;v+=30*0.866,row++){for(let q=40+(row%2?15:0);q<=arc-40;q+=30){x.beginPath();x.arc(q*s,v*s,6*s,0,7);x.fill();}}
- const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t;}
-function quarter(a0,a1,r){const s=new THREE.Shape();s.moveTo(0,0);s.lineTo(r*Math.cos(a0),r*Math.sin(a0));s.absarc(0,0,r,a0,a1,false);s.lineTo(0,0);return s;}
-function ring(ro,ri){const s=new THREE.Shape();s.absarc(0,0,ro,0,Math.PI*2,false);const h=new THREE.Path();h.absarc(0,0,ri,0,Math.PI*2,true);s.holes.push(h);return s;}
-function ringQ(a0,a1,ro,ri){const s=new THREE.Shape();s.moveTo(ro*Math.cos(a0),ro*Math.sin(a0));s.absarc(0,0,ro,a0,a1,false);s.lineTo(ri*Math.cos(a1),ri*Math.sin(a1));s.absarc(0,0,ri,a1,a0,true);s.closePath();return s;}
-function anchor(parent,x,y,z){const o=new THREE.Object3D();o.position.set(x,y,z);parent.add(o);return o;}
-
-/* grab (local mm, pivot = origin) */
-const grab=new THREE.Group();grab.scale.setScalar(0.001);scene.add(grab);
-const A={};
-// shells
-function shell(outer){
- const g=new THREE.Group();const zh=outer?328:309,a0=outer?-90*DEG:180*DEG,a1=outer?0:270*DEG;
- const tex=perfTex(Math.PI/2*344,2*zh);const ms=new THREE.MeshStandardMaterial({color:0x8a9299,metalness:0.6,roughness:0.45,alphaMap:tex,alphaTest:0.5,side:THREE.DoubleSide});
- g.add(new THREE.Mesh(arcPanel(G.R,a0,a1,-zh,zh),ms));g.add(new THREE.Mesh(arcPanel(G.Ri,a0,a1,-zh,zh),ms));
- const ep=quarter(a0,a1,G.R),lugA=outer?G.phi0:Math.PI-G.phi0,lx=G.re*Math.cos(lugA),ly=G.re*Math.sin(lugA);
- [[zh,1],[-zh-16,-1]].forEach(([z])=>{g.add(ext(ep,16,mBare,z));
-   const e=ext(ring(36,16),16,mBare,z);e.position.x=lx;e.position.y=ly;g.add(e);
-   const bz=outer?(z>0?z+16:z-20):(z>0?z-20:z+16);g.add(ext(ring(70,36),20,mBare,bz));});
- // stiffener rings
- [-155,145].forEach(z=>g.add(ext(ringQ(a0,a1,G.Ri,250),12,mBare,z)));
- // top edge flats
- const te=outer?0:180*DEG;const tb=bx(12,8,2*zh,mBare,(G.R-6)*Math.cos(te),0,0);g.add(tb);
- // lip wear bar
- g.add(bx(80,20,2*zh,mDark,outer?41:-41,-342,0));
- // lug pin
- const pinLen=outer?40:46,pz=outer?(328+pinLen/2-4):(309+pinLen/2-2);
- [1,-1].forEach(s=>g.add(cylZ(15,pinLen,mDark,lx,ly,s*pz,16)));
- A[outer?'sh15':'sh16']=anchor(g,outer?240:-240,-240,0);
- if(outer)A.lip=anchor(g,41,-350,-zh*0.6);
- return g;}
-const shO=shell(true),shI=shell(false);grab.add(shO,shI);
-// main shaft & collars
-grab.add(cylZ(35,780,mDark,0,0,0,24));[1,-1].forEach(s=>grab.add(cylZ(46,16,mDark,0,0,s*372,24)));A.shaft=anchor(grab,0,0,384);
-// hanger plates
-(function(){const s=new THREE.Shape();s.moveTo(-50,1200);s.lineTo(-50,330);s.lineTo(-80,250);s.lineTo(-80,0);s.absarc(0,0,80,Math.PI,2*Math.PI,false);s.lineTo(80,250);s.lineTo(50,330);s.lineTo(50,1200);s.lineTo(-50,1200);
- const h1=new THREE.Path();h1.absarc(0,0,36,0,Math.PI*2,true);s.holes.push(h1);
- const h2=new THREE.Path();h2.moveTo(-22,348);h2.lineTo(-22,800);h2.absarc(0,800,22,Math.PI,0,true);h2.lineTo(22,348);h2.absarc(0,348,22,0,-Math.PI,true);s.holes.push(h2);
- grab.add(ext(s,20,mSteel,40));grab.add(ext(s,20,mSteel,-60));A.hang=anchor(grab,-50,1050,60);})();
-// crosshead group
-const xh=new THREE.Group();grab.add(xh);
-xh.add(cylZ(20,744,mDark,0,0,0,18));[1,-1].forEach(s=>{const sp=cylZ(30,270,mSteel,0,0,s*195,18);xh.add(sp);xh.add(cylZ(28,8,mDark,0,0,s*366,18));xh.add(cylZ(30,4,mSteel,0,0,s*344,18));});
-A.xh=anchor(xh,0,0,372);
-// links
-const links=[];[[336,false],[-336,false],[352,true],[-352,true]].forEach(([z,o])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(60,G.l+60,12),o?mTeal:mTeal);m.position.z=z;m.userData.outer=o;grab.add(m);links.push(m);});
-A.link=anchor(grab,0,0,0);
-// drawbar + rod
-const drawbar=new THREE.Mesh(new THREE.BoxGeometry(70,1,50),mBare);grab.add(drawbar);
-const rod=new THREE.Mesh(new THREE.CylinderGeometry(20,20,1,20),mChrome);grab.add(rod);
-A.db=anchor(grab,0,0,0);
-// dross chunk
-const chunkShape=(function(){const s=new THREE.Shape(),h=140,a=Math.asin(h/330);s.moveTo(-Math.sqrt(330*330-h*h),-h);s.absarc(0,0,330,-Math.PI+a,-a,false);s.closePath();return s;})();
-const chunk=ext(chunkShape,600,mDross,-300);grab.add(chunk);chunk.visible=false;
-const fallChunk=new THREE.Mesh(chunk.geometry,mDross);fallChunk.scale.setScalar(0.001);fallChunk.visible=false;scene.add(fallChunk);
-// upper assembly
-let upper=null,D=2600,Hm=3225,Ldb=2308,yRest=2225,hoseA=null,hoseB=null,portA,portB;
-function buildUpper(){
- if(upper){grab.remove(upper);upper.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
- upper=new THREE.Group();grab.add(upper);Hm=D+625;Ldb=Hm-120-797;yRest=D-375;
- const y0=950,mh=Hm-25-y0;
- [1,-1].forEach(s=>{upper.add(bx(125,mh,5.3,mSteel,0,y0+mh/2,s*37.65));[1,-1].forEach(t=>upper.add(bx(8.1,mh,65,mSteel,t*58.45,y0+mh/2,s*67.5)));});
- for(let y=y0+100;y<Hm-150;y+=600){[1,-1].forEach(t=>upper.add(bx(10,100,200,mSteel,t*67.5,y,0)));}
- upper.add(bx(320,25,320,mBlue,0,Hm-12.5,0));
- const hs=bx(500,8,500,mAlu,0,Hm-82,0);upper.add(hs);[[-200,-200],[200,-200],[-200,200],[200,200]].forEach(([x,z])=>upper.add(cylY(8,50,mDark,x,Hm-53,z,8)));
- // cylinder
- upper.add(bx(180,50,180,mAlu,0,Hm+25,0));upper.add(cylY(82,550,mAlu,0,Hm+325,0,32));upper.add(bx(180,50,180,mAlu,0,Hm+625,0));
- [[72,72],[-72,72],[72,-72],[-72,-72]].forEach(([x,z])=>upper.add(cylY(7,660,mChrome,x,Hm+325,z,8)));
- upper.add(bx(70,60,60,mBlack,125,Hm+625,0));upper.add(bx(70,60,60,mBlack,125,Hm+28,0));
- portA=anchor(upper,165,Hm+625,0);portB=anchor(upper,165,Hm+28,0);
- // yoke & eye
- [1,-1].forEach(s=>upper.add(bx(120,900,20,mBlue,0,Hm+450,s*130)));
- upper.add(bx(160,30,300,mBlue,0,Hm+915,0));
- const es=new THREE.Shape();es.moveTo(-75,0);es.lineTo(75,0);es.lineTo(75,90);es.absarc(0,90,75,0,Math.PI,false);es.lineTo(-75,0);const eh=new THREE.Path();eh.absarc(0,90,12.5,0,Math.PI*2,true);es.holes.push(eh);
- const eye=ext(es,25,mBlue,-12.5);eye.position.y=Hm+930;upper.add(eye);
- // shackle
- const py=Hm+1020;upper.add(cylZ(11.2,78,mAmber,0,py,0,12));[1,-1].forEach(s=>upper.add(cylY(11,92,mAmber,0,py+46,s*24.5,12)));
- const bow=new THREE.Mesh(new THREE.TorusGeometry(24.5,11,10,18,Math.PI),mAmber);bow.rotation.y=Math.PI/2;bow.position.y=py+92;upper.add(bow);
- // hook + block + ropes
- const hk=new THREE.Mesh(new THREE.TorusGeometry(48,15,10,28,Math.PI*1.45),mDark);hk.rotation.z=-Math.PI*0.95;hk.position.y=py+92+35+33+15;upper.add(hk);
- upper.add(cylY(16,200,mDark,0,py+92+35+48+15+100,0,12));
- upper.add(bx(240,320,140,mAmber,0,py+92+35+48+15+200+160,0));
- [1,-1].forEach(s=>upper.add(cylY(8,7000,mBlack,s*70,py+92+35+48+15+360+3500,0,6)));
- // rim rest
- const rl=G.W+400;[1,-1].forEach(s=>{upper.add(bx(rl,75,40,mAmber,0,yRest+12+37.5,s*122));upper.add(bx(12,150,284,mAmber,s*78.5,yRest+12+75,0));const pn=new THREE.Mesh(new THREE.CylinderGeometry(12,12,190,10),mDark);pn.rotation.z=Math.PI/2;pn.position.set(0,yRest+12+75,s*70);upper.add(pn);});
- [1,-1].forEach(t=>upper.add(bx(120,12,284,mDark,t*(G.W/2+80),yRest+6,0)));
- A.eye=anchor(upper,0,Hm+1085,0);A.yoke=anchor(upper,60,Hm+620,140);A.cyl=anchor(upper,-82,Hm+350,0);A.pocv=anchor(upper,160,Hm+625,30);
- A.hs=anchor(upper,-250,Hm-82,250);A.head=anchor(upper,-160,Hm-12,-160);A.mast=anchor(upper,62,y0+mh*0.7,100);
- A.rim=anchor(upper,-rl/2+60,yRest+87,142);
-}
-/* environment (ghosts while playing) */
-const mTray=M(0x3e454c,0.5,0.6),mReel=M(0x0E7C86,0.3,0.5),mEdge=new THREE.LineBasicMaterial({color:0x7fa6c8,transparent:true,opacity:0.12,depthWrite:false});
-const ENV=[[mKettle,1,0.08],[mCase,1,0.05],[mBrick,1,0.05],[mFloor,1,0.07],[mTray,1,0.18],[mReel,1,0.25],[mZinc,0.32,0.07],[mZtop,0.45,0.14],[mDrossL,0.7,0.22]];
-ENV.forEach(e=>{e[0].transparent=true;e[0].needsUpdate=true;});
-let ghost=0;
-function applyGhost(g){ENV.forEach(([m,a,b])=>{m.opacity=a+(b-a)*g;m.depthWrite=(a===1&&m.opacity>0.92);});mEdge.opacity=0.12+0.5*g;}
-function eBox(w,h,d,m,x,y,z){const o=bx(w,h,d,m,x,y,z);o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry),mEdge));return o;}
-/* kettle */
-let ket=null,zincG=null,trayPile=null;
-function buildKettle(){
- if(ket){scene.remove(ket);ket.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
- ket=new THREE.Group();scene.add(ket);const W=G.W/1000,L=G.L/1000,d=D/1000,t=0.05,fl=d-0.9;
- ket.add(eBox(W+2*t,t,L+t,mKettle,0,-t/2,-t/2));
- [1,-1].forEach(s=>{ket.add(eBox(t,d-0.03,L+t,mKettle,s*(W/2+t/2),(d-0.03)/2,-t/2));ket.add(eBox(0.16,0.03,L+t,mKettle,s*(W/2+0.07),d-0.015,-t/2));});
- ket.add(eBox(W+2*t,d-0.03,t,mKettle,0,(d-0.03)/2,-L/2-t/2));
- const cw=0.55,ch=d+0.4;[1,-1].forEach(s=>{ket.add(eBox(cw,ch-0.03,L+t+cw,mCase,s*(W/2+t+cw/2),(ch-0.03)/2-0.4,-(cw)/2-t/2));ket.add(bx(cw-0.04,0.02,L+t+cw-0.04,mBrick,s*(W/2+t+cw/2),d-0.02,-(cw)/2-t/2));});
- ket.add(eBox(W+2*t,ch-0.03,cw,mCase,0,(ch-0.03)/2-0.4,-L/2-t-cw/2));
- const fs=new THREE.Shape();fs.moveTo(-5.5,-7);fs.lineTo(8.5,-7);fs.lineTo(8.5,7);fs.lineTo(-5.5,7);fs.lineTo(-5.5,-7);const xo=W/2+t+cw,fh=new THREE.Path();fh.moveTo(-xo,-L/2);fh.lineTo(-xo,L/2+t+cw);fh.lineTo(xo,L/2+t+cw);fh.lineTo(xo,-L/2);fh.lineTo(-xo,-L/2);fs.holes.push(fh);
- const fp=new THREE.Mesh(new THREE.ShapeGeometry(fs),mFloor);fp.rotation.x=-Math.PI/2;fp.position.y=fl;ket.add(fp);
- zincG=new THREE.Group();ket.add(zincG);
- zincG.add(bx(W-0.004,d-0.1-0.15,L-0.004,mZinc,0,0.15+(d-0.25)/2,0));
- const zt=new THREE.Mesh(new THREE.PlaneGeometry(W-0.004,L-0.004),mZtop);zt.rotation.x=-Math.PI/2;zt.position.y=d-0.1;zincG.add(zt);
- zincG.add(bx(W-0.004,0.15,L-0.004,mDrossL,0,0.075,0));
- const tx=2.2,tz=1.0,tw=1.0,td=0.8,th=0.25;
- ket.add(eBox(tw,0.02,td,mTray,tx,fl+0.01,tz));[[tw,th,0.02,0,td/2],[tw,th,0.02,0,-td/2],[0.02,th,td,tw/2,0],[0.02,th,td,-tw/2,0]].forEach(a=>ket.add(eBox(a[0],a[1],a[2],mTray,tx+a[3],fl+th/2,tz+a[4])));
- ket.add(bx(0.08,0.02,td,mTray,tx,fl+0.12,tz));
- trayPile=new THREE.Mesh(new THREE.SphereGeometry(1,14,8,0,Math.PI*2,0,Math.PI/2),mDross);trayPile.position.set(tx,fl+0.02,tz);trayPile.scale.set(0.001,0.001,0.001);ket.add(trayPile);
- ket.add(cylZ(0.18,0.22,mReel,0.9,d+4.2,tz,24));ket.add(bx(0.06,0.5,0.06,mReel,0.9,d+4.5,tz));
- ket.userData={reel:new THREE.Vector3(0.9,d+4.05,tz)};
- glow.position.set(0,d-0.05,0.8);
- applyGhost(ghost);
-}
-/* labels */
-const LBL=[['1','Lifting eye + shackle','eye'],['2','Yoke','yoke'],['3','Air cylinder','cyl'],['4','Pilot-check valves','pocv'],['5','Heat shield','hs'],['6','Head plate','head'],['7','Mast','mast'],['9','Drawbar','db'],['10','Rim rest','rim'],['11','Hanger plates','hang'],['12','Main shaft','shaft'],['13','Crosshead pin','xh'],['14','Links','link'],['15','Outer shell','sh15'],['16','Inner shell','sh16'],['19','Lip wear bar','lip']];
-const lblBox=document.getElementById('labels');const lblEls=LBL.map(l=>{const e=document.createElement('div');e.className='lbl';e.innerHTML=`<i>${l[0]}</i><span>${l[1]}</span>`;lblBox.appendChild(e);return e;});
-document.getElementById('legend').innerHTML=LBL.map(l=>`<li><i>${l[0]}</i><span>${l[1]}</span></li>`).join('');
-/* pose */
-let theta=0;const tmpV=new THREE.Vector3();
-function setPose(th){theta=th;shO.rotation.z=th;shI.rotation.z=-th;const k=kin(th);xh.position.y=k.yc;
- const aO=G.phi0+th,lo=[G.re*Math.cos(aO),G.re*Math.sin(aO)];
- links.forEach(m=>{const lx=m.userData.outer?lo[0]:-lo[0],ly=lo[1],dx=lx,dy=ly-k.yc;m.position.x=lx/2;m.position.y=(ly+k.yc)/2;m.rotation.z=Math.atan2(dy,dx)-Math.PI/2;});
- A.link.position.set(lo[0]/2,(lo[1]+k.yc)/2,358);
- drawbar.scale.y=Ldb+50;drawbar.position.y=k.yc-50+(Ldb+50)/2;A.db.position.set(35,k.yc+Ldb*0.18,25);
- const rb=k.yc+Ldb,rt=Hm+50;rod.scale.y=rt-rb;rod.position.y=(rb+rt)/2;
- const deg=th/DEG;document.getElementById('rTh').textContent=deg.toFixed(1)+'°';
- document.getElementById('rSpan').textContent=Math.round(2*G.R*Math.sin(th))+' mm';
- (document.getElementById('rRod')||{}).textContent=Math.round(G.ycO-k.yc)+' mm';
-}
-/* hoses */
-function hose(old,p0){if(old){scene.remove(old);old.geometry.dispose();old.children.forEach(c=>c.geometry.dispose());}
- const r=ket.userData.reel,p1=p0.clone().add(new THREE.Vector3(0.25,0.15,0)),p3=r.clone(),p2=new THREE.Vector3((p1.x+p3.x)/2+0.3,(p1.y+p3.y)/2,(p1.z+p3.z)/2);
- const c=new THREE.CatmullRomCurve3([p0,p1,p2,p3]);const m=new THREE.Mesh(new THREE.TubeGeometry(c,36,0.012,6,false),mBlack);scene.add(m);
- const sl=new THREE.CatmullRomCurve3([p0,p1,p0.clone().lerp(p2,0.45)]);m.add(new THREE.Mesh(new THREE.TubeGeometry(sl,12,0.017,8,false),mSleeve));return m;}
-/* cycle */
-const PH=[
- ['Drying above zinc',2.5,'Shells held 200–300 mm above the bath to drive off moisture before immersion.'],
- ['Opening jaws',2,'Lever to OPEN: cylinder retracts, crosshead rises, both shells swing out to 65°.'],
- ['Lowering onto rim rest',4,'Creep speed down through the zinc until the yellow rim rest sits on the kettle flanges. Lips stop 25 mm above the floor.'],
- ['Closing: the bite',3,'Lever to CLOSE: cylinder extends, crosshead pushes down, links swing the shells and the lips scrape dross to the centre.'],
- ['Lifting',2.5,'Creep lift for the first 500 mm. Pilot-check valves keep the jaws locked shut.'],
- ['Draining zinc',2.5,'Bowl held just above the bath for 30 s. Free zinc runs back through the Ø12 perforations.'],
- ['Travel to dross moulds',3.5,'Lift clear of the rim, then crane travel to the dry, pre-heated dross moulds.'],
- ['Lowering to mould',2,'Lower until the lips are 150 mm above the mould.'],
- ['Opening: dump',2,'Lever to OPEN: shells swing out and the dross drops into the mould.'],
- ['Closing, return',3.5,'Close in air (cycling while hot keeps zinc from freezing at the pins) and return for the next bite.']];
-const TOT=PH.reduce((a,p)=>a+p[1],0),starts=[];{let a=0;PH.forEach(p=>{starts.push(a);a+=p[1];});}
-const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let playing=!reduced,tc=0,spd=1,dumped=false,fallV=0,pileN=0,lastPh=-1;
-const ss=t=>t<=0?0:t>=1?1:t*t*(3-2*t),lerp=(a,b,t)=>a+(b-a)*t;
-const drips=[];for(let i=0;i<10;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(0.008,8,6),mAlu);s.visible=false;scene.add(s);drips.push({m:s,v:0});}
-const gz=1.0;
-function cyclePose(t){const d=D/1000,yTop=d+0.70,yBot=0.375,yDr=d+0.40,yTr=d-0.15,tx=2.2,TH=G.thO;
- let acc=0,i=0;for(;i<PH.length;i++){if(t<acc+PH[i][1])break;acc+=PH[i][1];}if(i>=PH.length)i=PH.length-1;const u=ss((t-acc)/PH[i][1]);
- let x=0,y=yTop,th=0,carry=false;
- switch(i){case 0:break;case 1:th=TH*u;break;case 2:th=TH;y=lerp(yTop,yBot,u);break;case 3:y=yBot;th=TH*(1-u);carry=u>0.85;break;
- case 4:y=lerp(yBot,yDr,u);carry=true;break;case 5:y=yDr;carry=true;break;
- case 6:{const a=ss(Math.min(1,u/0.4)),b=ss(Math.max(0,(u-0.3)/0.7));y=lerp(yDr,yTop,a);x=lerp(0,tx,b);carry=true;break;}
- case 7:x=tx;y=lerp(yTop,yTr,u);carry=true;break;case 8:x=tx;y=yTr;th=TH*u;break;
- case 9:{const a=ss(Math.min(1,u/0.5)),b=ss(Math.max(0,(u-0.3)/0.7));th=TH*(1-a);x=lerp(tx,0,b);y=lerp(yTr,yTop,ss(Math.min(1,u/0.45)));break;}}
- return{x,y,th,carry,i};}
-function placeGrab(x,y){grab.position.set(x,y,gz);}
-/* UI refs */
-const jaw=document.getElementById('jaw'),jawv=document.getElementById('jawv'),capN=document.getElementById('capN'),capD=document.getElementById('capD'),tlEl=document.getElementById('tl'),bPlay=document.getElementById('bPlay');
-const segs=PH.map((p,i)=>{const b=document.createElement('button');b.type='button';b.className='seg';b.title=p[0];b.setAttribute('aria-label','Step '+(i+1)+': '+p[0]);b.innerHTML=`<span class="fb"></span><em>${i+1}</em>`;b.onclick=()=>jump(i);tlEl.appendChild(b);return b;});
-function applyCycle(){const p=cyclePose(tc);placeGrab(p.x,p.y);setPose(p.th);
- if(p.i!==lastPh){lastPh=p.i;phaseEl.textContent=PH[p.i][0];capD.textContent=PH[p.i][2];capN.textContent='Step '+(p.i+1)+' of '+PH.length;segs.forEach((s,j)=>{s.classList.toggle('on',j===p.i);s.classList.toggle('done',j<p.i);});if(p.i===0)dumped=false;}
- segs[p.i].style.setProperty('--p',Math.min(1,(tc-starts[p.i])/PH[p.i][1]).toFixed(3));
- jaw.value=(p.th/DEG).toFixed(1);jawv.textContent=(p.th/DEG).toFixed(1)+'°';chunk.visible=p.carry;return p;}
-function jump(i){tc=starts[i]+0.001;if(i<8)dumped=false;fallChunk.visible=false;drips.forEach(d=>d.m.visible=false);lastPh=-1;applyCycle();}
-/* camera */
-let follow=true,focusMode='machine';const fv=new THREE.Vector3(),dv=new THREE.Vector3();
-const OFF={iso:[2.9,1.0,9.2],front:[0,0.3,10.2],jaws:[1.15,0.55,1.9],head:[1.3,0.45,2.2]};
-function focusPt(v){const g=grab.position;const dy=focusMode==='machine'?(Hm/1000+0.75)/2:focusMode==='head'?Hm/1000+0.35:0;return v.set(g.x,g.y+dy,g.z);}
-function setView(v){focusMode=(v==='jaws'||v==='head')?v:'machine';focusPt(fv);const o=OFF[v];cam.position.set(fv.x+o[0],fv.y+o[1],fv.z+o[2]);ctl.target.copy(fv);ctl.update();}
-function rebuild(){buildKettle();buildUpper();fillTables(D);tc=0;dumped=false;pileN=0;trayPile.scale.setScalar(0.001);fallChunk.visible=false;lastPh=-1;applyCycle();setView('iso');}
-D=2600;rebuild();
-/* controls */
-const IC={play:'<svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24" width="24" height="24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>'};
-function setPlaying(v){playing=v;bPlay.innerHTML=v?IC.pause:IC.play;bPlay.setAttribute('aria-label',v?'Pause cycle':'Play cycle');if(v&&lastPh<0)applyCycle();}
-setPlaying(playing);
-bPlay.onclick=()=>setPlaying(!playing);
-document.getElementById('bPrev').onclick=()=>{jump(Math.max(0,(lastPh<0?0:lastPh)-1));};
-document.getElementById('bNext').onclick=()=>{jump(((lastPh<0?0:lastPh)+1)%PH.length);};
-document.getElementById('speed').onchange=e=>{spd=+e.target.value;};
-jaw.oninput=()=>{setPlaying(false);lastPh=-1;segs.forEach(s=>s.classList.remove('on','done'));setPose(+jaw.value*DEG);jawv.textContent=(+jaw.value).toFixed(1)+'°';capN.textContent='Manual';phaseEl.textContent='Jaw control';capD.textContent='Drag the slider to open and close the shells. Press play to resume the cycle.';};
-document.getElementById('depth').onchange=e=>{D=+e.target.value;rebuild();};
-function tog(id,fn){const b=document.getElementById(id);b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);fn(v);};}
-tog('tZinc',v=>{zincG.visible=v;});tog('tKettle',v=>{ket.children.forEach(c=>{if(c!==zincG&&c!==trayPile)c.visible=v;});});tog('tFollow',v=>{follow=v;});
-let lblMode=window.innerWidth>760?2:1;const bL=document.getElementById('tLbl');
-function setLbl(m){lblMode=m;lblBox.hidden=m===0;lblBox.classList.toggle('names',m===2);bL.textContent='Labels: '+['off','numbers','names'][m];}
-setLbl(lblMode);bL.onclick=()=>setLbl((lblMode+1)%3);
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
-/* full screen */
-const stage=document.getElementById('stage'),bFs=document.getElementById('bFs');
-function setFs(on){stage.classList.toggle('fs',on);document.documentElement.style.overflow=on?'hidden':'';bFs.setAttribute('aria-pressed',on);bFs.querySelector('span').textContent=on?'Exit full screen':'Full screen';
- if(on){if(window.innerWidth>760)setLbl(2);setPlaying(true);follow=true;document.getElementById('tFollow').setAttribute('aria-pressed','true');}
- requestAnimationFrame(()=>{resize();setView('iso');});box.focus({preventScroll:true});}
-bFs.onclick=()=>{const on=!stage.classList.contains('fs');
- if(on){try{const r=stage.requestFullscreen&&stage.requestFullscreen();if(r&&r.catch)r.catch(()=>{});}catch(e){}setFs(true);}
- else{try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(e){}setFs(false);}};
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&stage.classList.contains('fs'))setFs(false);});
-box.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();setPlaying(!playing);}else if(e.key==='f'||e.key==='F'){bFs.click();}
- else if(e.key==='ArrowRight'){jump(((lastPh<0?0:lastPh)+1)%PH.length);}else if(e.key==='ArrowLeft'){jump(Math.max(0,(lastPh<0?0:lastPh)-1));}
- else if(e.key==='Escape'&&stage.classList.contains('fs')&&!document.fullscreenElement){setFs(false);}});
-/* loop */
-const capEl=document.getElementById('cap'),ctrlEl=document.querySelector('.ctrl');
-function placeCap(){const narrow=window.innerWidth<=700;if(narrow&&capEl.parentNode!==ctrlEl){ctrlEl.insertBefore(capEl,ctrlEl.firstChild);capEl.classList.remove('inside');}else if(!narrow&&capEl.parentNode!==box){box.appendChild(capEl);capEl.classList.add('inside');}}
-window.addEventListener('resize',placeCap);placeCap();
-function resize(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
-new ResizeObserver(resize).observe(box);resize();
-let last=performance.now();
-function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
- if(playing){tc=(tc+dt*spd)%TOT;const p=applyCycle();
-  if(p.i===8&&!dumped){dumped=true;chunk.updateMatrixWorld();chunk.getWorldPosition(tmpV);fallChunk.position.copy(tmpV);fallChunk.visible=true;fallV=0;}
-  if(p.i===5){drips.forEach(dp=>{if(!dp.m.visible&&Math.random()<0.12){dp.m.visible=true;dp.v=0;dp.m.position.set(grab.position.x+(Math.random()-0.5)*0.55,grab.position.y-0.30-Math.random()*0.04,gz+(Math.random()-0.5)*0.55);}});}
- }
- const sd=dt*(playing?spd:1);
- drips.forEach(dp=>{if(dp.m.visible){dp.v+=9.8*sd;dp.m.position.y-=dp.v*sd;if(dp.m.position.y<D/1000-0.1)dp.m.visible=false;}});
- if(fallChunk.visible){fallV+=9.8*sd;fallChunk.position.y-=fallV*sd;const fl=D/1000-0.9+0.03;if(fallChunk.position.y<fl){fallChunk.visible=false;pileN=Math.min(4,pileN+1);const s=0.18+pileN*0.05;trayPile.scale.set(s*1.5,0.04+pileN*0.025,s);if(pileN>=4)pileN=0;}}
- const gt=playing?1:0;if(Math.abs(gt-ghost)>0.002){ghost+=(gt-ghost)*(1-Math.exp(-dt*3));applyGhost(ghost);}
- if(follow){focusPt(fv);dv.subVectors(fv,ctl.target).multiplyScalar(1-Math.exp(-dt*4));ctl.target.add(dv);cam.position.add(dv);}
- ctl.update();renderer.render(scene,cam);
- if(lblMode){const w=box.clientWidth,h=box.clientHeight;LBL.forEach((l,i)=>{const o=A[l[2]],e=lblEls[i];if(!o){e.hidden=true;return;}o.getWorldPosition(tmpV);tmpV.project(cam);
-  if(tmpV.z>1||tmpV.x<-1.05||tmpV.x>1.05||tmpV.y<-1.05||tmpV.y>1.05){e.hidden=true;return;}e.hidden=false;e.style.transform=`translate(${(tmpV.x*0.5+0.5)*w-11}px,${(-tmpV.y*0.5+0.5)*h-11}px)`;});}
- if(portA){portA.getWorldPosition(tmpV);hoseA=hose(hoseA,tmpV.clone());portB.getWorldPosition(tmpV);hoseB=hose(hoseB,tmpV.clone());}
- requestAnimationFrame(frame);}
-requestAnimationFrame(frame);
-})();
-</script>
-
-<script defer src="shivas-bar.js" data-name="Pneumatic dross grab · SH-DG-400" data-item="dross" data-d="bottom:20px;right:20px" data-p="bottom:16px;right:12px"></script>
-</body></html>
+<script defer src="shivas-bar.js" data-name="Pneumatic dross grab" data-item="dross" data-hint="0" data-d="top:76px;right:20px" data-p="top:62px;right:12px"></script>
+</body>
+</html>

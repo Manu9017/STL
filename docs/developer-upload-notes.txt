@@ -1,13 +1,16 @@
-SHIVAS website: notes for the developer (15 Dec 2026)
+SHIVAS website: notes for the developer (29 Dec 2026)
 
 THE FILE
-SHIVAS-website-final-2026-12-15-v31.zip is the complete new website for www.shivastechnology.com.
-- It replaces every earlier zip (v5 to v30). If one of those is already online, upload this whole zip over it,
-  then delete the file calculators/wire-weight.html from the server: that calculator was removed and its
-  page is no longer linked from anywhere.
+SHIVAS-website-final-2026-12-29-v32.zip is the complete new website for www.shivastechnology.com.
+- It replaces every earlier zip (v5 to v31). If one of those is already online, upload this whole zip over it
+  and then delete from the server the files that are no longer used:
+    v/hv-furnace/ (the whole folder, about 24 MB; the model is inside v/hv-furnace.html now)
+    v/pickling-house/build.js and v/pickling-house/sim.js
+    calculators/wire-weight.html and glossary.html, if they are there
+- Almost every page changed in this version, so upload all of it, not single files.
 - Static files only: HTML, CSS, JavaScript and images. No PHP, no database, no build step.
 - The files are at the top level of the zip, so index.html must end up directly in the web root.
-- 852 files, about 78 MB unpacked (the zip itself is about 41 MB). The largest file is 11 MB (3D model data).
+- 853 files, about 48 MB unpacked (the zip itself is about 38 MB). The largest file is v/etp-zld-spread.html, 0.9 MB.
 - On 24 Nov 2026 www.shivastechnology.com still showed the old 2019 site. Please upload this zip there.
 - If an earlier copy of the new site was put anywhere for testing (another address or a test server), please
   take it down once this one is live: it sends its visits to the same SHIVAS visitor log.
@@ -60,7 +63,7 @@ CHECKS AFTER UPLOAD
   https://www.shivastechnology.com/calculators/phosphating-line.html opens.
 - The 3D models (for example /v/arp-10.html and /v/dross-grab.html) show the model only: no Drawings,
   Documents or design data tabs, no parts lists, datasheets or plant figures, and no supplier or make names.
-  For example, on /v/hv-furnace.html click a gas valve: its card names the valve but no make or part number.
+  For example, on /v/hv-furnace.html tap a gas valve: its card names the valve but no make or part number.
 - On the pultrusion page, picking "Fan deck plank" changes the profile coming out of the line.
 - The galvanizing plant calculator (/calculator.html) asks for the zinc kettle size and shows the largest
   article it takes.
@@ -90,7 +93,7 @@ CHECKS AFTER UPLOAD
   https://www.shivastechnology.com/items/r-wirepick.html opens with the tunnel photo and has 21 photos;
   /items/r-tunnelpick.html forwards to it.
 - https://www.shivastechnology.com/blog/index.html lists 68 articles, with "Inside an automatic wire rod
-  pickling house" as the featured article; /gallery.html shows 209 photos.
+  pickling house" as the featured article; /gallery.html shows 212 photos.
 - If zip v26 was uploaded, delete glossary.html from the server (that page was taken out again).
   assets/abbr.js is used again, so keep it.
 - Specialist short forms are explained where they are written: the first time ETP, ZLD, ATFD, PP-H, FRP and
@@ -100,15 +103,19 @@ CHECKS AFTER UPLOAD
   and nothing to tap.
 - The flux regeneration (Galvanizing page animation, /items/flux.html, the plant calculator's chemical table
   and the galvanizing plant 3D model) names ammonium hydroxide (NH4OH) for the pH step, not NH3.
-- Twelve 3D models in /v/ are new versions (everything except the pickling house): richer surfaces, and the
-  galvanizing plant, spin galvanizing, acid room and high-velocity furnace models have a Stations panel and
-  start at the highest quality. If only those changed since v30, uploading the twelve v/*.html files is enough
-  (leave v/hv-furnace/, v/img/, v/pickling-house* and v/shivas-bar.js as they are). Four of them load three.js
-  from cdn.jsdelivr.net, like the pickling house model, so a Content-Security-Policy on the host must allow it.
-  Check: https://www.shivastechnology.com/v/hdg-plant.html shows the plant within a few seconds.
-- The look is plainer than before: no shadows, no coloured pills or icons above the section headings, and
-  the cards no longer fade in as the page scrolls. On the Reinplast page the eleven pickling house stations
-  are a numbered list (number, name and one line) like the other numbered lists.
+- The 3D models in /v/ use three.js from cdn.jsdelivr.net (three of the older ones from cdnjs.cloudflare.com or
+  from their own page), so a Content-Security-Policy on the host must allow both. New in this version: the
+  straight line wire drawing machine (/v/slm-600.html), which is also the first section of the Wire drawing page,
+  and a simpler pickling house model. These models have a new plain frame with a title bar, views along the
+  bottom, Parts and Options: galvanizing plant, spin galvanizing plant, acid room, high-velocity furnace, electric
+  furnace, dross grab and both compact zinc ash units. They share two scripts, v/viewer-ui.js and
+  v/viewer-stage.js: keep both.
+  Check: https://www.shivastechnology.com/v/hdg-plant.html shows the plant within a few seconds, and
+  https://www.shivastechnology.com/v/zinc-ash-hoist.html runs when "Run a cycle" is pressed.
+- The browser tab shows the SHIVAS logo instead of the letter S. A browser can keep the old icon for a while:
+  close the tab and open the page again.
+- The look of every page is plainer: square buttons in one style, one set of icons, no shadows, no coloured pills,
+  no fading in. The first-visit question about the visitor log is a plain strip at the bottom of the page.
 - If the browser still shows the old look after the upload, reload the page once (Ctrl+F5); the server
   may keep the previous files for a short while.
 - Pages are compressed:
